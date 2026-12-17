@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>HỒ SƠ MẬT #01 - Án Mạng Biệt Thự Đồi Thông (3-4 Người)</title>
+  <style>
+    :root {
+      --bg: #0a0c10;
+      --card: #141821;
+      --border: #262d3d;
+      --text: #e6e9f0;
+      --muted: #8f9ab0;
+      --accent: #e63946;
+      --gold: #f4a261;
+      --green: #2a9d8f;
+      --blue: #4ea8de;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 14px;
+      line-height: 1.5;
+    }
+    .mono { font-family: "Courier New", Courier, monospace; }
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .badge-red { background: rgba(230,57,70,0.18); color: #ff7580; border: 1px solid var(--accent); }
+    .badge-gold { background: rgba(244,162,97,0.18); color: var(--gold); border: 1px solid var(--gold); }
+    .badge-green { background: rgba(42,157,143,0.18); color: #56cfe1; border: 1px solid var(--green); }
+    .badge-blue { background: rgba(78,168,222,0.18); color: #7cc4fa; border: 1px solid var(--blue); }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .secret-box {
+      background: rgba(230,57,70,0.08);
+      border-left: 3px solid var(--accent);
+      padding: 10px 12px;
+      margin-top: 10px;
+      font-size: 13px;
+      border-radius: 0 6px 6px 0;
+    }
+    .alert-banner {
+      background: #360d12;
+      border: 1px solid var(--accent);
+      color: #ffd6d9;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+    .info-banner {
+      background: #102536;
+      border: 1px solid var(--blue);
+      color: #cbe9ff;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+    input, select, button {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 15px;
+      margin-top: 8px;
+    }
+    input, select {
+      background: #0e1118;
+      color: var(--text);
+    }
+    button {
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+    }
+    button:active { opacity: 0.82; }
+    button.secondary { background: #242b3a; color: var(--text); }
+    button.green { background: var(--green); }
+    button.blue { background: #266796; }
+    button:disabled { opacity: 0.42; cursor: not-allowed; }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #10141c;
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      position: sticky;
+      top: 8px;
+      z-index: 10;
+    }
+    .timer { font-size: 20px; font-weight: 700; color: var(--accent); }
+    .loc-btn {
+      text-align: left;
+      background: #1b2130;
+      border: 1px solid var(--border);
+      padding: 12px;
+      margin-top: 8px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .clue-text {
+      margin-top: 6px;
+      padding: 10px 12px;
+      background: #0d1016;
+      border-radius: 6px;
+      font-size: 13.5px;
+      color: #d6deeb;
+      border: 1px dashed #3b4459;
+    }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .hidden { display: none !important; }
+    ul { margin: 8px 0 8px 20px; }
+    li { margin-bottom: 4px; }
+    label { display: block; margin-top: 12px; font-size: 13.5px; font-weight: 700; }
+    p.muted { color: var(--muted); font-size: 13px; margin-top: 4px; }
+  </style>
+</head>
+<body>
+
+  <!-- THÔNG BÁO KHI CHƯA DÁN FIREBASE -->
+  <div id="demoBanner" class="alert-banner hidden">
+    <strong>CHẾ ĐỘ CHƠI THỬ (OFFLINE):</strong> Bạn chưa dán mã Firebase nên web đang chạy trên 1 máy. Bạn có thể bấm chọn 4 vai ở cuối màn hình để xem thử trước, rồi dán <code>firebaseConfig</code> để chơi 3–4 điện thoại!
+  </div>
+
+  <!-- MÀN HÌNH 1: SẢNH CHỜ -->
+  <div id="screenLobby">
+    <div class="card">
+      <span class="badge badge-red mono">HỒ SƠ MẬT #01 • 3–4 NGƯỜI CHƠI</span>
+      <h1 style="margin-top:8px; font-size:21px;">ÁN MẠNG BIỆT THỰ ĐỒI THÔNG</h1>
+      <p class="muted">
+        22:15 đêm mưa, tỷ phú Trần Minh tử vong dưới chân ban công tầng 2. Cửa khóa trong, camera hành lang ngừng hoạt động. Mỗi người chơi giữ một góc sự thật — <strong>tuyệt đối không nhìn màn hình của nhau!</strong>
+      </p>
+    </div>
+
+    <!-- Nút quay lại ván đang chơi nếu lỡ tải lại trang -->
+    <div id="resumeCard" class="info-banner hidden">
+      <div id="resumeInfo">Phát hiện ván chơi chưa kết thúc.</div>
+      <div class="row-2" style="margin-top:6px;">
+        <button class="green" onclick="resumeSession()">Tiếp tục ván cũ</button>
+        <button class="secondary" onclick="clearSessionAndReload()">Rời phòng cũ</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>1. Nhập mật danh của bạn</h3>
+      <input type="text" id="playerName" placeholder="Ví dụ: An, Bình, Chi, Dũng..." maxlength="15" />
+
+      <h3 style="margin-top:16px;">2. Tạo phòng mới hoặc Nhập mã phòng</h3>
+      <button onclick="createRoom()">+ Tạo Phòng Mới (Làm Chủ Phòng)</button>
+
+      <div style="margin-top:14px; border-top:1px solid var(--border); padding-top:12px;">
+        <input type="number" id="joinCodeInput" placeholder="Nhập mã phòng 4 số (VD: 4829)" inputmode="numeric" />
+        <button class="secondary" onclick="joinRoom()">Vào Phòng Đã Có</button>
+      </div>
+    </div>
+
+    <!-- Test thử 4 vai khi chưa nối Firebase -->
+    <div id="demoRoleSwitcher" class="card hidden">
+      <span class="badge badge-gold">XEM THỬ 4 VAI TRÊN 1 MÁY (OFFLINE)</span>
+      <p class="muted">Chọn 1 vai để trải nghiệm giao diện, cơ chế giải mã 2 tầng và 6 kết cục:</p>
+      <div class="row-2" style="margin-top:6px;">
+        <button class="secondary" onclick="startOfflineDemo('detective')">1. Thanh tra</button>
+        <button class="secondary" onclick="startOfflineDemo('forensic')">2. Pháp y</button>
+        <button class="secondary" onclick="startOfflineDemo('profiler')">3. Tâm lý</button>
+        <button class="blue" onclick="startOfflineDemo('cyber')">4. Pháp chứng số</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MÀN HÌNH 2: PHÒNG CHỜ ĐỦ 3-4 NGƯỜI -->
+  <div id="screenWaiting" class="hidden">
+    <div class="card" style="text-align:center;">
+      <span class="badge badge-gold mono">MÃ PHÒNG CỦA NHÓM</span>
+      <div id="displayRoomCode" class="mono" style="font-size:44px; font-weight:700; color:var(--gold); margin:6px 0;">----</div>
+      <p class="muted">Đọc mã 4 số này cho các bạn (tối đa 4 người) nhập trên điện thoại của họ.</p>
+    </div>
+
+    <div class="card">
+      <h3>Điều tra viên trong phòng (<span id="playerCount">1</span>/4):</h3>
+      <ul id="playerList" style="font-size:15px;"></ul>
+      <button id="btnStartGame" class="green hidden" onclick="startGame()">BẮT ĐẦU PHÁ ÁN (NGẪU NHIÊN VAI)</button>
+      <p id="waitingHint" class="muted" style="margin-top:8px;">Đang chờ chủ phòng bấm bắt đầu...</p>
+    </div>
+  </div>
+
+  <!-- MÀN HÌNH 3: GIAO DIỆN PHÁ ÁN CHÍNH -->
+  <div id="screenGame" class="hidden">
+    <div class="top-bar">
+      <div>
+        <div style="font-size:10.5px; color:var(--muted);">ĐIỂM HÀNH ĐỘNG (AP)</div>
+        <div id="apDisplay" style="font-size:18px; font-weight:700; color:var(--gold);">2 AP</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-size:10.5px; color:var(--muted);">MÃ PHÒNG</div>
+        <div id="gameRoomTag" class="mono" style="font-size:15px; font-weight:700;">----</div>
+      </div>
+      <div style="text-align:right;">
+        <div style="font-size:10.5px; color:var(--muted);">THỜI GIAN</div>
+        <div id="timerDisplay" class="timer mono">18:00</div>
+      </div>
+    </div>
+
+    <!-- Nút đổi vai nhanh chỉ hiện ở chế độ Offline -->
+    <div id="demoSwitchBar" class="hidden" style="margin-bottom:10px;">
+      <button class="secondary" style="padding:8px; font-size:13px;" onclick="backToDemoMenu()">← Đổi sang xem vai khác (Demo)</button>
+    </div>
+
+    <!-- Biến cố giữa trận -->
+    <div id="twistBanner" class="alert-banner hidden">
+      <strong>BIẾN CỐ KHẨN CẤP (+1 AP CHO TẤT CẢ):</strong> Quản gia Tư đột nhiên biến mất khỏi phòng nghỉ! Dưới gầm bàn trực tìm thấy tờ giấy cháy dở: <em>"Mật mã két sắt nằm rải rác ở Phòng làm việc, Bếp và Phòng bảo vệ — đừng tin những con số thừa!"</em>
+    </div>
+
+    <!-- Hồ sơ vai trò bí mật -->
+    <div class="card">
+      <span id="roleBadge" class="badge badge-red">VAI TRÒ</span>
+      <h2 id="roleTitle" style="margin-top:6px; font-size:18px;">---</h2>
+      <p id="roleBrief" class="muted">---</p>
+      <div class="secret-box">
+        <strong>MỤC TIÊU BÍ MẬT (KHÔNG ĐỌC CHO NGƯỜI KHÁC):</strong>
+        <div id="roleSecret" style="margin-top:4px;">---</div>
+      </div>
+    </div>
+
+    <!-- Khám xét hiện trường -->
+    <div class="card">
+      <h3>Khám xét hiện trường (Tốn 1 AP/lượt)</h3>
+      <p class="muted">Bàn bạc kỹ với nhóm trước khi bấm mở! Sau khi bật Biến cố giữa ván, mỗi người sẽ được cộng thêm 1 AP.</p>
+      <div id="locationsContainer"></div>
+    </div>
+
+    <!-- Tầng giải mã 1: Két sắt âm tường -->
+    <div class="card">
+      <h3>Tầng 1: Két sắt âm tường (4 số)</h3>
+      <div id="safeLockedArea">
+        <p class="muted">Ghép 4 chữ số chính xác từ hồ sơ của các điều tra viên để lấy vật chứng cốt lõi:</p>
+        <div class="row-2">
+          <input type="number" id="safeCodeInput" placeholder="Nhập 4 số..." inputmode="numeric" />
+          <button onclick="trySafeCode()">Mở Két Sắt</button>
+        </div>
+      </div>
+      <div id="safeUnlockedArea" class="clue-text hidden" style="border-color:var(--green); color:#b2f5ea;">
+        <strong>ĐÃ MỞ KÉT SẮT (MÃ 1947):</strong><br/>
+        Thu được <em>Hợp đồng chuyển nhượng 80% cổ phần giả mạo chữ ký</em> của <strong>Ông Khải</strong>, hóa đơn mua <strong>thuốc an thần liều cao</strong> đứng tên công ty ma của ông ta — và <strong>1 chiếc USB bị khóa</strong> kèm giấy nhớ:<br/>
+        <em>"Mật khẩu USB = 4 chữ số giờ:phút (HHMM) lúc camera hành lang tầng 2 ngừng hoạt động."</em>
+      </div>
+    </div>
+
+    <!-- Tầng giải mã 2: USB Ghi âm mật (Mở khóa sau khi mở két sắt) -->
+    <div id="usbSection" class="card hidden" style="border-color:var(--blue);">
+      <span class="badge badge-blue">TẦNG 2 • CỰC KHÓ (MỞ KẾT CỤC ẨN)</span>
+      <h3 style="margin-top:6px;">Giải mã USB Ghi Âm Mật (4 số)</h3>
+      <div id="usbLockedArea">
+        <p class="muted">Nhập đúng mốc thời gian HHMM lúc camera hành lang bị ngắt để nghe đoạn ghi âm tối mật:</p>
+        <div class="row-2">
+          <input type="number" id="usbCodeInput" placeholder="VD: 0930" inputmode="numeric" />
+          <button class="blue" onclick="tryUsbCode()">Giải Mã USB</button>
+        </div>
+      </div>
+      <div id="usbUnlockedArea" class="clue-text hidden" style="border-color:var(--blue); color:#cbe9ff;">
+        <strong>ĐÃ GIẢI MÃ USB (MÃ 2205):</strong><br/>
+        File ghi âm hé lộ <em>Ông Khải ép một nhân sự kỹ thuật nhận 500 triệu xóa log camera lúc 22:05</em>, đồng thời thuê Quản gia Tư mang ly rượu pha thuốc lên phòng làm việc rồi đẩy ông ta trốn ra cửa sau để đánh lạc hướng cảnh sát!
+      </div>
+    </div>
+
+    <!-- Biến cố & Bỏ phiếu -->
+    <div class="card">
+      <button id="btnTriggerTwist" class="secondary" onclick="triggerTwist()">Kích hoạt Biến cố Giữa Ván (+1 AP cho cả nhóm)</button>
+      <button style="margin-top:10px;" onclick="goToVote()">Tiến hành Bỏ Phiếu Kết Án</button>
+    </div>
+  </div>
+
+  <!-- MÀN HÌNH 4: BỎ PHIẾU KẾT ÁN -->
+  <div id="screenVote" class="hidden">
+    <div class="card">
+      <span class="badge badge-red">GIAI ĐOẠN CUỐI • PHÁN QUYẾT</span>
+      <h2 style="margin-top:6px;">Ai là kẻ chủ mưu thực sự?</h2>
+      <p class="muted">Mỗi người tự bỏ phiếu kín trên điện thoại. Kết án phải đạt <strong>quá bán</strong> (tối thiểu 2/3 hoặc 3/4 phiếu) — hòa phiếu đồng nghĩa hung thủ tẩu thoát!</p>
+
+      <label for="voteSuspect">1. Chọn Hung thủ / Kẻ chủ mưu:</label>
+      <select id="voteSuspect">
+        <option value="">-- Chọn nghi phạm --</option>
+        <option value="Khai">Ông Khải (Đối tác làm ăn lâu năm)</option>
+        <option value="Lan">Bà Lan (Vợ nạn nhân)</option>
+        <option value="Minh">Trợ lý Minh (Thư ký riêng)</option>
+        <option value="Tu">Quản gia Tư (Người mang rượu &amp; biến mất)</option>
+      </select>
+
+      <label for="voteMethod">2. Nguyên nhân tử vong / Phương thức gây án:</label>
+      <select id="voteMethod">
+        <option value="">-- Chọn phương thức --</option>
+        <option value="Poison">Đầu độc bằng thuốc an thần rồi dàn dựng rơi lầu</option>
+        <option value="Push">Đẩy ngã trực tiếp từ ban công tầng 2</option>
+        <option value="Suicide">Nạn nhân tự sát do áp lực nợ nần</option>
+      </select>
+
+      <button id="btnSubmitVote" class="green" style="margin-top:16px;" onclick="submitVote()">Xác Nhận Phiếu Kết Án</button>
+      <p id="voteStatusText" style="font-size:13px; color:var(--gold); margin-top:10px;"></p>
+      <div id="voteProgressList" class="muted" style="margin-top:6px;"></div>
+      <button class="secondary" style="margin-top:12px;" onclick="backToGame()">← Quay lại xem hồ sơ</button>
+    </div>
+  </div>
+
+  <!-- MÀN HÌNH 5: KẾT CỤC (6 ENDINGS) -->
+  <div id="screenEnding" class="hidden">
+    <div class="card">
+      <span id="endingBadge" class="badge badge-gold">KẾT CỤC</span>
+      <h1 id="endingTitle" style="margin-top:8px; font-size:21px; color:var(--gold);">---</h1>
+      <p id="endingDesc" style="margin-top:10px; font-size:14.5px;"></p>
+
+      <div id="endingTruthBox" class="clue-text" style="margin-top:12px; border-color:var(--gold);">
+        <strong>HỒ SƠ GỐC VỤ ÁN:</strong><br/>
+        • Hung thủ chủ mưu: <strong>Ông Khải</strong><br/>
+        • Phương thức: <strong>Đầu độc thuốc an thần → dàn dựng rơi lầu</strong><br/>
+        • Mã két sắt: <strong>1947</strong> | Mã USB ghi âm: <strong>2205</strong>
+      </div>
+
+      <div class="clue-text" style="margin-top:10px;">
+        <strong>TỔNG KẾT PHIẾU BẦU CỦA NHÓM:</strong>
+        <ul id="endingSummary" style="margin-top:6px; font-size:13.5px;"></ul>
+      </div>
+
+      <button style="margin-top:16px;" onclick="resetAll()">Chơi Lại Ván Mới</button>
+    </div>
+  </div>
+
+  <!-- KẾT NỐI FIREBASE REALTIME DATABASE -->
+  <script type="module">
+    // Nếu Firebase Console hiển thị số phiên bản SDK mới hơn, bạn có thể giữ nguyên link này hoặc cập nhật theo hướng dẫn của Firebase
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getDatabase, ref, set, get, update, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    // =========================================================================
+    // DÁN ĐOẠN firebaseConfig CỦA BẠN VÀO ĐÂY (THAY THẾ TOÀN BỘ KHỐI NÀY)
+    // =========================================================================
+  const firebaseConfig = {
+  apiKey: "AIzaSyBDTZ5FNKP0nWNHOIYmuRZpn61cWeQ7Trs",
+  authDomain: "detective-game-7b77d.firebaseapp.com",
+  databaseURL: "https://detective-game-7b77d-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "detective-game-7b77d",
+  storageBucket: "detective-game-7b77d.firebasestorage.app",
+  messagingSenderId: "840896252562",
+  appId: "1:840896252562:web:35fa5856ffe6c26935344b",
+  measurementId: "G-91WDG6K6CK"
+};
+    // =========================================================================
+
+    const isDemoMode = firebaseConfig.apiKey === "DAN_API_KEY_CUA_BAN_VAO_DAY";
+    const SESSION_KEY = "detective_game_session_v1";
+    let db = null;
+
+    if (!isDemoMode) {
+      const app = initializeApp(firebaseConfig);
+      db = getDatabase(app);
+      checkSavedSession();
+    } else {
+      document.getElementById("demoBanner").classList.remove("hidden");
+      document.getElementById("demoRoleSwitcher").classList.remove("hidden");
+    }
+
+    // DỮ LIỆU 4 VAI BẤT ĐỐI XỨNG
+    const ROLES_DATA = {
+      detective: {
+        title: "Thanh tra Hiện trường",
+        badge: "VAI 1 • VẬT CHỨNG",
+        brief: "Bạn phụ trách khám nghiệm dấu vết vật lý, dấu giày và kết cấu hiện trường.",
+        secret: "Em trai bạn đang nợ sòng bạc của Trợ lý Minh 2 tỷ. Cố gắng giữ kín chuyện này và bảo vệ Minh nếu anh ta vô tội!",
+        clues: {
+          study: "[Dấu vết & Bằng khen]: Khung bằng khen trên tường ghi năm thành lập tập đoàn là 1984. Ghi chú dán sau két: '2 số đầu két sắt là thế kỷ (2 chữ số đầu) của năm thành lập tập đoàn'.",
+          balcony: "[Dấu giày]: Dấu giày da size 42 dính bùn đất in sát lan can. Trợ lý Minh đi size 39, Quản gia Tư đi size 40, riêng Ông Khải đi size 42.",
+          kitchen: "[Quầy rượu]: Ly rượu vang đỏ của nạn nhân bị lau vội dấu vân tay bằng khăn ăn vải lanh của phòng khách.",
+          security: "[Cổng biệt thự]: Camera cổng xác nhận Bà Lan (vợ nạn nhân) rời biệt thự lúc 21:30 ra sân bay, có dấu xuất cảnh kịp giờ bay."
+        }
+      },
+      forensic: {
+        title: "Bác sĩ Pháp y",
+        badge: "VAI 2 • ĐỘC TỐ & TỬ THI",
+        brief: "Bạn phụ trách giám định tử thi, thời điểm tử vong, độc tố và hồ sơ y tế.",
+        secret: "Chính bạn từng kê đơn thuốc an thần liều cao cho Ông Khải tuần trước mà không vào sổ trực! Đừng để đồng đội nghi ngờ nguồn gốc đơn thuốc.",
+        clues: {
+          study: "[Độc tố]: Cặn bột trắng bám ở mép ly rượu vang chứa thuốc an thần cực mạnh. Thời điểm tử vong: khoảng 22:15 — TRƯỚC KHI thi thể rơi xuống đất!",
+          balcony: "[Tử thi]: Không hề có vết xước hay vết bầm chống cự ở cổ tay nạn nhân. Ông ta đã bất tỉnh sâu trước khi bị đẩy qua lan can.",
+          kitchen: "[Thùng rác bếp]: Vỏ lọ thuốc ngủ bị xé rách, còn lại mã đơn #A-824-X. Giấy nhắc nhỏ ghi: 'Số thứ 3 của két sắt là chữ số cuối cùng trong cụm số của mã đơn'.",
+          security: "[Hồ sơ tài chính]: Ông Khải đang nợ 50 tỷ và sắp bị nạn nhân tố cáo biển thủ công quỹ vào sáng hôm sau."
+        }
+      },
+      profiler: {
+        title: "Chuyên gia Tâm lý & Khai thác",
+        badge: "VAI 3 • LỜI KHAI & ĐỘNG CƠ",
+        brief: "Bạn phụ trách đối chiếu lời khai, nhật ký liên lạc và phân tích tâm lý nghi phạm.",
+        secret: "Bạn là thanh tra nội bộ ngầm! Chiến thắng trọn vẹn chỉ tính khi nhóm bắt đúng hung thủ, đúng phương thức VÀ giải mã cả két sắt lẫn USB ẩn.",
+        clues: {
+          study: "[Camera]: Camera hành lang tầng 2 bị tắt thủ công lúc 22:05 bằng quyền quản trị. Chỉ Ông Khải, Trợ lý Minh và kỹ thuật viên nắm quyền này.",
+          balcony: "[Nhân chứng]: Người làm vườn nghe tiếng cãi vã dữ dội lúc 22:00 giữa nạn nhân và một người đàn ông giọng rất khàn (Ông Khải vừa mổ thanh quản).",
+          kitchen: "[Tâm lý]: Trợ lý Minh run rẩy thừa nhận có ghé phòng làm việc lúc 22:20 nhưng thấy trống không nên hoảng sợ chạy về. Anh ta khai Quản gia Tư vừa bưng rượu rời đi trước đó.",
+          security: "[Nhật ký sim rác]: Cuộc gọi đầu lúc 21:52 (dài 2 phút), cuộc gọi cuối lúc 22:08 (dài 7 phút). Tờ ghi chú viết tay: 'Số cuối của két sắt là thời lượng cuộc gọi cuối'."
+        }
+      },
+      cyber: {
+        title: "Kỹ thuật viên Pháp chứng số",
+        badge: "VAI 4 • DỮ LIỆU & AN NINH MẠNG",
+        brief: "Bạn phụ trách trích xuất log máy chủ, thiết bị thông minh và kiểm chứng bằng chứng ngoại phạm số.",
+        secret: "TUYỆT MẬT: Ông Khải từng trả bạn 500 triệu để xóa log camera hành lang lúc 22:05 (bạn không biết ông ta định giết người!). Hãy che giấu sai lầm hoặc dẫn dắt nhóm phá án để giảm tội.",
+        clues: {
+          study: "[Log hệ thống]: Dữ liệu phát hiện lệnh ngắt camera hành lang được gõ lúc 22:05 từ điện thoại nối Wi-Fi nội bộ phòng làm việc — không phải do mất điện.",
+          balcony: "[Ghi chú ẩn]: Tìm thấy mẫu tin nhắn nháp chưa gửi: 'Két chỉ lấy 2 số đầu năm thành lập, đuôi mã đơn thuốc và số phút cuộc gọi cuối. USB dùng giờ tắt camera!'",
+          kitchen: "[Hộp thư rác]: Bà Lan mới mua gói bảo hiểm nhân thọ 30 tỷ cho chồng cách đây 2 tháng — nhưng IP đặt mua lại là máy tính ở phòng làm việc của nạn nhân.",
+          security: "[Định vị GPS]: Điện thoại Quản gia Tư tắt sóng lúc 22:30 rồi bật lại cách biệt thự 4 km — dấu hiệu bị ai đó hăm dọa hoặc trả tiền để bỏ trốn."
+        }
+      }
+    };
+
+    const LOCATIONS = [
+      { id: "study", name: "1. Phòng làm việc (Hiện trường chính)" },
+      { id: "balcony", name: "2. Ban công tầng 2 (Nơi rơi xuống)" },
+      { id: "kitchen", name: "3. Bếp & Quầy rượu" },
+      { id: "security", name: "4. Phòng bảo vệ & Máy chủ" }
+    ];
+
+    const SUSPECT_LABELS = {
+      Khai: "Ông Khải",
+      Lan: "Bà Lan",
+      Minh: "Trợ lý Minh",
+      Tu: "Quản gia Tư"
+    };
+
+    const METHOD_LABELS = {
+      Poison: "Đầu độc rồi dàn dựng rơi lầu",
+      Push: "Đẩy ngã trực tiếp",
+      Suicide: "Tự sát"
+    };
+
+    let state = {
+      roomCode: "",
+      playerSlot: "",
+      role: "",
+      ap: 2,
+      unlockedLocs: {},
+      safeUnlocked: false,
+      usbUnlocked: false,
+      twistTriggered: false,
+      currentTimerEnd: 0,
+      timerInterval: null,
+      lastLocRenderKey: "",
+      unsubscribe: null
+    };
+
+    function showScreen(id) {
+      ["screenLobby", "screenWaiting", "screenGame", "screenVote", "screenEnding"].forEach(s => {
+        document.getElementById(s).classList.add("hidden");
+      });
+      document.getElementById(id).classList.remove("hidden");
+    }
+
+    function saveSession(roomCode, playerSlot) {
+      try {
+        localStorage.setItem(SESSION_KEY, JSON.stringify({ roomCode, playerSlot }));
+      } catch (e) {}
+    }
+
+    function checkSavedSession() {
+      try {
+        const raw = localStorage.getItem(SESSION_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.roomCode && parsed.playerSlot) {
+          document.getElementById("resumeInfo").textContent =
+            `Phát hiện bạn đang tham gia Phòng ${parsed.roomCode} (${parsed.playerSlot.toUpperCase()}).`;
+          document.getElementById("resumeCard").classList.remove("hidden");
+        }
+      } catch (e) {}
+    }
+
+    window.resumeSession = async function() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
+        if (!saved) return;
+        const snap = await get(ref(db, "rooms/" + saved.roomCode));
+        if (!snap.exists() || !snap.val().players || !snap.val().players[saved.playerSlot]) {
+          alert("Phòng cũ không còn tồn tại. Vui lòng tạo phòng mới.");
+          clearSessionAndReload();
+          return;
+        }
+        state.roomCode = saved.roomCode;
+        state.playerSlot = saved.playerSlot;
+        listenToRoom(saved.roomCode);
+      } catch (err) {
+        alert("Không thể kết nối lại phòng cũ. Kiểm tra mạng hoặc tạo phòng mới.");
+      }
+    };
+
+    window.clearSessionAndReload = function() {
+      try { localStorage.removeItem(SESSION_KEY); } catch (e) {}
+      location.reload();
+    };
+
+    // TẠO PHÒNG MỚI
+    window.createRoom = async function() {
+      if (isDemoMode) {
+        alert("Bạn đang ở chế độ Offline (chưa dán Firebase). Hãy bấm chọn 4 vai bên dưới để xem thử, hoặc dán firebaseConfig để chơi online!");
+        return;
+      }
+      const name = document.getElementById("playerName").value.trim() || "Điều tra viên 1";
+      const code = String(Math.floor(1000 + Math.random() * 9000));
+      state.roomCode = code;
+      state.playerSlot = "p1";
+
+      await set(ref(db, "rooms/" + code), {
+        status: "waiting",
+        safeUnlocked: false,
+        usbUnlocked: false,
+        twistTriggered: false,
+        timerEnd: 0,
+        players: {
+          p1: { name, role: "detective", ap: 2, voteSuspect: "", voteMethod: "" }
+        }
+      });
+      saveSession(code, "p1");
+      listenToRoom(code);
+    };
+
+    // VÀO PHÒNG ĐÃ CÓ (TỐI ĐA 4 NGƯỜI)
+    window.joinRoom = async function() {
+      if (isDemoMode) {
+        alert("Chưa có Firebase! Hãy dùng nút xem thử 4 vai bên dưới hoặc dán mã Firebase.");
+        return;
+      }
+      const name = document.getElementById("playerName").value.trim() || "Điều tra viên";
+      const code = document.getElementById("joinCodeInput").value.trim();
+      if (!code || code.length !== 4) {
+        alert("Vui lòng nhập đúng mã phòng 4 số!");
+        return;
+      }
+      const snap = await get(ref(db, "rooms/" + code));
+      if (!snap.exists()) {
+        alert("Không tìm thấy mã phòng này!");
+        return;
+      }
+      const room = snap.val();
+      if (room.status !== "waiting") {
+        alert("Phòng này đã bắt đầu ván chơi rồi!");
+        return;
+      }
+      const players = room.players || {};
+      let slot = "";
+      if (!players.p1) slot = "p1";
+      else if (!players.p2) slot = "p2";
+      else if (!players.p3) slot = "p3";
+      else if (!players.p4) slot = "p4";
+      else {
+        alert("Phòng đã đủ tối đa 4 người chơi!");
+        return;
+      }
+
+      state.roomCode = code;
+      state.playerSlot = slot;
+      await update(ref(db, `rooms/${code}/players/${slot}`), {
+        name, role: "detective", ap: 2, voteSuspect: "", voteMethod: ""
+      });
+      saveSession(code, slot);
+      listenToRoom(code);
+    };
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    // BẮT ĐẦU & CHIA VAI NGẪU NHIÊN (3 HOẶC 4 VAI)
+    window.startGame = async function() {
+      const snap = await get(ref(db, "rooms/" + state.roomCode));
+      const room = snap.val();
+      if (!room || !room.players) return;
+      const pKeys = Object.keys(room.players);
+      if (pKeys.length < 2) {
+        alert("Cần ít nhất 2 người (khuyên dùng 3–4 người) để bắt đầu!");
+        return;
+      }
+      const baseRoles = pKeys.length >= 4
+        ? ["detective", "forensic", "profiler", "cyber"]
+        : ["detective", "forensic", "profiler"];
+      const assigned = shuffle(baseRoles);
+
+      const updates = {
+        status: "playing",
+        timerEnd: Date.now() + 18 * 60 * 1000
+      };
+      pKeys.forEach((k, idx) => {
+        updates[`players/${k}/role`] = assigned[idx % assigned.length];
+        updates[`players/${k}/ap`] = 2;
+        updates[`players/${k}/voteSuspect`] = "";
+        updates[`players/${k}/voteMethod`] = "";
+      });
+      await update(ref(db, "rooms/" + state.roomCode), updates);
+    };
+
+    // LẮNG NGHE DỮ LIỆU THỜI GIAN THỰC TỪ FIREBASE
+    function listenToRoom(code) {
+      if (state.unsubscribe) state.unsubscribe();
+      state.unsubscribe = onValue(ref(db, "rooms/" + code), (snapshot) => {
+        const room = snapshot.val();
+        if (!room) return;
+        const players = room.players || {};
+        const me = players[state.playerSlot];
+        if (!me) return;
+
+        state.role = me.role;
+        state.ap = typeof me.ap === "number" ? me.ap : 2;
+        state.unlockedLocs = me.unlockedLocs || {};
+        state.twistTriggered = !!room.twistTriggered;
+
+        if (room.status === "waiting") {
+          showScreen("screenWaiting");
+          document.getElementById("displayRoomCode").textContent = code;
+          const list = document.getElementById("playerList");
+          list.innerHTML = "";
+          const keys = Object.keys(players).sort();
+          document.getElementById("playerCount").textContent = keys.length;
+          keys.forEach(k => {
+            const li = document.createElement("li");
+            li.textContent = `${players[k].name} (${k === "p1" ? "Chủ phòng" : "Điều tra viên"})`;
+            list.appendChild(li);
+          });
+          if (state.playerSlot === "p1") {
+            document.getElementById("btnStartGame").classList.remove("hidden");
+            document.getElementById("waitingHint").textContent =
+              keys.length < 3
+                ? "Khuyên dùng 3–4 người để đủ manh mối và kịch tính nhất."
+                : "Đã sẵn sàng! Bấm Bắt đầu để chia vai ngẫu nhiên.";
+          }
+        } else if (room.status === "playing") {
+          const pKeys = Object.keys(players);
+          const allVoted = pKeys.length > 0 && pKeys.every(k => players[k].voteSuspect && players[k].voteMethod);
+
+          if (allVoted) {
+            evaluateEnding(players, !!room.safeUnlocked, !!room.usbUnlocked);
+            return;
+          }
+
+          const voteVisible = !document.getElementById("screenVote").classList.contains("hidden");
+          const endVisible = !document.getElementById("screenEnding").classList.contains("hidden");
+          if (!voteVisible && !endVisible) {
+            showScreen("screenGame");
+          }
+
+          document.getElementById("gameRoomTag").textContent = code;
+          renderRoleUI();
+          if (room.timerEnd && room.timerEnd !== state.currentTimerEnd) {
+            startCountdown(room.timerEnd);
+          }
+
+          if (room.twistTriggered) updateTwistUI();
+
+          if (room.safeUnlocked && !state.safeUnlocked) {
+            state.safeUnlocked = true;
+            if (navigator.vibrate) navigator.vibrate([120, 60, 120]);
+          }
+          if (room.safeUnlocked) updateSafeUI();
+
+          if (room.usbUnlocked && !state.usbUnlocked) {
+            state.usbUnlocked = true;
+            if (navigator.vibrate) navigator.vibrate([150, 60, 150, 60, 200]);
+          }
+          if (room.usbUnlocked) updateUsbUI();
+
+          // Hiển thị tiến độ bỏ phiếu trên màn hình Vote
+          const votedCount = pKeys.filter(k => players[k].voteSuspect && players[k].voteMethod).length;
+          document.getElementById("voteProgressList").textContent =
+            `Đã chốt phiếu: ${votedCount} / ${pKeys.length} điều tra viên.`;
+          if (me.voteSuspect && me.voteMethod) {
+            document.getElementById("btnSubmitVote").disabled = true;
+            document.getElementById("voteStatusText").textContent =
+              "Bạn đã gửi phiếu! Đang chờ các thành viên còn lại...";
+          }
+        }
+      });
+    }
+
+    // CHẾ ĐỘ XEM THỬ OFFLINE TRÊN 1 MÁY
+    window.startOfflineDemo = function(roleKey) {
+      state.role = roleKey;
+      state.ap = 2;
+      state.unlockedLocs = {};
+      state.safeUnlocked = false;
+      state.usbUnlocked = false;
+      state.twistTriggered = false;
+      state.lastLocRenderKey = "";
+      document.getElementById("gameRoomTag").textContent = "DEMO";
+      document.getElementById("demoSwitchBar").classList.remove("hidden");
+      document.getElementById("twistBanner").classList.add("hidden");
+      document.getElementById("btnTriggerTwist").classList.remove("hidden");
+      document.getElementById("safeLockedArea").classList.remove("hidden");
+      document.getElementById("safeUnlockedArea").classList.add("hidden");
+      document.getElementById("usbSection").classList.add("hidden");
+      document.getElementById("usbLockedArea").classList.remove("hidden");
+      document.getElementById("usbUnlockedArea").classList.add("hidden");
+      document.getElementById("btnSubmitVote").disabled = false;
+      document.getElementById("voteStatusText").textContent = "";
+      showScreen("screenGame");
+      renderRoleUI();
+      startCountdown(Date.now() + 18 * 60 * 1000);
+    };
+
+    window.backToDemoMenu = function() {
+      showScreen("screenLobby");
+    };
+
+    function renderRoleUI() {
+      const r = ROLES_DATA[state.role];
+      if (!r) return;
+      document.getElementById("roleBadge").textContent = r.badge;
+      document.getElementById("roleTitle").textContent = r.title;
+      document.getElementById("roleBrief").textContent = r.brief;
+      document.getElementById("roleSecret").textContent = r.secret;
+      document.getElementById("apDisplay").textContent = `${state.ap} AP`;
+
+      const renderKey = JSON.stringify({ role: state.role, ap: state.ap, locs: state.unlockedLocs });
+      if (renderKey === state.lastLocRenderKey) return;
+      state.lastLocRenderKey = renderKey;
+
+      const container = document.getElementById("locationsContainer");
+      container.innerHTML = "";
+      LOCATIONS.forEach(loc => {
+        const isUnlocked = !!state.unlockedLocs[loc.id];
+        const btn = document.createElement("button");
+        btn.className = "loc-btn";
+        btn.textContent = isUnlocked ? `Đã mở: ${loc.name}` : `Khám xét: ${loc.name} (-1 AP)`;
+        btn.disabled = isUnlocked || state.ap <= 0;
+        btn.onclick = () => investigate(loc.id);
+        container.appendChild(btn);
+
+        if (isUnlocked) {
+          const clueDiv = document.createElement("div");
+          clueDiv.className = "clue-text";
+          clueDiv.textContent = r.clues[loc.id];
+          container.appendChild(clueDiv);
+        }
+      });
+    }
+
+    async function investigate(locId) {
+      if (state.ap <= 0 || state.unlockedLocs[locId]) return;
+      if (navigator.vibrate) navigator.vibrate(60);
+
+      if (isDemoMode) {
+        state.ap -= 1;
+        state.unlockedLocs[locId] = true;
+        renderRoleUI();
+        return;
+      }
+
+      const nextAp = Math.max(0, state.ap - 1);
+      const updates = {};
+      updates[`players/${state.playerSlot}/ap`] = nextAp;
+      updates[`players/${state.playerSlot}/unlockedLocs/${locId}`] = true;
+      await update(ref(db, "rooms/" + state.roomCode), updates);
+    }
+
+    function updateTwistUI() {
+      document.getElementById("twistBanner").classList.remove("hidden");
+      document.getElementById("btnTriggerTwist").classList.add("hidden");
+    }
+
+    function updateSafeUI() {
+      document.getElementById("safeLockedArea").classList.add("hidden");
+      document.getElementById("safeUnlockedArea").classList.remove("hidden");
+      document.getElementById("usbSection").classList.remove("hidden");
+    }
+
+    function updateUsbUI() {
+      document.getElementById("usbLockedArea").classList.add("hidden");
+      document.getElementById("usbUnlockedArea").classList.remove("hidden");
+    }
+
+    window.trySafeCode = async function() {
+      const val = document.getElementById("safeCodeInput").value.trim();
+      if (val === "1947") {
+        if (isDemoMode) {
+          state.safeUnlocked = true;
+          updateSafeUI();
+        } else {
+          await update(ref(db, "rooms/" + state.roomCode), { safeUnlocked: true });
+        }
+      } else {
+        if (navigator.vibrate) navigator.vibrate([100, 50, 100]);
+        alert("Sai mật mã két sắt! Hãy ghép lại dữ liệu của cả nhóm và tránh số thừa.");
+      }
+    };
+
+    window.tryUsbCode = async function() {
+      const val = document.getElementById("usbCodeInput").value.trim();
+      if (val === "2205") {
+        if (isDemoMode) {
+          state.usbUnlocked = true;
+          updateUsbUI();
+        } else {
+          await update(ref(db, "rooms/" + state.roomCode), { usbUnlocked: true });
+        }
+      } else {
+        if (navigator.vibrate) navigator.vibrate([100, 50, 100]);
+        alert("Sai mật khẩu USB! Gợi ý: nhập 4 số liền nhau theo định dạng HHMM lúc camera bị tắt.");
+      }
+    };
+
+    window.triggerTwist = async function() {
+      if (isDemoMode) {
+        if (state.twistTriggered) return;
+        state.twistTriggered = true;
+        state.ap += 1;
+        updateTwistUI();
+        renderRoleUI();
+        return;
+      }
+      const snap = await get(ref(db, "rooms/" + state.roomCode));
+      const room = snap.val();
+      if (!room || room.twistTriggered) return;
+      const updates = { twistTriggered: true };
+      const players = room.players || {};
+      Object.keys(players).forEach(k => {
+        updates[`players/${k}/ap`] = (players[k].ap ?? 2) + 1;
+      });
+      await update(ref(db, "rooms/" + state.roomCode), updates);
+    };
+
+    function startCountdown(endTime) {
+      state.currentTimerEnd = endTime;
+      if (state.timerInterval) clearInterval(state.timerInterval);
+      const tick = () => {
+        const diff = Math.max(0, endTime - Date.now());
+        const mins = Math.floor(diff / 60000);
+        const secs = Math.floor((diff % 60000) / 1000);
+        document.getElementById("timerDisplay").textContent =
+          `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+        if (diff === 0) clearInterval(state.timerInterval);
+      };
+      tick();
+      state.timerInterval = setInterval(tick, 1000);
+    }
+
+    window.goToVote = function() { showScreen("screenVote"); };
+    window.backToGame = function() { showScreen("screenGame"); };
+
+    window.submitVote = async function() {
+      const suspect = document.getElementById("voteSuspect").value;
+      const method = document.getElementById("voteMethod").value;
+      if (!suspect || !method) {
+        alert("Vui lòng chọn đầy đủ Hung thủ và Phương thức gây án!");
+        return;
+      }
+      if (isDemoMode) {
+        const fakePlayers = {
+          p1: { name: "Bạn (Demo)", voteSuspect: suspect, voteMethod: method }
+        };
+        evaluateEnding(fakePlayers, state.safeUnlocked, state.usbUnlocked);
+        return;
+      }
+      document.getElementById("btnSubmitVote").disabled = true;
+      document.getElementById("voteStatusText").textContent = "Đã gửi phiếu! Đang chờ thành viên khác...";
+      await update(ref(db, `rooms/${state.roomCode}/players/${state.playerSlot}`), {
+        voteSuspect: suspect,
+        voteMethod: method
+      });
+    };
+
+    // HỆ THỐNG TÍNH TOÁN 6 KẾT CỤC (XỬ LÝ ĐA SỐ QUÁ BÁN CHO CẢ 3 & 4 NGƯỜI)
+    function evaluateEnding(players, safeOpened, usbOpened) {
+      if (state.timerInterval) clearInterval(state.timerInterval);
+      showScreen("screenEnding");
+      const list = Object.values(players);
+      const countSuspect = {};
+      const countMethod = {};
+      const summaryEl = document.getElementById("endingSummary");
+      summaryEl.innerHTML = "";
+
+      list.forEach(p => {
+        countSuspect[p.voteSuspect] = (countSuspect[p.voteSuspect] || 0) + 1;
+        countMethod[p.voteMethod] = (countMethod[p.voteMethod] || 0) + 1;
+        const li = document.createElement("li");
+        li.textContent = `${p.name}: ${SUSPECT_LABELS[p.voteSuspect] || p.voteSuspect} — ${METHOD_LABELS[p.voteMethod] || p.voteMethod}`;
+        summaryEl.appendChild(li);
+      });
+
+      const maxSuspectVotes = Math.max(...Object.values(countSuspect));
+      const topSuspects = Object.keys(countSuspect).filter(k => countSuspect[k] === maxSuspectVotes);
+      const isMajoritySuspect = topSuspects.length === 1 && maxSuspectVotes > list.length / 2;
+
+      const maxMethodVotes = Math.max(...Object.values(countMethod));
+      const topMethods = Object.keys(countMethod).filter(k => countMethod[k] === maxMethodVotes);
+      const isMajorityMethod = topMethods.length === 1 && maxMethodVotes > list.length / 2;
+
+      let badge = "", title = "", desc = "";
+      if (!isMajoritySuspect) {
+        badge = "KẾT CỤC 6 / 6 • THẤT BẠI";
+        title = "NỘI BỘ CHIA RẼ";
+        desc = "Các điều tra viên không đạt được đa số phiếu quá bán (hòa phiếu hoặc chia rẽ ý kiến). Trong lúc vụ án bế tắc, Ông Khải tẩu tán toàn bộ hồ sơ và biến mất ra nước ngoài.";
+      } else if (topSuspects[0] !== "Khai") {
+        badge = "KẾT CỤC 5 / 6 • THẢM KỊCH";
+        title = "OAN ÁN THẾ KỶ";
+        desc = `Cả nhóm đã đồng thuận bắt nhầm ${SUSPECT_LABELS[topSuspects[0]] || topSuspects[0]}. Hung thủ thật là Ông Khải mỉm cười rời khỏi tòa nhà và xóa sạch mọi dấu vết còn lại.`;
+      } else if (!isMajorityMethod || topMethods[0] !== "Poison") {
+        badge = "KẾT CỤC 4 / 6 • SAI LẦM CHÍ MẠNG";
+        title = "HỒ SƠ BỊ BÁC BỎ TẠI TÒA";
+        desc = "Bạn chỉ đúng mặt Ông Khải, nhưng cả nhóm kết luận sai hoặc không thống nhất được phương thức gây án! Luật sư dựa vào kết quả độc tố để bác bỏ hoàn toàn cáo trạng.";
+      } else if (!safeOpened) {
+        badge = "KẾT CỤC 3 / 6 • NUỐI TIẾC";
+        title = "HUNG THỦ TRẮNG ÁN DO THIẾU VẬT CHỨNG";
+        desc = "Chính xác là Ông Khải đầu độc nạn nhân! Tuy nhiên vì không mở được két sắt (mã 1947), cảnh sát thiếu hợp đồng giả mạo và hóa đơn thuốc nên buộc phải cho ông ta tại ngoại.";
+      } else if (!usbOpened) {
+        badge = "KẾT CỤC 2 / 6 • PHÁ ÁN THÀNH CÔNG";
+        title = "CÔNG LÝ MỘT NỬA";
+        desc = "Nhóm đã bắt giữ thành công Ông Khải cùng bằng chứng thép trong két sắt 1947! Thế nhưng vì bỏ sót mật khẩu USB (2205), mắt xích ngắt camera lúc 22:05 vẫn mãi nằm trong bóng tối.";
+      } else {
+        badge = "KẾT CỤC 1 / 6 • TRUE SECRET ENDING";
+        title = "CHÂN TƯỚNG KÉP — PHÁ ÁN HOÀN HẢO";
+        desc = "Đỉnh cao! Nhóm đã lật mở cả két sắt 1947 lẫn USB mật 2205, vạch trần toàn bộ âm mưu đầu độc, thuê Quản gia Tư đánh lạc hướng và vụ xóa log camera nội bộ!";
+      }
+
+      document.getElementById("endingBadge").textContent = badge;
+      document.getElementById("endingTitle").textContent = title;
+      document.getElementById("endingDesc").textContent = desc;
+    }
+
+    window.resetAll = function() {
+      clearSessionAndReload();
+    };
+  </script>
+</body>
+</html>
