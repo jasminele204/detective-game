@@ -499,7 +499,7 @@
 
   <!-- =========================================================================
        KHO HỒ SƠ MẶC ĐỊNH: VỤ 01 (BẢN V3.0 KÍN KẼ, RÙNG RỢN, CÂN BẰNG 4 NGHI PHẠM)
-       Các vụ 02..15 sẽ tự động nạp từ thư mục ./cases/case02.js ... case15.js
+       Các vụ 02..20 sẽ tự động nạp từ thư mục ./cases/case02.js ... case20.js
        ========================================================================= -->
   <script>
     window.CASE_BANK = window.CASE_BANK || {};
@@ -691,7 +691,7 @@
     };
   </script>
 
-  <!-- LÕI VẬN HÀNH V3.0 + FIREBASE + ĐỒNG PHẠM + TỰ ĐỘNG NẠP VỤ 02..15 -->
+  <!-- LÕI VẬN HÀNH V3.0 + FIREBASE + ĐỒNG PHẠM + TỰ ĐỘNG NẠP VỤ 02..20 -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getDatabase, ref, set, get, update, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
@@ -713,10 +713,10 @@
     const SESSION_KEY = "noir_detective_session_v3";
     const LAST_CASE_KEY = "noir_last_case_v3";
 
-    // TỰ ĐỘNG NẠP CÁC FILE VỤ ÁN TỪ ./cases/case02.js ĐẾN ./cases/case15.js
+    // TỰ ĐỘNG NẠP CÁC FILE VỤ ÁN TỪ ./cases/case02.js ĐẾN ./cases/case20.js
     function loadExternalCases() {
       const tasks = [];
-      for (let i = 2; i <= 15; i++) {
+      for (let i = 2; i <= 20; i++) {
         const num = String(i).padStart(2, "0");
         tasks.push(new Promise((resolve) => {
           const s = document.createElement("script");
@@ -737,7 +737,7 @@
       const list = getSortedCases();
       const totalTruths = list.length * 2;
       document.getElementById("caseCountPill").textContent =
-        `Kho hồ sơ hiện có: ${list.length} / 15 vụ án (${totalTruths} chân tướng)`;
+        `Kho hồ sơ hiện có: ${list.length} / 20 vụ án (${totalTruths} chân tướng)`;
 
       const mainSel = document.getElementById("caseSelect");
       const demoSel = document.getElementById("demoCasePick");
