@@ -10,175 +10,175 @@ window.CASE_BANK["case06"] = {
     const p4 = code1.slice(3, 4);
 
     const base = {
-      tag: "HỒ SƠ #06 • TỪ ĐƯỜNG HỌ NGUYỄN — ĐÊM GIÔNG",
+      tag: "HỒ SƠ #06 • TỪ ĐƯỜNG HỌ NGUYỄN — ĐÊM CÚNG THẤT",
       title: "LỄ CÚNG THẤT TẠI TỪ ĐƯỜNG CỔ",
-      intro: "Mưa giông quất ràn rạt lên mái ngói rêu phong, hương trầm trong từ đường họ Nguyễn quyện đặc mùi ẩm lạnh. Đêm nay làm lễ cúng thất 49 ngày cho cụ trưởng tộc cũ. Đúng 23:30, khi cả 4 người thân tín gõ cửa gian hậu đường không thấy hồi âm rồi đẩy cánh cửa gỗ lim khép hờ bước vào, ánh nến chập chờn soi rõ cảnh tượng rợn người: tân trưởng tộc Nguyễn Khải (62 tuổi, gầy gò sau trận ốm nặng, chỉ khoảng 52kg) đang treo lơ lửng trên đoạn dây thừng buộc vắt qua thanh xà ngang gỗ lim thấp. Chiếc ghế gỗ đổ nghiêng dưới chân, trên bàn trà ngay sát đó vẫn còn bát thuốc sắc thảo dược nâu sẫm uống dở nửa bát cùng mảnh giấy tạ lỗi tổ tiên viết bằng bút lông.",
+      intro: "Đêm chung thất 49 ngày cụ tổ, giông sét quần thảo mái ngói rêu phong của ngôi từ đường cổ nằm sâu cuối làng, nước lũ dâng ngập phăng cây cầu tre nối ra đường huyện. Đúng 23:30, khi gọi cửa gian thờ phụ (nơi cất giữ gia phả gốc) mãi không thấy thưa, mọi người cậy chấn song cửa sổ gỗ phía sau thì rợn tóc gáy: tộc trưởng Nguyễn Khắc Trọng (66 tuổi) đang treo lơ lửng trên thanh xà ngang thấp bằng một sợi dây đàn nhị mảnh như dao, chiếc ghế đẩu đổ lăn dưới chân. Trên sập gụ bên cạnh, ấm thuốc sắc bằng đất nung vỡ tan tành, khói hương đặc quánh đến nghẹt thở.",
       timeline: [
-        "19:30 — Lễ cúng thất 49 ngày tại gian chính từ đường bắt đầu; đủ 4 người (Quyên, Tùng, Bách, Lệ) đều có mặt.",
-        "21:30 — Khách họ hàng ra về hết vì trời nổi sấm chớp lớn. Ông Khải vào gian hậu đường nghỉ, hẹn đúng 23:30 gọi riêng 4 người vào công bố di chúc đất hương hỏa 4.000m².",
-        "21:55 — Bà Quyên bưng bát thuốc sắc nóng đặt lên bàn hậu đường cho ông Khải rồi quay ra bếp sau dọn mâm.",
-        "22:35 — Sét đánh trúng trạm biến áp đầu làng khiến toàn bộ từ đường mất điện tối om suốt 10 phút (22:35–22:45), chỉ còn ánh nến thờ leo lét.",
-        "23:30 — Đến giờ họp di chúc, cả 4 người đẩy cửa gian hậu đường phát hiện ông Khải treo cổ tử vong."
+        "19:00 — Lễ cúng thất kết thúc; giông bão lớn cuốn trôi cầu tre khiến cả 4 người (Hưng, Chi, Đạt, Mận) buộc phải ở lại từ đường qua đêm.",
+        "20:40 — Ông Trọng nổi giận tuyên bố sáng mai sẽ mở rương gia phả gốc công bố một bí mật huyết thống bị giấu kín và chốt dứt điểm số phận khu đất hương hỏa trị giá 40 tỷ.",
+        "21:10 — Bà Mận bưng chén thuốc sắc từ bếp sau lên; ông Trọng uống cạn rồi đi vào gian thờ phụ cài chốt cửa trước nghỉ ngơi.",
+        "22:00 — Một tia sét đánh trúng cây đa gần cổng tam quan làm cả từ đường cúp điện tối đen như mực suốt 12 phút (22:00–22:12).",
+        "23:30 — Gọi cửa không ai đáp, mọi người cậy cửa sổ gỗ phía sau và phát hiện thi thể ông Trọng."
       ],
       suspects: [
-        { id: "Quyen", name: "Bà Quyên (Em dâu góa, 54 tuổi)", desc: "Người trực tiếp sắc thuốc bổ cho ông Khải mỗi tối và rất rành cây thuốc nam sau vườn. Đang bị ông Khải ép giao lại 4.000m² đất hương hỏa nơi hai mẹ con bà sinh sống để bán cho dự án." },
-        { id: "Tung", name: "Tùng (Cháu đích tôn, 28 tuổi)", desc: "Nhạc công đàn nhị trong đội tế lễ dòng họ, người đứng đầu danh sách thừa kế trưởng tộc. Chiều nay vừa cãi vã kín với ông Khải trong hậu đường; một sợi dây đàn trong hộp của anh ta mới được thay." },
-        { id: "Bach", name: "Ông Bách (Thầy cúng giữ sổ gia phả, 58 tuổi)", desc: "Người giữ chìa khóa tủ gia phả và có nét chữ bút lông giống hệt mảnh giấy tạ lỗi đặt dưới chân đèn. Bị ông Khải nghi biển thủ 300 triệu tiền công đức tu sửa từ đường." },
-        { id: "Le", name: "Lệ (Con gái út ông Khải, 30 tuổi)", desc: "Bị cha từ mặt và gạch tên khỏi di chúc vì lấy chồng ngoại tộc. Tối nay lúc 21:50 bị nhìn thấy lén ra vườn thuốc sau nhà và đốt mảnh giấy gì đó bên miệng giếng cổ." }
+        { id: "Hung", name: "Hưng (Cháu đích tôn — chi thứ)", desc: "Ngập đầu trong nợ nần vì đầu cơ đất, tha thiết muốn bán mảnh đất hương hỏa 40 tỷ nhưng bị ông Trọng phản đối kịch liệt. Cãi nhau lớn lúc 20:45 và lớn lên từ vùng núi nên rất rành thảo dược rừng." },
+        { id: "Chi", name: "Chi (Vợ hai kém 30 tuổi của ông Trọng)", desc: "Mới cưới được 3 năm, vừa bị ông Trọng nghi ngờ ngoại tình và dọa gạch tên khỏi di chúc. Bị bắt gặp đứng rình sát cửa sổ gian thờ phụ lúc 21:20 và có lọ thuốc an thần mạnh trong túi." },
+        { id: "Dat", name: "Đạt (Nghệ nhân đàn nhị kiêm người chép gia phả)", desc: "Được họ tộc thuê chép lại gia phả và chơi đàn nhị trong lễ cúng. Sợi dây dùng để treo nạn nhân giống hệt dây đàn nhị dự phòng trong hộp đàn anh ta mang theo tối nay!" },
+        { id: "Man", name: "Bà Mận (Người trông từ đường 20 năm & bốc thuốc nam)", desc: "Trực tiếp sắc ấm thuốc cho ông Trọng uống lúc 21:10 và giữ chìa khóa kho thảo dược phía sau từ đường. Con trai bà từng bị ông Trọng đuổi khỏi họ tộc đầy nhục nhã 10 năm trước." }
       ],
       methods: [
-        { id: "PoisonHerb", label: "Bỏ lá ngón vào ấm thuốc sắc gây liệt hô hấp rồi dùng dây kéo treo xác giả tự vẫn" },
-        { id: "FiddleWire", label: "Dùng dây thép đàn nhị siết cổ từ sau lưng rồi treo dây thừng giả tự vẫn" },
-        { id: "TrueSuicide", label: "Ông Khải tự uống quá liều thuốc an thần rồi tự treo cổ tạ lỗi tổ tiên" }
+        { id: "Gelsemium", label: "Bỏ độc lá ngón vào ấm thuốc sắc rồi treo xác lên xà sau khi chết giả tự vẫn" },
+        { id: "FiddleStrangle", label: "Dùng dây đàn nhị siết cổ sống từ phía sau rồi mới treo xác lên xà và hất vỡ ấm thuốc" },
+        { id: "SelfHang", label: "Nạn nhân uống thuốc an thần quá liều rồi tự treo cổ vì áp lực gia tộc" }
       ],
       motives: [
-        { id: "AncestralLand", label: "Ngăn bị cướp trắng mảnh đất hương hỏa 4.000m² nơi mẹ con nương tựa" },
-        { id: "FakeLineage", label: "Che giấu bí mật thân thế con ngoài giá thú vừa bị lộ qua kết quả xét nghiệm ADN" },
-        { id: "FundEmbezzle", label: "Bịt đầu mối vụ biển thủ 300 triệu tiền công đức hoặc trả thù bị gạch tên di chúc" }
+        { id: "AncestralLand", label: "Thâu tóm quyền định đoạt khu đất hương hỏa 40 tỷ để trả món nợ sắp vỡ" },
+        { id: "Bloodline", label: "Che giấu bí mật thân thế thật bị vạch trần trong trang gia phả gốc sắp công bố sáng mai" },
+        { id: "Banishment", label: "Trả thù việc con trai bị đuổi khỏi họ tộc hoặc tranh giành quyền thừa kế của vợ hai" }
       ],
       locations: [
-        { id: "loc1", name: "1. Gian hậu đường, thanh xà gỗ lim & thi thể ông Khải" },
-        { id: "loc2", name: "2. Bàn trà hậu đường, bát thuốc sắc & mảnh giấy bút lông" },
-        { id: "loc3", name: "3. Bếp sau (nồi sắc thuốc), vườn thuốc nam & giếng cổ" },
-        { id: "loc4", name: "4. Gian thờ chính, hộp đàn nhị & hành lang buồng ngủ phụ" },
-        { id: "loc5", name: "5. Tủ gia phả khóa gỗ & nhà trưởng thôn sát vách" }
+        { id: "loc1", name: "1. Gian thờ phụ, xà ngang treo xác & cửa sổ gỗ phía sau" },
+        { id: "loc2", name: "2. Gian bếp sau, kho thảo dược khô & hành lang nối sân sau" },
+        { id: "loc3", name: "3. Chính điện, hộp đàn nhị của Đạt & hành lý của Hưng, Chi" },
+        { id: "loc4", name: "4. Cổng tam quan, mái hiên ngoài trời & chốt trực dân quân thôn" },
+        { id: "loc5", name: "5. Bàn đọc sách của ông Trọng & chiếc ấm thuốc sắc vỡ" }
       ],
-      lock1Title: "Hòm gỗ mun khóa số trong tủ gia phả (Khóa 4 chữ số)",
-      lock1Prompt: "Ghép 4 chữ số mật mã nằm rải rác trong hồ sơ các thành viên (tránh nhầm với số lễ 49 ngày gây nhiễu):"
+      lock1Title: "Rương gỗ lim đựng Gia Phả Gốc (Khóa đồng 4 chữ số)",
+      lock1Prompt: "Ghép 4 chữ số mật mã nằm rải rác trong hồ sơ các điều tra viên (tránh nhầm với số 49 ngày cúng thất):"
     };
 
     if (variant === "A") {
       return {
         ...base,
         code1,
-        code2: "2225",
-        solution: { suspect: "Quyen", method: "PoisonHerb", motive: "AncestralLand" },
-        twistText: "Gió giông thổi bật tung nắp thùng rác sau bếp! Một nắm bã thuốc sắc ướt nhẹp văng ra sàn, lẫn trong những lát cam thảo khô là vài mẩu lá hình mũi giáo có gân nổi rõ — đặc trưng của loại độc dược mọc hoang vùng núi! Cả đội được cộng thêm +1 lượt khám nghiệm.",
-        lock1Unlocked: `Mở được hòm gỗ mun (mã ${code1})! Bên trong có 2 văn bản chấn động: (1) Biên lai xác nhận ông Bách đã hoàn trả đủ tiền tu sửa từ đường từ tuần trước; (2) Bản hợp đồng đặt cọc 8 tỷ đồng ông Khải đã ký bán trọn mảnh đất hương hỏa 4.000m² kèm thông báo cưỡng chế đuổi mẹ con <strong>bà Quyên</strong> ra khỏi nhà vào đầu tháng sau! Kèm theo là <strong>máy ghi âm cũ ông Khải dùng đọc gia phả khóa mã 4 số</strong> dán giấy: <em>"Mật khẩu = Giờ:Phút (HHMM) chính xác lúc ông Khải ngừng thở."</em>`,
-        lock2Title: "Máy ghi âm gia phả trong hòm gỗ mun (HHMM)",
-        lock2Prompt: "Suy luận mốc giờ:phút (4 số liền nhau) lúc nạn nhân tử vong dựa vào mốc sét đánh mất điện (22:35) và kết quả pháp y:",
-        lock2Unlocked: "Giải mã bản thu (22:25)! Từ 22:18 vang lên tiếng ông Khải ho sặc, giọng rít lên đầy kinh hãi: <em>'Bát thuốc này... sao chát cổ, mắt sụp xuống không mở nổi... chị Quyên, chị bỏ gì vào thuốc của tôi?!'</em> rồi tiếng ngã vật xuống sập gỗ lúc 22:25! Mười một phút sau (22:36, ngay khi sấm sét làm tắt phụt đèn) có tiếng dây thừng rít nặng nề kéo qua thanh xà gỗ lim thấp!",
-        fullTruth: "<strong>Bà Quyên (Em dâu góa)</strong> là hung thủ. Phát hiện ông Khải lén ký bán sạch 4.000m² đất hương hỏa đẩy mẹ con bà ra đường, bà Quyên lén hái nắm lá ngón khô (một loại cây độc từng được người buôn thuốc vùng cao để sót sau vườn) sắc chung vào ấm thuốc bổ tối nay nhằm dùng vị đắng thuốc bắc át mùi. Ông Khải uống nửa bát lúc 22:15 và ngừng thở do liệt hô hấp lúc <strong>22:25</strong>. Lo sợ ai cũng lập tức nghi người nấu thuốc là mình, đúng lúc sét đánh mất điện lúc 22:35, bà Quyên lẻn vào hậu đường, tận dụng thanh xà gỗ lim thấp làm điểm tời kéo thi thể gầy yếu của ông Khải lên treo giả tự vẫn bằng đoạn dây thừng phơi đồ, đặt thêm tờ văn khấn cũ cắt mép của ông Bách dưới chân đèn để dựng màn kịch tự sát.",
+        code2: "2145",
+        solution: { suspect: "Hung", method: "Gelsemium", motive: "AncestralLand" },
+        twistText: "Một đợt gió lốc quật bung cánh cửa kho thảo dược phía sau bếp! Dưới nền đất ẩm sát vách gỗ lộ ra một túi vải rách đựng rễ cây lá ngón khô mới bị giật tung cùng dấu giày da bùn đất cỡ 42 in hằn hướng thẳng về phía cửa sổ gian thờ phụ! Cả đội được cộng thêm +1 lượt khám nghiệm.",
+        lock1Unlocked: `Mở được rương gia phả (mã ${code1})! Bên trong có 2 văn bản gây chấn động: (1) Trang gia phả bị giấu thực ra ghi rõ Đạt chính là con rơi thất lạc của cụ cố — hoàn toàn có máu mủ họ Nguyễn nên anh ta không cần sợ bị vạch mặt; (2) Bản di chúc viết tay của ông Trọng ký chiều nay tuyên bố hiến vĩnh viễn khu đất hương hỏa làm di tích họ tộc (cấm bán dưới mọi hình thức), đồng thời nêu rõ <strong>Hưng</strong> đã tự ý lấy giấy tờ giả đi cầm cố mảnh đất này lấy 15 tỷ nợ xã hội đen! Kèm theo là <strong>máy ghi âm nhỏ khóa mã 4 số</strong> dán giấy: <em>"Mật khẩu = Giờ:Phút (HHMM) chính xác lúc ông Trọng ngừng thở."</em>`,
+        lock2Title: "Máy ghi âm di chúc giấu trong rương gia phả (HHMM)",
+        lock2Prompt: "Suy luận đúng mốc giờ:phút (4 số liền nhau) lúc nạn nhân tử vong từ mốc sét đánh cúp điện (22:00) và kết quả pháp y:",
+        lock2Unlocked: "Giải mã máy ghi âm (21:45)! Từ 21:32 vang lên tiếng thở đứt quãng đầy kinh hãi của ông Trọng trong gian thờ khóa kín: <em>'Chén thuốc... sao lưỡi cứng đờ, mắt tối sầm lại thế này... tay chân không nhấc lên được... ai đã...'</em> rồi tiếng gục xuống sập gụ im bặt lúc 21:45! Đúng 22:02 trong bóng tối mất điện vang lên tiếng then cửa sổ gỗ bật khẽ, tiếng kéo lê nặng nhọc và giọng <strong>Hưng</strong> thở hồng hộc: <em>'Ông muốn tôi chết dưới tay bọn đòi nợ thì đừng trách... cứ để mọi người tưởng bà Mận đầu độc hay ông tự vẫn đi!'</em>",
+        fullTruth: "<strong>Hưng (Cháu đích tôn)</strong> là hung thủ. Đã lén dùng giấy tờ giả cầm cố khu đất hương hỏa 40 tỷ để gánh khoản nợ 15 tỷ sắp vỡ, Hưng hoảng loạn khi biết sáng mai ông Trọng sẽ chốt giữ đất vĩnh viễn. Từng lớn lên ở vùng núi, Hưng lẻn vào kho thảo dược sau bếp lấy rễ cây lá ngón khô giã vụn, canh đúng 20:58 lúc bà Mận ra đóng cửa sổ tránh bão liền đổ bột lá ngón vào ấm thuốc đang sắc (để biến bà Mận thành kẻ thế mạng!). Ông Trọng uống thuốc lúc 21:10 và tử vong do liệt hô hấp lúc <strong>21:45</strong>. Chờ đúng lúc sét đánh cúp điện 22:00, Hưng lén lấy sợi dây đàn nhị dự phòng trong hộp đàn của Đạt (để đổ nghi ngờ sang Đạt), chui qua cửa sổ gỗ phía sau gian thờ phụ mà hắn đã rút lỏng chốt từ chiều, treo thi thể ông Trọng lên thanh xà ngang thấp rồi đập vỡ ấm thuốc nhằm dàn dựng hiện trường tự vẫn hoặc án mạng mù mờ.",
         roles: {
           detective: {
             badge: "ĐIỀU TRA VIÊN HIỆN TRƯỜNG",
-            title: "Khám nghiệm xà ngang, dấu kéo & bếp thuốc",
-            brief: "Bạn phụ trách đọc dấu vết vật lý trên xà gỗ, nút thắt dây thừng, bếp sau và các vật chứng phi tang.",
-            secret: "Hộp đàn nhị của Tùng có sợi dây mới thay và nét chữ tờ giấy giống hệt ông Bách — đừng bị những chi tiết lộ thiên đó đánh lừa khỏi dấu vết trên thanh xà gỗ!",
+            title: "Khám nghiệm gian thờ & dấu vết đột nhập",
+            brief: "Bạn phụ trách kiểm tra khóa cửa, chấn song cửa sổ, xà ngang, kho thảo dược và các vật chứng xung quanh.",
+            secret: "Đạt trông rất lầm lì và sợi dây treo xác lại chính là dây đàn nhị — hãy soi thật kỹ dấu chân và chốt cửa sổ thay vì bị sợi dây dẫn mũi!",
             clues: {
-              loc1: "Chi tiết lật tẩy hiện trường treo cổ: Trên mặt trên thanh xà gỗ lim (chỉ cao 2m1) có hai rãnh mòn sâu và xơ dây thừng chạy dọc theo một hướng kéo từ dưới lên — dấu hiệu ai đó đã vắt dây qua xà như ròng rọc để KÉO MỘT CƠ THỂ ĐÃ BẤT ĐỘNG LÊN CAO! Chiếc ghế gỗ đổ cạnh đó lại nằm cách chân nạn nhân tới gần 1 mét, góc đổ quá xa để nạn nhân tự đạp ngã. Mặt sau khung bài vị đặt cạnh tủ có nét khắc cũ: '2 số đầu hòm gỗ mun là năm dựng lại từ đường: 19" + p12 + "' (lấy 2 số cuối " + p12 + ").",
-              loc2: "Soi mép tờ giấy 'tạ lỗi tổ tiên' viết bằng bút lông: cạnh trên tờ giấy bị kéo cắt gọn mới toanh — thực chất đây chỉ là nửa dưới của một tờ sớ văn khấn mẫu do ông Bách viết thừa tuần trước bị ai đó cắt ra giả làm thư tuyệt mệnh!",
-              loc3: "Siêu đất sắc thuốc sau bếp đã được rửa sạch bóng bất thường dù tối muộn; nhưng trong thùng rác ẩm sau bếp có vài mẩu lá độc xanh thẫm chưa nát hết nằm lẫn trong bã thuốc bắc. Còn bên giếng cổ chỉ có tro tàn của một phong bì thư tình cũ Lệ đốt hồi 21:50.",
-              loc4: "Kiểm tra hộp đàn nhị của Tùng: sợi dây cũ bị đứt vẫn nằm cuộn gọn trong ngăn hộp, đầu đứt tưa rỉ sét tự nhiên do căng lâu ngày chứ không hề có vết máu hay da người.",
-              loc5: "Trên khóa đồng của tủ gia phả không có dấu cạy; dấu vân tay mới nhất trên ấm thuốc sắc chỉ có duy nhất của bà Quyên và nạn nhân."
+              loc1: "Cửa trước gian thờ cài chốt gỗ trong nguyên vẹn, nhưng then cài cửa sổ gỗ phía sau lại lỏng toẹt như đã bị rút hờ từ trước! Trên bệ cửa sổ in mờ một vết bùn dính rêu cỏ của đế giày da cỡ 42 (cỡ giày Hưng) và mặt trên thanh xà gỗ có vết dây trượt kéo vật nặng từ dưới lên (dấu hiệu kéo xác chết chứ không phải người tự bước khỏi ghế!). Khắc chìm mặt trong chân đế lư hương: '2 số đầu rương gia phả là đời trưởng tộc hiện tại: đời " + p12 + "'.",
+              loc2: "Trong bếp sau, trên thớt gỗ cạnh bếp sắc thuốc còn vương vài mẩu vụn vỏ rễ cây lá ngón tươi mới giã vội bằng chày đá. Cánh cửa kho thảo dược có vết cậy nhẹ ở móc khóa sắt (bà Mận có chìa khóa nên không cần cậy!).",
+              loc3: "Hộp đàn nhị của Đạt đặt hớ hênh ngay góc chính điện bị mở khóa lỏng, thiếu mất 1 sợi dây dự phòng. Trong túi xách của Chi có 1 lọ thuốc an thần nhưng còn nguyên tem niêm phong chưa bóc!",
+              loc4: "Dưới mái hiên ngoài sân sau có vệt bùn kéo dài từ hông bếp vòng ra sau cửa sổ gian thờ phụ; kẹt ở cành rào tre là một mảnh vải áo sơ mi kẻ sọc màu xám — trùng chiếc áo Hưng mặc tối nay!",
+              loc5: "Dưới gầm sập gụ gian thờ có một đôi tất dính bùn của ông Trọng? Không — đó là một chiếc khăn tay thêu chữ cái viết tắt của Hưng bị rơi khi kéo vật nặng, có mùi nhựa lá cây hăng đặc trưng!"
             }
           },
           forensic: {
             badge: "BÁC SĨ PHÁP Y",
             title: "Giám định tử thi & độc chất học",
-            brief: "Bạn phụ trách xác định nạn nhân chết trước hay sau khi bị treo cổ, kiểm tra vết siết và phân tích độc tố.",
-            secret: "CẢNH BÁO: Kiểm tra phản ứng sống ở rãnh siết cổ là ranh giới sống còn phân biệt tự sát, siết cổ thật hay treo xác giả sau khi đầu độc!",
+            brief: "Bạn phụ trách phân biệt treo cổ sống, siết cổ sống hay đầu độc trước khi treo và tính chính xác giờ chết.",
+            secret: "CẢNH BÁO PHÁP Y: Một xác chết bị treo lên xà sau khi tắt thở nhìn bề ngoài giống hệt tự tử — chỉ có phản ứng sống ở rãnh dây và vết hoen tử thi mới vạch trần màn kịch!",
             clues: {
-              loc1: "Phát hiện chí mạng: Vết hằn dây thừng trên cổ nạn nhân hoàn toàn nhợt nhạt, da bợt màu và KHÔNG hề có xuất huyết vi thể sống dưới rãnh siết, cũng KHÔNG có rãnh dây kim loại mảnh nào khác — chứng minh 100% nạn nhân bị treo lên xà SAU KHI ĐÃ TỬ VONG! Dựa vào thân nhiệt và độ cứng cơ hàm, nạn nhân đã tắt thở TRƯỚC lúc sét đánh mất điện (22:35) đúng 10 phút!",
-              loc2: "Xét nghiệm nhanh dịch dạ dày và phần thuốc nâu sẫm còn đọng trong bát trên bàn hậu đường: dương tính cực mạnh với Koumine và Gelsemine — hai độc tố chí mạng của cây LÁ NGÓN gây sụp mi, liệt cơ hô hấp chỉ sau 10 phút uống!",
-              loc3: "Kiểm tra mẫu lá hình mũi giáo nhặt được trong bã thuốc rác bếp: khớp hoàn toàn với lá ngón khô! Mặt dưới chiếc hộp gỗ đựng hương trầm trong bếp sau có dán mẩu giấy nhắc của ông Khải: 'Chữ số thứ 3 hòm gỗ mun là " + p3 + "'.",
-              loc4: "Khám lòng bàn tay bà Quyên thấy một vết trầy đỏ dài hằn ngang lòng bàn tay phải — đúng kiểu vết rát da do kéo mạnh sợi dây thừng thô qua thanh xà gỗ!",
-              loc5: "Khám tay Tùng và Lệ hoàn toàn sạch sẽ, không có vết dây thép cứa hay nhựa cây độc bám trên móng tay."
+              loc1: "Phát hiện lật ngược vụ án: Rãnh hằn dây đàn nhị trên cổ nạn nhân hoàn toàn NHẠT MÀU, KHÔNG có tụ máu dưới da (không có phản ứng sống), xương móng nguyên vẹn — chứng tỏ ông Trọng ĐÃ CHẾT TRƯỚC KHI BỊ TREO LÊN XÀ! Hơn nữa, vết hoen tử thi đọng mờ ở vùng lưng (tư thế nằm ngửa trên sập trước khi bị nhấc lên treo). Đồng tử giãn rộng tối đa, phổi xung huyết nặng — dấu hiệu kinh điển của ngộ độc alkaloid lá ngón gây liệt cơ hô hấp! Dựa vào thân nhiệt, nạn nhân đã ngừng thở TRƯỚC lúc sét đánh cúp điện (22:00) đúng 15 phút!",
+              loc2: "Lấy mẫu cặn trong mảnh vỡ ấm thuốc sắc và dịch dạ dày nạn nhân thử nhanh: dương tính cực mạnh với Gelsemine — độc tố chết người trong rễ cây lá ngón!",
+              loc3: "Bàn tay bà Mận chỉ dính mùi thuốc bắc thông thường, hoàn toàn không có vết nhựa đắng hay vết xước do cậy móc khóa kho thảo dược. Dán dưới nắp tráp đựng thẻ bài chính điện có ghi: 'Chữ số thứ 3 rương gia phả là " + p3 + "'.",
+              loc4: "Khám lòng bàn tay 4 nghi phạm: hai bàn tay Đạt chai sạn đều kiểu chơi đàn không có vết cứa mới; ngược lại, lòng bàn tay phải của Hưng có một vết hằn đỏ dài do kéo vật nặng bằng dây mảnh và kẽ móng tay dính bụi rễ cây khô!",
+              loc5: "Mẫu máu hoàn toàn âm tính với thuốc ngủ và thuốc an thần — bác bỏ giả thuyết tự tử hay bị Chi cho uống thuốc ngủ."
             }
           },
           profiler: {
             badge: "CÁN BỘ THẨM VẤN",
             title: "Thẩm vấn lời khai & đối chiếu ngoại phạm",
-            brief: "Bạn phụ trách khai thác mâu thuẫn lời khai, ngoại phạm trong khung 22:00–22:45 và động cơ thật của 4 nghi phạm.",
-            secret: "Bà Quyên tỏ ra vô cùng bình thản và thương xót nạn nhân, trong khi Tùng và Lệ lại cực kỳ nóng nảy — hãy cẩn thận với kẻ đóng kịch giỏi nhất!",
+            brief: "Bạn phụ trách đối chiếu lời khai từng khoảng thời gian và bóc tách mối quan hệ chằng chịt trong họ tộc.",
+            secret: "Bà Mận giữ ấm thuốc và có mối hận con trai bị đuổi khỏi họ — đừng vội kết tội bà ấy khi chưa hỏi rõ ai đã lén vào bếp lúc 20:58!",
             clues: {
-              loc1: "Tùng thừa nhận chiều nay có to tiếng với ông Khải vì ông bắt anh bỏ công việc trên tỉnh về quê giữ từ đường. Tuy nhiên, từ 21:50 đến 22:48 anh ngồi lau nhạc cụ và uống trà cùng 2 thanh niên đội nhạc lễ (kẹt mưa ở gian chính) — cả hai người ngoài họ này xác nhận Tùng không rời gian chính quá 1 phút!",
-              loc2: "Ông Bách xác nhận nét chữ trên tờ giấy là của mình nhưng giận dữ chỉ ra đó là đoạn văn khấn tạ lỗi ông viết mẫu bỏ trên bàn thờ từ tuần trước! Ngoài ra bác trưởng thôn nhà sát vách làm chứng ông Bách sang ngồi đánh cờ trú mưa từ 22:00 đến tận 22:50.",
-              loc3: "Lệ bật khóc thú nhận lúc 21:50 ra giếng cổ đốt tập thư tình cũ với chồng vì sợ cha tìm thấy nổi giận, nhưng từ 22:05 đến 22:48 cô ở lì trong buồng phụ gọi video cho chồng. Đặc biệt, lúc 22:38 khi sét vừa làm tắt điện, nhìn qua khe cửa buồng phụ Lệ thấy thấp thoáng bóng bà Quyên ôm một chiếc ghế gỗ từ phía hành lang hậu đường đi ra!",
-              loc4: "Cụ từ giữ đền cũ từng nghe ông Khải kể: 'Chữ số cuối hòm gỗ mun là số đời trưởng tộc họ Nguyễn tính đến tôi — đời thứ " + p4 + "'. Khi bị hỏi lúc mất điện ở đâu, bà Quyên khăng khăng mình ở bếp dọn mâm một mình — hoàn toàn không ai làm chứng!",
-              loc5: "Bà bán hàng tạp hóa đầu ngõ kể chiều qua thấy bà Quyên lén hỏi mua sợi dây thừng kéo giếng mới, còn sáng nay bà ấy đứng khóc ngoài bờ rào sau khi nghe tin ông Khải sắp bán sạch đất hương hỏa đuổi mẹ con bà đi."
+              loc1: "Bà Mận hoảng hốt khai mình sắc ấm thuốc bình thường từ 20:30, chỉ rời bếp khoảng 5 phút lúc 20:58 để chạy lên nhà trên đóng cửa chớp chống bão rồi quay xuống bưng lên cho ông Trọng lúc 21:10. Chi xác nhận thấy bà Mận đóng cửa sổ cùng mình lúc 20:58, và từ 21:30 đến 22:15 cả hai người ngồi tụng kinh cạnh bàn thờ chính điện không rời nhau nửa bước!",
+              loc2: "Đạt thừa nhận anh ta có nghe phong thanh về trang gia phả gốc liên quan tới thân thế mình nhưng khẳng định không sợ sự thật. Anh có nhân chứng vững chắc: từ 21:40 đến 22:15 anh ngồi ngay hiên cửa chính sửa đèn bão và nói chuyện với anh dân quân thôn ghé đưa áo mưa tránh lũ lúc 22:02!",
+              loc3: "Chi thú nhận lúc 21:20 có lén đứng ngoài cửa sổ gian thờ nghe ngóng chuyện di chúc, thấy ông Trọng vẫn còn ngồi đọc sách bình thường nên quay vào chính điện ngồi với bà Mận lúc 21:30. Cô nhớ rõ lúc 20:59 thấy Hưng từ hướng bếp sau đi lên, tay vội vã lau vào vạt áo!",
+              loc4: "Ông từ cũ của làng kể ông Trọng từng dặn: 'Chữ số cuối mật mã rương gia phả là số gian thờ chính của từ đường — đúng " + p4 + " gian'. Ngoài ra đúng lúc sét đánh cúp điện 22:00–22:12, chỉ duy nhất Hưng biến mất khỏi chính điện với lý do 'ra nhà vệ sinh ngoài sân'!",
+              loc5: "Anh dân quân thôn tiết lộ tuần trước có hai gã đòi nợ giang hồ về làng tìm Hưng dọa chặt tay nếu trước ngày rằm không bán được khu đất hương hỏa 40 tỷ để trả khoản nợ 15 tỷ!"
             }
           },
           cyber: {
             badge: "KỸ THUẬT VIÊN PHÁP CHỨNG SỐ",
-            title: "Lịch sử cuộc gọi, đồng hồ & dữ liệu số",
-            brief: "Bạn phụ trách kiểm chứng ngoại phạm bằng lịch sử điện thoại, nhật ký sức khỏe và tìm kiếm mạng.",
-            secret: "Sóng 4G vùng quê chập chờn khi mưa giông nhưng dữ liệu lưu cục bộ trên điện thoại của 4 người vẫn phơi bày sự thật không thể chối cãi!",
+            title: "Đồng hồ sức khỏe, camera cổng & lịch sử tin nhắn",
+            brief: "Bạn phụ trách đọc dữ liệu đồng hồ thông minh nạn nhân, camera pin dự phòng sân sau và tin nhắn bị xóa.",
+            secret: "Từ đường cổ tưởng không có thiết bị số, nhưng ông Trọng có đeo đồng hồ theo dõi sức khỏe và mới lắp 1 chiếc camera năng lượng mặt trời ở sân sau!",
             clues: {
-              loc1: "Chiếc đồng hồ sức khỏe đeo tay con gái mới mua tặng ông Khải ghi nhận nhịp tim loạn đột ngột từ 22:19 rồi ngừng đập vĩnh viễn vào đúng 22:25 (trước lúc sét đánh mất điện 22:35 đúng 10 phút).",
-              loc2: "Nhật ký cuộc gọi video trên điện thoại Lệ khớp từng giây với lời khai: kết nối liên tục với chồng từ 22:05 đến 22:48; máy điện thoại của Tùng có ảnh chụp nhóm cùng 2 anh em đội nhạc lễ ngồi tránh mưa tại gian chính lúc 22:24 và 22:39!",
-              loc3: "Lịch sử tìm kiếm trên điện thoại cũ của bà Quyên (đã xóa nhưng còn trong bộ nhớ đệm trình duyệt) lúc 14:10 chiều nay có hai từ khóa lạnh người: 'lá ngón khô sắc chung thuốc bắc bao lâu có tác dụng' và 'cách buộc dây kéo tời vật nặng qua xà gỗ'!",
-              loc4: "Camera an ninh cổng nhà trưởng thôn sát vách ghi rõ ông Bách bước vào cổng lúc 22:02 và chỉ đi ra lúc 22:50 — ngoại phạm hoàn toàn!",
-              loc5: "Ghi chú trong điện thoại ông Khải ghi công thức mở hòm gỗ mun: '2 số cuối năm dựng lại từ đường + số dán đáy hộp hương trầm + số đời trưởng tộc'."
+              loc1: "Đồng hồ đo sức khỏe trên tay ông Trọng ghi nhận nhịp thở suy yếu dồn dập từ 21:33 rồi nhịp tim dừng vĩnh viễn vào đúng 21:45 (TRƯỚC lúc sét đánh cúp điện 22:00 đúng 15 phút!).",
+              loc2: "Camera chạy pin năng lượng mặt trời gắn góc sân sau ghi lại 2 khoảnh khắc chí mạng: lúc 20:58 Hưng lẻn vào kho thảo dược rồi bước vào bếp sau đúng khi bà Mận rời đi; đến 22:01 (trong đêm cúp điện nhờ chế độ hồng ngoại) bóng dáng Hưng đi thẳng tới cửa sổ sau gian thờ phụ và chỉ quay ra lúc 22:10!",
+              loc3: "Tệp ghi âm cuộc gọi nhỡ trên máy bà Mận (vô tình bấm ghi lúc 21:35) thu rõ giọng bà Mận và Chi đọc kinh đều đều trong chính điện suốt 21:35–22:15; camera cổng tam quan xác nhận Đạt ngồi ở hiên trước với anh dân quân suốt 21:45–22:15!",
+              loc4: "Tin nhắn đã xóa trên điện thoại Hưng khôi phục được từ bộ nhớ tạm: 'Đừng lo, đêm nay lễ cúng thất tao sẽ giải quyết xong lão già, mai họp họ tao ký bán đất trả đủ 15 tỷ!'",
+              loc5: "Ghi chú trong điện thoại ông Trọng nêu công thức mở rương gia phả: '2 số đời trưởng tộc hiện tại + số dán nắp tráp thẻ bài + số gian thờ chính'."
             }
           }
         }
       };
     }
 
-    // NHÁNH B: TÙNG (CHÁU ĐÍCH TÔN) — SIẾT CỔ BẰNG DÂY THÉP ĐÀN NHỊ TRONG 10 PHÚT MẤT ĐIỆN
+    // NHÁNH B: ĐẠT (NGHỆ NHÂN ĐÀN NHỊ) — SIẾT CỔ SỐNG BẰNG DÂY ĐÀN NHỊ + TREO XÁC GIẢ TỰ VẪN
     return {
       ...base,
       code1,
-      code2: "2240",
-      solution: { suspect: "Tung", method: "FiddleWire", motive: "FakeLineage" },
-      twistText: "Một luồng gió giật mạnh làm rơi chiếc hộp đàn nhị trên bàn thờ phụ xuống đất! Từ ngăn lót nhung giấu sâu dưới đáy hộp văng ra hai mẩu gỗ quấn chặt hai đầu một sợi dây thép đàn nhị căng bóng — ở chính giữa sợi dây kim loại mảnh như lưỡi dao còn mắc vương một sợi tóc bạc ngắn! Cả đội được cộng thêm +1 lượt khám nghiệm.",
-      lock1Unlocked: `Mở được hòm gỗ mun (mã ${code1})! Bên trong có 2 văn bản gây sốc: (1) Bản nháp di chúc mới ông Khải thực ra để lại nửa mảnh đất hương hỏa cho mẹ con bà Quyên dưỡng già; (2) Phong bì kết quả xét nghiệm ADN từ viện di truyền xác nhận <strong>Tùng</strong> KHÔNG HỀ cùng huyết thống họ Nguyễn (là con riêng của người khác bị mẹ anh tráo thân thế từ nhỏ) kèm quyết định truất quyền thừa kế sẽ đọc lúc 23:30! Kèm theo là <strong>máy ghi âm gia phả khóa mã 4 số</strong>: <em>"Mật khẩu = Giờ:Phút (HHMM) chính xác lúc ông Khải ngừng thở."</em>`,
-      lock2Title: "Máy ghi âm gia phả trong hòm gỗ mun (HHMM)",
-      lock2Prompt: "Suy luận mốc giờ:phút (4 số liền nhau) lúc nạn nhân tử vong dựa vào mốc sét đánh mất điện (22:35) và kết quả pháp y:",
-      lock2Unlocked: "Giải mã bản thu (22:40)! Giữa tiếng sấm nổ vang khi điện vừa tắt lúc 22:35, vang lên tiếng bước chân gấp gáp mở cửa hậu đường, giọng <strong>Tùng</strong> run lên phẫn uất: <em>'Cả đời cháu sống vì cái danh cháu đích tôn họ Nguyễn, ông định 23 giờ 30 đọc tờ giấy ADN đó trước cả họ cho cháu nhục mặt sao?!'</em>, tiếp theo là tiếng giằng co ngắn, tiếng rít ghê rợn của sợi dây kim loại thít chặt cổ họng lúc 22:40 rồi tiếng kéo xác lên xà gỗ trong bóng tối!",
-      fullTruth: "<strong>Tùng (Cháu đích tôn)</strong> là hung thủ. Chiều nay ông Khải cho Tùng xem bản xét nghiệm ADN phát hiện anh không phải huyết thống họ Nguyễn và tuyên bố 23:30 tối nay sẽ công khai truất quyền thừa kế đất hương hỏa. Lợi dụng đúng lúc sét đánh mất điện tối om lúc 22:35 (sau khi 2 người đội nhạc lễ đã về từ 22:20), Tùng lẻn vào hậu đường đối chất. Thấy ông Khải quay lưng cất hồ sơ, lúc <strong>22:40</strong> Tùng dùng sợi dây thép đàn nhị đã cuốn hai thanh gỗ làm tay cầm siết cổ ông Khải từ phía sau đến chết. Lo ngại vết siết cổ tố cáo án mạng, trong 4 phút bóng tối còn lại Tùng vội lấy dây thừng treo xác ông lên thanh xà gỗ lim thấp, lật đổ ghế và đặt mảnh văn khấn cũ của ông Bách dưới chân đèn nhằm dàn dựng cảnh tự sát.",
+      code2: "2205",
+      solution: { suspect: "Dat", method: "FiddleStrangle", motive: "Bloodline" },
+      twistText: "Ánh chớp lóe sáng qua khe cửa sổ gian thờ phụ! Khi soi kỹ chốt gỗ vừa bị cậy, cả đội lạnh sống lưng thấy lớp bụi nhựa thông màu vàng nhạt (loại nhựa kéo dây đàn nhị) bám dày ngay trên chốt gỗ bên trong và trên mép hộp đàn đặt ngoài chính điện! Cả đội được cộng thêm +1 lượt khám nghiệm.",
+      lock1Unlocked: `Mở được rương gia phả (mã ${code1})! Bên trong có 2 bí mật đảo lộn tất cả: (1) Giấy nợ của Hưng thực ra mới chỉ là bản dự thảo vay vốn ngân hàng chứ không bị xã hội đen đe dọa; (2) Trang gia phả gốc bị xé mất suốt 25 năm vừa được ông Trọng tìm lại chứng minh <strong>Đạt</strong> KHÔNG HỀ mang máu mủ họ Nguyễn mà là con trai kẻ thù từng phóng hỏa đốt từ đường cũ 25 năm trước — suốt 2 năm qua Đạt đã lén sửa chữ trong bản chép tay gia phả mới để hợp thức hóa thân phận thừa kế cả khu đất 40 tỷ! Kèm theo là <strong>máy ghi âm nhỏ khóa mã 4 số</strong>: <em>"Mật khẩu = Giờ:Phút (HHMM) chính xác lúc ông Trọng bị siết cổ tắt thở."</em>`,
+      lock2Title: "Máy ghi âm di chúc giấu trong rương gia phả (HHMM)",
+      lock2Prompt: "Suy luận đúng mốc giờ:phút (4 số liền nhau) lúc nạn nhân tử vong từ mốc sét đánh cúp điện (22:00) và kết quả pháp y:",
+      lock2Unlocked: "Giải mã máy ghi âm (22:05)! Ngay sau tiếng sét nổ ầm lúc 22:00 là tiếng cửa sổ gỗ sau lưng bật khẽ, giọng ông Trọng hốt hoảng trong bóng tối: <em>'Đạt? Mày vào đây làm gì... tao đã biết hết việc mày sửa gia phả...'</em>, lập tức vang lên tiếng dây đàn nhị rít lạnh người siết chặt quanh cổ, tiếng vùng vẫy nghẹt thở kéo dài 2 phút rồi im bặt lúc 22:05, tiếp theo là tiếng đập vỡ ấm thuốc để đánh lạc hướng!",
+      fullTruth: "<strong>Đạt (Nghệ nhân đàn nhị & người chép gia phả)</strong> là hung thủ. Hắn vốn không phải người họ Nguyễn mà là con của kẻ từng gây thảm họa cho dòng họ 25 năm trước; suốt 2 năm làm người chép gia phả thuê, Đạt đã tinh vi sửa đổi phả hệ để biến mình thành người thừa kế hợp pháp của khu đất 40 tỷ. Khi ông Trọng tìm lại được trang gia phả gốc và tuyên bố sẽ vạch mặt sáng mai, Đạt chờ đúng khoảnh khắc sét đánh cúp điện lúc 22:00 để hành động. Thông thạo kết cấu gỗ của từ đường, Đạt tháo chốt cửa sổ gỗ sau gian thờ lẻn vào trong bóng tối (làm dính bụi nhựa thông đàn nhị lên chốt gỗ), dùng chính sợi dây đàn nhị chập đôi siết cổ ông Trọng từ phía sau lúc <strong>22:05</strong> khi nạn nhân đang ngà ngà buồn ngủ vì ấm trà tâm sen bình thường. Giết xong, Đạt mới treo xác lên xà ngang thấp giả tự tử và cố tình đập vỡ ấm thuốc sắc nhằm đẩy tội sang bà Mận và Hưng.",
       roles: {
         detective: {
           badge: "ĐIỀU TRA VIÊN HIỆN TRƯỜNG",
-          title: "Khám nghiệm xà ngang, dấu vết & hộp đàn",
-          brief: "Bạn phụ trách đọc dấu vết trên xà gỗ, mảnh giấy tuyệt mệnh, bếp thuốc và hộp nhạc cụ của Tùng.",
-          secret: "Bát thuốc sắc uống dở trên bàn rất dễ kéo cả nhóm vào hướng đầu độc bà Quyên — hãy soi kỹ thanh xà gỗ, vết cắt tờ giấy và hộp đàn nhị!",
+          title: "Khám nghiệm gian thờ & dấu vết đột nhập",
+          brief: "Bạn phụ trách kiểm tra chốt cửa sổ, xà ngang, hộp đàn, kho thảo dược và các vật chứng xung quanh.",
+          secret: "Ấm thuốc sắc vỡ ngay cạnh xác và bà Mận có hận thù cũ rất dễ làm cả đội sa đà vào án đầu độc — hãy soi thật kỹ dấu vết vật lý trên dây treo và cửa sổ!",
           clues: {
-            loc1: "Trên mặt trên thanh xà gỗ lim thấp có vết dây thừng kéo tời theo một chiều (tức là bị treo sau khi bất động), và chiếc ghế gỗ đổ cách chân nạn nhân gần 1 mét. Ngay dưới chân bàn trà rơi một mẩu nhựa thông bột mịn màu vàng nhạt — loại nhựa thông chuyên bôi lên vĩ và dây đàn nhị! Mặt sau khung bài vị khắc cũ: '2 số đầu hòm gỗ mun là năm dựng lại từ đường: 19" + p12 + "' (lấy 2 số cuối " + p12 + ").",
-            loc2: "Mảnh giấy 'tạ lỗi tổ tiên' viết bằng bút lông có mép trên bị cắt gọn mới toanh — thực chất là phần dưới một tờ văn khấn cũ của ông Bách bị ai đó cắt ghép dựng hiện trường giả.",
-            loc3: "Nồi sắc thuốc và thùng rác sau bếp hoàn toàn sạch bóng lá độc — toàn bộ bã thuốc chỉ là đương quy, táo tàu, cam thảo bồi bổ bình thường. Bên giếng cổ chỉ có tro thư tình cũ của Lệ.",
-            loc4: "Kiểm tra cây đàn nhị của Tùng đặt ở gian thờ chính: sợi dây kim loại phía ngoài mới tinh sáng loáng (vừa mới thay vội, chưa hề có vết nhựa thông bám mòn như dây còn lại!), trong khi sợi dây cũ đã biến mất khỏi túi phụ kiện!",
-            loc5: "Dưới gầm chiếc sập gỗ hậu đường rơi một chiếc cúc áo sơ mi đen bằng nhựa — khớp với ống tay áo sơ mi lễ phục Tùng đang mặc (đang bị khuyết đúng 1 cúc!)."
+            loc1: "Trên chốt gỗ cửa sổ phía sau gian thờ bám rõ vết bột nhựa thông vàng nhạt đặc trưng (loại nhựa nghệ nhân hay chà lên dây kéo đàn nhị!). Chiếc ghế đẩu bị đá đổ nằm cách chân xác tới hơn 1 mét (quá xa để người tự vẫn tự đá!). Khắc chìm mặt trong chân đế lư hương: '2 số đầu rương gia phả là đời trưởng tộc hiện tại: đời " + p12 + "'.",
+            loc2: "Kho thảo dược sau bếp khóa chặt nguyên vẹn không hề có vết cậy, toàn bộ thảo dược chỉ là cam thảo, táo đỏ và tâm sen lành tính — tuyệt đối KHÔNG tìm thấy bất kỳ mẩu lá ngón nào quanh bếp!",
+            loc3: "Kiểm tra hộp đàn nhị của Đạt ở góc chính điện: khóa hộp không bị cạy phá nhưng thiếu đúng 1 sợi dây thép bọc lụa dự phòng, và trên cục nhựa thông trong hộp có dính một vệt máu hồng rất mảnh!",
+            loc4: "Dưới bệ cửa sổ sau gian thờ in dấu đế giày vải đen cỡ 40 (đúng loại giày biểu diễn chèo của Đạt), hoàn toàn không có dấu giày da của Hưng.",
+            loc5: "Trong cuốn bản thảo gia phả mới đặt trên bàn làm việc của ông Trọng có một trang giấy bị gạch đỏ chằng chịt với dòng bút phê: 'Chữ viết giả mạo — đối chiếu bản gốc sáng mai làm rõ thân phận Đạt!'"
           }
         },
         forensic: {
           badge: "BÁC SĨ PHÁP Y",
           title: "Giám định tử thi & độc chất học",
-          brief: "Bạn phụ trách kiểm tra vết hằn trên cổ, phân tích dịch dạ dày và xác định chính xác thời điểm tử vong.",
-          secret: "CẢNH BÁO: Đừng nhìn vết dây thừng to mà bỏ qua lớp da bên dưới nó — một hung khí siêu mảnh có thể bị dây thừng che khuất nếu không soi kính lúp!",
+          brief: "Bạn phụ trách phân biệt treo cổ sống, siết cổ sống hay đầu độc và tính chính xác thời điểm tử vong.",
+          secret: "CẢNH BÁO PHÁP Y: Quan sát cực kỹ số lượng và hướng của các rãnh dây trên cổ nạn nhân — đó là chìa khóa duy nhất phân biệt tự vẫn với án mạng dàn dựng!",
           clues: {
-            loc1: "Phát hiện lật kèo rợn người: Trên cổ nạn nhân thực chất có HAI RÃNH SIẾT HOÀN TOÀN KHÁC NHAU! Rãnh dây thừng to chạy chếch chữ V hoàn toàn nhợt nhạt (tạo ra SAU KHI CHẾT để giả tự sát). Nhưng nằm ngang trọn vòng cổ bên dưới nó là một ĐƯỜNG RÃNH SIẾT SIÊU MẢNH rộng chưa tới 1mm, hằn sâu cắt nhẹ biểu bì, tụ máu đỏ bầm phản ứng sống cực mạnh — bằng chứng không thể chối cãi của việc bị siết cổ bằng dây kim loại mảnh từ phía sau! Dựa vào thân nhiệt, nạn nhân tắt thở SAU lúc sét đánh mất điện (22:35) đúng 5 phút!",
-            loc2: "Xét nghiệm nhanh bát thuốc sắc trên bàn và dịch dạ dày nạn nhân: HOÀN TOÀN SẠCH 100%, chỉ có thảo dược bổ khí huyết bình thường — tuyệt đối không có lá ngón hay thuốc an thần!",
-            loc3: "Cả vườn thuốc lẫn rác bếp không hề có dấu vết thực vật độc hại. Mặt dưới chiếc hộp gỗ đựng hương trầm trong bếp sau dán mẩu giấy nhắc của ông Khải: 'Chữ số thứ 3 hòm gỗ mun là " + p3 + "'.",
-            loc4: "Soi kỹ rãnh siết siêu mảnh trên cổ ông Khải dưới đèn UV phát hiện những hạt bột nhựa thông vàng li ti bám dính — y hệt nhựa thông bôi dây đàn nhị!",
-            loc5: "Khám tay Tùng thấy ngón trỏ và ngón giữa bàn tay phải đều dán băng cá nhân mới toanh — bóc nhẹ lộ vết cứa thẳng sắc gọn do dây thép căng siết mạnh gây ra! Trong khi lòng bàn tay bà Quyên hoàn toàn nhẵn mịn."
+            loc1: "Phát hiện sống còn: Trên cổ nạn nhân có tới HAI RÃNH DÂY RÕ RỆT! Rãnh thứ nhất nằm NGANG vòng kín quanh cổ, tụ máu bầm sâu (phản ứng sống mạnh), làm gãy xương móng và gây dày đặc chấm xuất huyết Tardieu ở kết mạc mắt — bằng chứng tuyệt đối nạn nhân bị SIẾT CỔ SỐNG TỪ PHÍA SAU! Rãnh thứ hai chếch lên tai hoàn toàn nhạt màu không tụ máu — chỉ xuất hiện khi hung thủ treo xác chết lên xà giả tự vẫn! Dựa vào thân nhiệt, nạn nhân ngừng thở SAU lúc sét đánh cúp điện (22:00) đúng 5 phút!",
+            loc2: "Xét nghiệm nhanh mảnh vỡ ấm thuốc sắc và dịch dạ dày ông Trọng: 100% là nước sắc tâm sen và táo đỏ giúp dễ ngủ — HOÀN TOÀN KHÔNG CÓ lá ngón hay bất kỳ chất độc nào!",
+            loc3: "Trong kẽ móng tay nạn nhân vướng lại vài sợi vải lụa đen (trùng màu áo bà ba biểu diễn của Đạt) cùng bụi nhựa thông đàn nhị. Dán dưới nắp tráp thẻ bài chính điện có ghi: 'Chữ số thứ 3 rương gia phả là " + p3 + "'.",
+            loc4: "Khám lòng bàn tay 4 nghi phạm: hai bàn tay Hưng và bà Mận nguyên vẹn không vết cắt; riêng lòng bàn tay phải của Đạt có một vết dây mảnh cứa sâu rỉ máu chạy ngang lòng bàn tay được anh ta băng vội bằng cao dán!",
+            loc5: "Vết hoen tử thi phân bố đồng nhất sau khi treo sớm chứng tỏ xác được treo lên xà ngay chỉ 2–3 phút sau khi bị siết chết."
           }
         },
         profiler: {
           badge: "CÁN BỘ THẨM VẤN",
           title: "Thẩm vấn lời khai & đối chiếu ngoại phạm",
-          brief: "Bạn phụ trách đối chiếu ngoại phạm từng phút trong đêm mưa và đào sâu động cơ che giấu của 4 nghi phạm.",
-          secret: "Mối bất hòa đất đai của bà Quyên và vụ tiền công đức của ông Bách đều rất ồn ào — hãy xem ai là người duy nhất biến mất không dấu vết trong 10 phút mất điện!",
+          brief: "Bạn phụ trách đối chiếu lời khai từng phút trong 12 phút cúp điện và lật mở động cơ giấu kín.",
+          secret: "Hưng cãi nhau rất to chuyện bán đất 40 tỷ và Chi lén rình cửa sổ — nhưng hãy kiểm tra xem AI là người hoàn toàn biến mất trong đúng 12 phút cúp điện (22:00–22:12)!",
           clues: {
-            loc1: "Bà Quyên và Lệ có chứng cứ ngoại phạm hỗ trợ lẫn nhau cực kỳ chắc chắn: sau khi bà Quyên bưng thuốc lúc 21:55 rồi Lệ từ giếng cổ vào bếp lúc 22:02, hai dì cháu ngồi tâm sự và dọn mâm liên tục trong bếp sau từ 22:05 đến tận 22:48 không rời nhau nửa bước!",
-            loc2: "Bác trưởng thôn nhà sát vách làm chứng ông Bách sang ngồi đánh cờ trú mưa từ 22:05 đến 22:50; và chính ông Bách xác nhận tờ giấy đặt cạnh xác chỉ là mảnh văn khấn mẫu ông viết từ tuần trước.",
-            loc3: "Điểm chết người trong lời khai của Tùng: anh ta khẳng định mình ngồi cùng 2 thanh niên đội nhạc lễ ở gian chính tới tận 22:45. Thế nhưng khi gọi điện xác minh, cả 2 người đội nhạc lễ đều khẳng định trời vừa ngớt mưa lúc 22:20 họ đã phóng xe về nhà rồi — nghĩa là từ 22:20 đến 22:46, Tùng hoàn toàn một mình trong bóng tối không ai làm chứng!",
-            loc4: "Cụ từ giữ đền cũ từng nghe ông Khải kể: 'Chữ số cuối hòm gỗ mun là số đời trưởng tộc họ Nguyễn tính đến tôi — đời thứ " + p4 + "'. Ngoài ra bà Quyên kể chiều nay bà nghe ông Khải quát Tùng trong hậu đường câu rất lạ: 'Mày không mang một giọt máu họ Nguyễn nào trong người, đừng hòng ngồi lên ghế trưởng tộc!'",
-            loc5: "Khi bị hỏi về vết băng cá nhân trên hai ngón tay phải, sắc mặt Tùng tái mét rồi chống chế là 'vô tình bị đứt dây đàn cứa hồi chiều' — dù lúc 21:00 đánh đàn cúng thất, cả họ đều thấy tay anh ta hoàn toàn không dán băng!"
+            loc1: "Chi thừa nhận có lén nghe ngoài cửa sổ lúc 21:20 vì lo chuyện di chúc, nhưng từ 21:45 đến 22:20 cô ngồi thắp nến tụng kinh cùng bà Mận ngay chính điện — cả hai xác nhận không rời mắt khỏi nhau suốt thời gian mất điện!",
+            loc2: "Hưng có chứng cứ ngoại phạm vững chắc vào đúng lúc cúp điện: ngay khi sét đánh lúc 22:00 làm đổ cánh cổng phụ, anh dân quân thôn chạy tới và Hưng trực tiếp ra cổng tam quan khiêng gỗ chèn cổng cùng anh dân quân liên tục từ 21:58 đến 22:15!",
+            loc3: "Kẻ duy nhất hoàn toàn không có nhân chứng trong suốt 12 phút tối đen (22:00–22:12) chính là Đạt! Hắn khai ngồi một mình trong buồng chứa đồ chỉnh dây đàn, nhưng lại không giải thích được vết dây cứa rỉ máu mới tinh ngang lòng bàn tay phải!",
+            loc4: "Ông từ cũ của làng kể ông Trọng từng dặn: 'Chữ số cuối mật mã rương gia phả là số gian thờ chính của từ đường — đúng " + p4 + " gian'. Ngoài ra bà Mận nhớ rõ hồi chiều thấy Đạt đứng săm soi rất lâu chốt cửa sổ gỗ phía sau gian thờ phụ.",
+            loc5: "Khi bị chất vấn về trang gia phả gốc 25 năm trước, nét mặt hiền lành thường ngày của Đạt biến mất hoàn toàn, thay bằng nụ cười lạnh buốt: 'Các người biết gì về nỗi nhục sống kiếp hát rong trong khi kẻ khác ngồi mát trên 40 tỷ hương hỏa?'"
           }
         },
         cyber: {
           badge: "KỸ THUẬT VIÊN PHÁP CHỨNG SỐ",
-          title: "Đồng hồ sức khỏe, ảnh chụp & nhật ký mạng",
-          brief: "Bạn phụ trách đọc dữ liệu đồng hồ thông minh nạn nhân, ảnh tế lễ và camera khu vực xung quanh.",
-          secret: "Một bức ảnh chụp bình thường trong lễ cúng lúc 21:00 cùng chiếc đồng hồ đeo tay nạn nhân sẽ bóc trần hoàn toàn lời khai gian!",
+          title: "Đồng hồ sức khỏe, camera sân & dữ liệu số",
+          brief: "Bạn phụ trách đọc dữ liệu đồng hồ thông minh nạn nhân, camera năng lượng mặt trời và lịch sử tra cứu.",
+          secret: "Camera hồng ngoại chạy pin mặt trời ở sân sau vẫn ghi hình rõ mồn một ngay cả khi cả từ đường bị sét đánh mất điện!",
           clues: {
-            loc1: "Chiếc đồng hồ sức khỏe trên cổ tay ông Khải ghi nhận nhịp tim tăng đột biến dữ dội lúc 22:39 rồi ngừng đập hoàn toàn vào đúng 22:40 (SAU lúc sét đánh mất điện 22:35 đúng 5 phút — đúng giữa lúc tối om!).",
-            loc2: "Camera an ninh cổng nhà trưởng thôn xác nhận ông Bách ở trong nhà từ 22:05 đến 22:50; ảnh chụp tin nhắn báo về tới nhà của hai anh em đội nhạc lễ gửi cho Tùng có mốc thời gian là 22:28 (chứng minh Tùng nói dối rằng họ ngồi chung đến 22:45!).",
-            loc3: "Ảnh chụp lúc 21:05 trong điện thoại Lệ ghi rõ cảnh Tùng đang kéo đàn nhị trong lễ cúng — zoom sát hai bàn tay Tùng hoàn toàn KHÔNG có miếng băng cá nhân nào, và chiếc áo sơ mi lễ phục vẫn còn đủ cúc ở cổ tay!",
-            loc4: "Hộp thư điện tử trên điện thoại ông Khải có bản PDF từ Trung tâm Xét nghiệm Di truyền gửi lúc 15:10 chiều nay với tiêu đề: 'Kết quả giám định huyết thống cha/chú — cháu (Nguyễn Văn Tùng): LOẠI TRỪ QUAN HỆ HUYẾT THỐNG'.",
-            loc5: "Ghi chú trong điện thoại ông Khải ghi công thức mở hòm gỗ mun: '2 số cuối năm dựng lại từ đường + số dán đáy hộp hương trầm + số đời trưởng tộc'."
+            loc1: "Đồng hồ đo sức khỏe trên tay ông Trọng ghi nhận nhịp tim tăng vọt hỗn loạn vì giằng co lúc 22:03 rồi ngừng đập vĩnh viễn vào đúng 22:05 (SAU lúc sét đánh cúp điện 22:00 đúng 5 phút!).",
+            loc2: "Camera hồng ngoại chạy pin mặt trời ở góc sân sau bắt trọn toàn bộ sự thật: suốt từ 20:50 đến 21:10 không hề có ai lạ vào bếp sau; nhưng đúng 22:01 (ngay khi mất điện), bóng dáng một người mặc áo dài cổ truyền cỡ người mảnh khảnh (Đạt) lướt nhanh tới mở chốt cửa sổ sau gian thờ phụ và chỉ chui ra lúc 22:10!",
+            loc3: "Camera cổng tam quan xác nhận Hưng và anh dân quân thôn đứng cùng nhau khiêng gỗ chống cổng từ 21:58 đến 22:15; đoạn ghi âm tiếng mưa trên máy Chi cho thấy giọng Chi và bà Mận trò chuyện liên tục trong chính điện suốt 21:50–22:20!",
+            loc4: "Lịch sử ảnh chụp trên điện thoại Đạt có ảnh chụp cận cảnh các mẫu chữ viết tay của ông Trọng và từ khóa tìm kiếm: 'cách bắt chước chữ Hán Nôm cổ bằng mực tàu pha trà'.",
+            loc5: "Ghi chú trong điện thoại ông Trọng nêu công thức mở rương gia phả: '2 số đời trưởng tộc hiện tại + số dán nắp tráp thẻ bài + số gian thờ chính'."
           }
         }
       }
