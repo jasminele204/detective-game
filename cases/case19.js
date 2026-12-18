@@ -3,153 +3,185 @@ window.CASE_BANK = window.CASE_BANK || {};
 window.CASE_BANK["case19"] = {
   id: "case19",
   order: 19,
-  menuTitle: "Vụ 19: Rạp Hát Tuồng Cổ & Xác Con Rối Sống (Hậu Trường)",
+  menuTitle: "Vụ 19: Rạp Hát Tuồng Cổ Trăm Năm — Phòng Hậu Trường",
   build: function(variant, code1) {
     const p12 = code1.slice(0, 2);
     const p3 = code1.slice(2, 3);
     const p4 = code1.slice(3, 4);
 
     const base = {
-      tag: "HỒ SƠ #19 • RẠP HÁT TUỒNG CỔ TRĂM NĂM — PHÒNG HẬU TRƯỜNG",
-      title: "ĐÊM CÚNG TỔ NGHỀ & MÀN MÚA RỐI KHÓC ĐÊM",
-      intro: "Cơn mưa đêm tầm tã đập ầm ầm lên mái ngói rêu phong của rạp hát tuồng cổ sắp bị san phẳng vào sáng mai. Giữa hành lang hậu trường ẩm mục treo lủng lẳng hơn 30 con rối gỗ mặc áo bào vẽ mặt phấn trắng trợn mắt vô hồn, bầu gánh độc đoán Trần Lệ Quân (58 tuổi) tự đóng cửa làm lễ cúng Tổ nghề cuối cùng. Đúng 23:20, phá tung cánh cửa chính hậu trường bị chốt then gỗ từ bên trong, cả đoàn chết lặng: ông Quân ngồi cứng đờ trên chiếc ghế hóa trang trước tấm gương nứt đôi, mặt còn nguyên lớp phấn tuồng trắng bệch vẽ môi đỏ lòm, hai cánh tay bị những sợi dây tơ rối buộc treo giật ngược lên cao như một con rối gỗ sống! Ngay sát tay nạn nhân là chén trà sâm nóng uống dở và bức tượng rối gỗ 'Cô Đào Bạc Mệnh' đã nứt toác đôi mắt.",
+      tag: "HỒ SƠ #19 • TÂM LINH • RẠP HÁT TUỒNG CỔ TRĂM NĂM",
+      title: "RẠP HÁT TUỒNG CỔ TRĂM NĂM — PHÒNG HẬU TRƯỜNG",
+      intro: "Cơn mưa đêm rằm quật ràn rạt lên mái ngói rêu phong của rạp hát Tuồng cổ hơn một trăm năm tuổi sắp bị phá bỏ bán đất. Sau suất diễn chia tay mang tên 'Hồn Kép Đêm Trăng' — vở tuồng tương truyền gắn với lời nguyền mặt nạ kép cổ đòi mạng — ông bầu Trần Thế Bách vào Phòng Hậu Trường số 01 (Phòng Hóa Trang Tổ Nghiệp) khóa trái cửa, hẹn đúng 23:55 cả 4 người vào ký giấy chia tiền giải tỏa. Thế nhưng đến giờ hẹn phá cửa xông vào, ông Bách đã gục chết trước bàn gương nứt toác, mặt vẽ dở lớp phấn tuồng trắng bệch, chén nước sâm đổ loang lổ, căn phòng ám mùi hăng lạ và chiếc mặt nạ gỗ kép cổ rơi úp ngay sát khuôn mặt nạn nhân.",
       timeline: [
-        "21:00 — Cả 4 người (Nghĩa, Đào, Toàn, Bình) có mặt tại rạp hát cổ để dọn dẹp đạo cụ đêm cuối trước khi bàn giao đất sáng mai.",
-        "21:40 — Nhạc công Toàn cãi nhau kịch liệt với ông Quân ngay trên sân khấu chính vì bị cướp trắng bản quyền vở tuồng cổ; quản lý Bình cũng tranh cãi chuyện chia tiền bán đất rạp hát 60 tỷ.",
-        "22:15 — Nữ đào chính Đào bưng chén trà sâm nóng đặt lên bàn hóa trang cho ông Quân rồi rời ra ngoài; lúc 22:20 ông Quân tự chốt then gỗ cửa chính hậu trường để hóa trang tạ Tổ một mình.",
-        "22:50 — Giữa đêm vắng, chiếc trống chầu cổ đặt giữa sân khấu chính bỗng tự vang lên 3 hồi dồn dập rợn tóc gáy, cùng lúc dàn đèn chiếu hậu trường chập nổ tối om suốt 5 phút (22:50–22:55).",
-        "23:20 — Gọi mãi không thấy tiếng trả lời sau làn khói hương dày đặc, cả nhóm hợp sức phá chốt cửa chính hậu trường và phát hiện thi thể ông Quân."
+        "22:30 — Suất diễn cuối cùng kết thúc; mưa bão làm ngập sâu cổng rạp và mất sóng điện thoại. Cả 4 người (Sơn, Đào, Liêm, Thảo) đều ở lại trong rạp cùng ông Bách.",
+        "22:55 — Ông Bách cầm hộp giấy chủ quyền rạp vào Phòng Hậu Trường số 01 đóng kín cửa để tẩy trang và nghỉ ngơi, hẹn đúng 23:55 cả nhóm vào chốt hồ sơ giải tỏa.",
+        "23:40 — Toàn bộ rạp đột ngột sập cầu dao tối đen suốt 5 phút; giữa bóng tối vang lên tiếng trống chầu và giọng hát tuồng rợn người từ phía sân khấu trống.",
+        "23:45 — Đèn hậu trường sáng trở lại bình thường.",
+        "23:55 — Cả 4 người gõ cửa phòng hậu trường đúng hẹn, phá chốt cửa và phát hiện thi thể."
       ],
       suspects: [
-        { id: "Nghia", name: "Nghĩa (Nghệ nhân chạm rối gỗ & điều khiển dây — 45 tuổi)", desc: "Thông thạo toàn bộ hệ thống giàn giáo ròng rọc trên trần hậu trường và là người tạc bức rối 'Cô Đào Bạc Mệnh'. Vợ ruột anh từng bị ông Quân cướp kịch bản, vu oan rồi chết treo cổ ngay trên xà sân khấu cách đây 6 năm." },
-        { id: "Dao", name: "Đào (Nữ đào chính của gánh hát — 31 tuổi)", desc: "Người trực tiếp pha chén trà sâm nóng lúc 22:15 và giữ chìa khóa cửa ngách phòng phục trang nữ thông sang hậu trường. Suốt 4 năm qua bị ông Quân nắm giữ bằng chứng vụ tai nạn bỏ trốn năm xưa để ép ký hợp đồng nô lệ." },
-        { id: "Toan", name: "Toàn (Nhạc công đánh trống chầu — 50 tuổi)", desc: "Phụ trách phòng nhạc cụ và chiếc trống chầu cổ giữa sân khấu. Vừa bị ông Quân cướp trắng bản viết tay vở tuồng gia truyền đem bán cho hãng phim và vừa cãi nhau nảy lửa lúc 21:40." },
-        { id: "Binh", name: "Bình (Quản lý rạp kiêm cháu nuôi nạn nhân — 29 tuổi)", desc: "Giữ chìa khóa tủ hóa chất xi mạ đạo cụ, hộp cầu dao sân khấu và là người duy nhất thừa kế trọn vẹn hợp đồng bán đất rạp hát 60 tỷ nếu ông Quân qua đời trước lễ ký sáng mai." }
+        { id: "Son", name: "Nghệ sĩ Sơn (Kép chính kiêm thợ pha phấn tuồng)", desc: "Cống hiến 20 năm giữ lửa cho rạp nhưng sắp bị ông Bách gạt tên, tước sạch bản quyền kịch bản tuồng cổ để bán đất. Mang hộp phấn son mới pha và chiếc mặt nạ kép cổ vào phòng hậu trường lúc 23:05." },
+        { id: "Dao", name: "Cô Đào (Đào chánh, vợ kế trẻ của nạn nhân)", desc: "Vừa bị ông Bách phát hiện ngoại tình và dọa ly hôn đuổi khỏi nhà tay trắng. Chính tay cô bưng chén nước sâm nóng vào cho ông lúc 22:55 và bị thấy đi ngang hành lang gương lúc 23:18." },
+        { id: "Liem", name: "Ông Liêm (Thợ máy hậu đài & quản kho đạo cụ)", desc: "Cha ông từng là kép hát chết thảm vì đứt cáp giàn đèn ngay trên sân khấu này 25 năm trước trong vụ tai nạn mờ ám. Am hiểu toàn bộ cầu dao, đường ống máy khói và khe vách sau bàn gương; biến mất trong kho đạo cụ từ 23:15 đến 23:35." },
+        { id: "Thao", name: "Thảo (Môi giới bất động sản)", desc: "Đang bị ông Bách nắm hợp đồng ngầm gian lận định giá đất rạp và đòi ép tăng thêm 15 tỷ phút chót. Mang lọ thuốc an thần mạnh trong túi xách và lén lẻn vào phòng vé lục tủ hồ sơ lúc 23:30." }
       ],
       methods: [
-        { id: "CyanideTea", label: "Pha muối Natri Xyanua (NaCN) lấy từ dung dịch đánh bóng mũ mão tuồng vào trà sâm nóng rồi lẻn qua cửa ngách treo tay xác giả ma" },
-        { id: "PulleyGarrote", label: "Kích bẫy nước đánh 3 hồi trống chầu át tiếng lúc 22:50, từ giàn giáo trần thả thòng lọng dây thép rối siết cổ rồi móc treo hai tay xác" },
-        { id: "StageCurse", label: "Hít bụi sơn chì mặt nạ cổ kết hợp hoảng loạn nghe tiếng trống Tổ nghề đòi mạng dẫn tới đột quỵ xuất huyết não" }
+        { id: "MaskCyanide", label: "Tẩm dung dịch xyanua đậm đặc vào lớp lót trong mặt nạ gỗ kép cổ và hũ phấn hóa trang gây trúng độc cấp tính" },
+        { id: "SmokeTubeCO", label: "Đấu nối ngầm ống xả máy tạo khói chứa khí độc CO từ kho đạo cụ xuyên qua khe vách sau gương vào phòng hóa trang kín" },
+        { id: "GinsengOverdose", label: "Pha quá liều thuốc an thần dạng lỏng vào chén nước sâm nóng rồi rắc phấn tuồng dàn dựng lời nguyền ma ám" }
       ],
       motives: [
-        { id: "BlackmailEscape", label: "Đoạt lại bằng chứng vụ tai nạn 4 năm trước để thoát khỏi xiềng xích bị tống tiền và ép làm con rối kiếm tiền suốt đời" },
-        { id: "WifePuppetRevenge", label: "Trả thù việc ông Quân cướp kịch bản và treo cổ sát hại người vợ quá cố 6 năm trước ngay trên xà sân khấu này" },
-        { id: "TheaterSale", label: "Chiếm trọn hợp đồng bán đất rạp hát 60 tỷ hoặc trả thù vụ cướp bản quyền vở tuồng cổ gia truyền" }
+        { id: "TheaterRights", label: "Ngăn nạn nhân bán đất phá bỏ rạp cổ và cướp trắng bản quyền kịch bản tuồng gia truyền" },
+        { id: "StageFallRevenge", label: "Trả thù cho người cha kép hát bị nạn nhân cố tình cắt dây cáp giàn đèn sát hại 25 năm trước" },
+        { id: "DivorceLandDeal", label: "Tránh bị ly hôn trắng tay hoặc tiêu hủy bằng chứng gian lận hợp đồng định giá đất giải tỏa" }
       ],
       locations: [
-        { id: "loc1", name: "1. Phòng hậu trường, bàn gương hóa trang, dây rối & thi thể ông Quân" },
-        { id: "loc2", name: "2. Giàn giáo ròng rọc trên trần hậu trường & xưởng chạm rối của Nghĩa" },
-        { id: "loc3", name: "3. Phòng phục trang nữ có cửa ngách khóa sập & tủ hóa chất đánh bóng mũ mão" },
-        { id: "loc4", name: "4. Sân khấu chính đặt trống chầu cổ, phòng nhạc cụ & tủ cầu dao điện" },
-        { id: "loc5", name: "5. Phòng bán vé đầu rạp & bàn thờ Tổ nghề đặt rương mặt nạ cổ" }
+        { id: "loc1", name: "1. Phòng Hậu Trường số 01, bàn gương, mặt nạ cổ & quanh thi thể" },
+        { id: "loc2", name: "2. Hành lang gương, bàn thờ Tổ Nghiệp & quầy pha trà sâm" },
+        { id: "loc3", name: "3. Bàn pha phấn hóa trang & túi đồ cá nhân của Sơn, Thảo" },
+        { id: "loc4", name: "4. Kho đạo cụ sau sân khấu, máy tạo khói & tủ cầu dao tổng" },
+        { id: "loc5", name: "5. Phòng vé, cánh gà sân khấu & hòm trống chầu cổ" }
       ],
-      lock1Title: "Rương gỗ sơn son thếp vàng đựng mặt nạ Tổ nghề (Khóa 4 chữ số)",
-      lock1Prompt: "Ghép 4 chữ số mật mã nằm rải rác trong hồ sơ các thành viên (tránh nhầm với 30 con rối hay 60 tỷ):"
+      lock1Title: "Rương gỗ sơn son khóa đồng dưới bàn thờ Tổ Nghiệp (Khóa 4 chữ số)",
+      lock1Prompt: "Ghép đúng 4 chữ số mật mã từ hồ sơ điều tra của nhóm (chú ý đúng vị trí từng chữ số):"
     };
 
     if (variant === "A") {
       return {
         ...base,
         code1,
-        code2: "2243",
-        solution: { suspect: "Dao", method: "CyanideTea", motive: "BlackmailEscape" },
-        twistText: "Khi điều tra viên nhấc chiếc khăn nhung che góc hẹp sát tủ áo bào phía sau ghế hóa trang, một cánh CỬA NGÁCH GỖ MÀU TỐI khóa lò xo tự sập nối thẳng sang phòng phục trang nữ của Đào lộ ra hoàn toàn — và mắc ngay bản lề là mảnh tua rua màu đỏ từ tay áo diễn của cô! Đồng thời thoang thoảng dưới đáy chén trà sâm là một mùi hạnh nhân đắng cực kỳ sắc lạnh ẩn sau mùi dầu trầm hương! Cả đội được cộng thêm +1 lượt khám nghiệm.",
-        lock1Unlocked: `Mở được rương mặt nạ Tổ nghề (mã ${code1})! Bên trong phơi bày 2 sự thật gây chấn động: (1) Tập hồ sơ công an cũ xác nhận vợ của nghệ nhân Nghĩa 6 năm trước đúng là tự tử vì trầm cảm sau khi mất giọng hát (ông Quân còn âm thầm gửi tiền nuôi con nhỏ cho gia đình bên ngoại cô ấy!); (2) Ngược lại, giấu sâu dưới đáy rương là chiếc USB ghi hình vụ tai nạn 4 năm trước cùng bản hợp đồng nô lệ ông Quân vừa soạn để tiếp tục ép <strong>nữ đào chính Đào</strong> hầu rượu các đại gia mua đất và dọa sáng mai nộp USB cho công an nếu cô dám rời gánh hát! Kèm theo là <strong>chiếc máy ghi âm cassette cổ giấu trong bụng con rối 'Cô Đào Bạc Mệnh' khóa 4 số</strong> dán bùa giấy: <em>"Mật khẩu = Giờ:Phút (HHMM) chính xác lúc ông Quân ngừng tim."</em>`,
-        lock2Title: "Máy ghi âm cassette trong bụng con rối cổ (HHMM)",
-        lock2Prompt: "Suy luận đúng mốc giờ:phút (4 số liền nhau) lúc nạn nhân tử vong từ mốc trống chầu tự vang 3 hồi (22:50) và kết quả pháp y:",
-        lock2Unlocked: "Giải mã cuộn băng (22:43)! Lúc 22:36 vang lên tiếng ông Quân nhấp liền hai ngụm lớn chén trà sâm nóng, rồi chỉ 3 phút sau (22:39) là tiếng thở gấp gáp kinh hoàng xen tiếng cào bàn gỗ: <em>'Trà sâm... sao có mùi hạnh nhân đắng ngắt... cổ nóng rát... ngực không hút được hơi... con Đào...'</em> — tiếng đổ gục đập đầu lên gương vỡ im bặt lúc 22:43! Bốn phút sau (22:47) vang lên tiếng cửa ngách phòng phục trang mở khẽ, tiếng kéo dây rối treo hai tay xác lên cao và giọng <strong>Đào</strong> thì thầm lạnh toát: <em>'Bốn năm qua ông giật dây biến tôi thành con rối... đêm nay tới lượt ông treo tay trước gương!'</em> — rồi tiếng chạy ra kéo dây trống chầu lúc 22:50!",
-        fullTruth: "<strong>Đào (Nữ đào chính)</strong> là hung thủ. Bốn năm liền bị ông Quân giữ USB vụ tai nạn để ép hầu khách và biến thành công cụ kiếm tiền, lại nghe tin sáng mai ông ta chuẩn bị bán rạp rồi đẩy cô vào đường cùng, Đào quyết định tự tay cắt đứt sợi dây khống chế. Hồi chiều cô lén lấy một muỗng nhỏ <strong>muối Natri Xyanua (NaCN)</strong> từ tủ hóa chất xi mạ đánh bóng mũ mão kim loại của đoàn, pha kín vào chén trà sâm nóng rồi đốt thật nhiều dầu trầm hương quanh bàn hóa trang để che mùi hạnh nhân đắng! Ông Quân tự chốt then cửa chính lúc 22:20, uống trà lúc 22:36 và tử vong do <strong>ngộ độc Xyanua cấp tính</strong> vào đúng <strong>22:43</strong> (7 phút TRƯỚC lúc trống chầu kêu!). Tới 22:47, Đào dùng chìa phụ mở cửa ngách khóa tự sập từ phòng phục trang nữ bước vào hậu trường, lấy lại chiếc USB không kịp mở rương nên đành buộc dây rối treo hai tay xác dựng cảnh 'Tổ nghề đòi mạng', khép cửa ngách tự khóa lại rồi lẻn ra sảnh giật dây cước đánh 3 hồi trống chầu và gạt sập cầu dao lúc 22:50!",
+        code2: "2315",
+        solution: { suspect: "Son", method: "MaskCyanide", motive: "TheaterRights" },
+        twistText: "Gió bão quật tung cánh cửa gỗ sau cánh gà sân khấu! Lăn từ trong thùng trống chầu cổ ra ngoài là một chiếc máy ghi âm mini vẫn đang cài băng tiếng hát tuồng rợn người cùng một đôi găng tay cao su mỏng dính vết phấn đỏ và mùi hạnh nhân đắng nồng nặc. Cả đội được cộng thêm +1 lượt khám nghiệm.",
+        lock1Unlocked: `Mở được rương gỗ Tổ Nghiệp (mã ${code1})! Bên trong có 2 hồ sơ giấu kín: (1) Biên bản điều tra cũ bị ém nhẹm cho thấy 25 năm trước giàn đèn rơi chết cha <strong>Ông Liêm</strong> đúng là do dây cáp bị cưa đứt; (2) Hợp đồng bán rạp đã ký đóng dấu buộc tháo dỡ rạp cổ trong 7 ngày tới, kèm giấy tước toàn bộ bản quyền kịch bản gia truyền của <strong>Nghệ sĩ Sơn</strong>! Kèm theo là <strong>điện thoại dự phòng khóa 4 số</strong> dán mảnh giấy: <em>"Mật khẩu = Giờ:Phút (HHMM) chính xác lúc ông Bách ngừng tim."</em>`,
+        lock2Title: "Điện thoại dự phòng trong rương Tổ Nghiệp (HHMM)",
+        lock2Prompt: "Suy luận mốc giờ:phút (4 số liền nhau) lúc nạn nhân tử vong dựa vào giờ sập cầu dao (23:40) và báo cáo pháp y:",
+        lock2Unlocked: "Giải mã điện thoại (23:15)! Tin nhắn thoại ông Bách thu dở lúc 23:14 với hơi thở đứt quãng đầy kinh hãi: <em>'Sơn vừa đưa cái mặt nạ kép cổ với hũ phấn bảo thử vai... vừa úp lên mặt đã thấy mùi hạnh nhân xộc thẳng vào mũi miệng, vết xước cằm rát bỏng... chân tay cứng đờ rồi...'</em> kèm tiếng chén sâm đổ vỡ đúng 23:15!",
+        fullTruth: "<strong>Nghệ sĩ Sơn (Kép chính)</strong> là hung thủ. Dù cô Đào, ông Liêm và Thảo đều có động cơ sâu sắc và hành tung lén lút trong đêm mưa, kẻ ra tay lúc <strong>23:15</strong> chính là Sơn. Hay tin ông Bách sắp đập bỏ rạp tuồng trăm năm và chiếm đoạt bản quyền kịch bản gia truyền, Sơn pha dung dịch muối xyanua đậm đặc vào hũ sáp hóa trang đỏ và tẩm ướt miếng lót bên trong chiếc mặt nạ gỗ kép cổ. Lúc 23:05, anh mang vào Phòng Hậu Trường số 01 thuyết phục ông Bách thử mặt nạ chụp ảnh kỷ niệm đêm diễn cuối rồi rời đi lúc 23:09. Chỉ vài phút sau, hơi và dung dịch xyanua ngấm qua vết xước cạo râu cùng đường hô hấp khiến ông Bách tử vong đúng <strong>23:15</strong>. Đến 23:40, Sơn tự gạt cầu dao tổng tạo 5 phút tối om (để vướng sợi tua áo tuồng đỏ) và bật băng ghi âm tiếng hát tuồng trong hòm trống chầu nhằm tung hỏa mù 'lời nguyền hậu trường', đồng thời phi tang đôi găng tay dính độc.",
         roles: {
           detective: {
             badge: "ĐIỀU TRA VIÊN HIỆN TRƯỜNG",
-            title: "Khám nghiệm hậu trường, cửa ngách & giàn giáo",
-            brief: "Bạn phụ trách kiểm tra cửa sập giàn giáo trần, cửa ngách phòng phục trang, tủ hóa chất và trống chầu.",
-            secret: "Cánh cửa chính hậu trường chốt then gỗ bên trong và 2 tay bị treo dây rối cực kỳ dễ đổ tội cho nghệ nhân Nghĩa — hãy kiểm tra xem giàn giáo trần có dấu chân hay không và sau tủ áo bào có lối phụ nào không!",
+            title: "Khám nghiệm vật chứng & dấu vết",
+            brief: "Bạn phụ trách đọc dấu vết tại Phòng Hậu Trường số 01, mặt nạ cổ, khe vách sau gương, kho đạo cụ và tủ cầu dao.",
+            secret: "Trước giờ bạn luôn kính trọng sự tận tụy của nghệ sĩ Sơn và nghi ông Liêm hơn vì mối thù 25 năm trước — hãy kiểm tra thật kỹ mặt nạ gỗ và khe vách sau bàn gương!",
             clues: {
-              loc1: "Phát hiện lật kèo: Mắc trên bản lề cánh CỬA NGÁCH KHÓA TỰ SẬP ẩn sau tủ áo bào nối sang phòng phục trang nữ là một sợi tua rua màu đỏ vừa bị đứt từ tay áo của Đào! Nút buộc dây tơ rối trên hai cổ tay ông Quân là nút thắt đơn giản vụng về (không phải nút thắt chuyên nghiệp của nghệ nhân rối!). Khắc chìm dưới mặt gỗ bàn hóa trang: '2 số đầu rương mặt nạ Tổ nghề là 2 số cuối năm dựng rạp hát tuồng cổ: " + p12 + "' (tránh nhầm 30 con rối hay 60 tỷ).",
-              loc2: "Trèo lên kiểm tra giàn giáo ròng rọc trên trần hậu trường: cửa sập phủ đầy lớp bụi dày trắng xóa và mạng nhện giăng kín nguyên vẹn — KHÔNG hề có ai trèo lên trần hậu trường đêm nay! Xưởng chạm rối của Nghĩa hoàn toàn sạch sẽ!",
-              loc3: "Trong tủ hóa chất đánh bóng mũ mão kim loại ở cuối phòng phục trang nữ, lọ dung dịch muối 'Sodium Cyanide (NaCN)' chuyên dùng xi mạ đồng bạc bị vơi mất một góc rõ rệt; dưới đáy túi đồ trang điểm của Đào giấu chiếc thìa inox nhỏ còn dính tinh thể trắng mùi hạnh nhân đắng!",
-              loc4: "Quanh dùi trống chầu trên sân khấu chính buộc một đoạn dây cước kéo luồn ra sát hành lang phòng phục trang nữ (nơi Đào chạy tới giật 3 hồi rồi gạt sập cầu dao sân khấu lúc 22:50!).",
-              loc5: "Bản viết tay vở tuồng cổ của nhạc công Toàn vẫn nằm nguyên trong ngăn kéo bàn ông Quân với tờ giấy ghi chú 'trả lại ông Toàn sau lễ cúng Tổ'."
+              loc1: "Kiểm tra kỹ sau bàn gương hóa trang: vách gỗ dày kín mít, lớp giấy dán tường cổ và mạng nhện phía sau hoàn toàn nguyên vẹn, không hề có lỗ thông khói hay muội than! Ngược lại, mặt trong chiếc mặt nạ gỗ kép cổ rơi cạnh xác vẫn còn ẩm một lớp dung dịch sáp đỏ bốc mùi hăng rất lạ. Dưới chân gương khắc rõ: '2 số đầu rương Tổ Nghiệp là năm mở rạp cổ (2 số cuối): " + p12 + "'.",
+              loc2: "Ấm nước sâm ngoài quầy pha chế còn nửa ấm, đáy ấm trong veo không hề có cặn thuốc lạ. Dọc hành lang gương có dấu giày cao gót của cô Đào đi qua lúc 23:18 nhưng chỉ dừng ở cửa phòng vệ sinh.",
+              loc3: "Trên bàn pha phấn hóa trang của Sơn, lọ dung môi gốc bị vơi hẳn và cạnh hộp phấn màu đỏ son có vài hạt tinh thể trắng mịn rơi vãi. Trong túi xách của Thảo có 1 lọ thuốc an thần mất 2 viên cùng tập hợp đồng môi giới đất.",
+              loc4: "Trong kho đạo cụ sau sân khấu, máy tạo khói đã nguội ngắt từ sau giờ diễn 22:30, đầu ống dẫn đóng bụi khô. Thế nhưng mở tủ cầu dao tổng (bị gạt sập lúc 23:40): kẹt ngay tay gạt sắt là một sợi tua chỉ thêu kim tuyến màu đỏ rực — rách ra từ tay áo choàng diễn của nghệ sĩ Sơn!",
+              loc5: "Bên trong phòng vé có dấu vân tay mới của Thảo trên tập hồ sơ định giá đất. Cạnh hòm trống chầu ở cánh gà có vết phấn đỏ mới quệt lên thành gỗ."
             }
           },
           forensic: {
             badge: "BÁC SĨ PHÁP Y",
-            title: "Giám định tử thi & độc chất học",
-            brief: "Bạn phụ trách phân biệt ngộ độc Xyanua cấp, siết cổ dây thép hay đột quỵ sơn chì và tính chính xác giờ chết.",
-            secret: "CẢNH BÁO PHÁP Y: Đừng nhầm vết hoen tử thi màu đỏ tươi là khí CO — hãy kiểm tra ngay chỉ số COHb, mùi hạnh nhân trong dạ dày và xem vùng cổ có rãnh dây thép không!",
+            title: "Giám định tử thi & độc chất",
+            brief: "Bạn phụ trách phân biệt nguyên nhân tử vong (ngộ độc xyanua từ mặt nạ/phấn, ngạt khí CO từ máy khói hay thuốc an thần) và xác định chính xác giờ chết.",
+            secret: "CẢNH BÁO CHUYÊN MÔN: Cả ngộ độc xyanua lẫn ngộ độc khí CO đều làm sắc da nạn nhân ửng đỏ hồng! Đừng kết luận vội nếu chưa kiểm tra khí quản và mặt nạ!",
             clues: {
-              loc1: "Kết luận chấn động: Vùng cổ nạn nhân HOÀN TOÀN LÀNH LẶN, KHÔNG hề có vết hằn dây thép hay gãy xương móng (loại trừ 100% án siết cổ từ trần!). Trái lại, toàn bộ vết hoen tử thi và máu tĩnh mạch nạn nhân có màu ĐỎ HỒNG TƯƠI RỰC RỠ nhưng chỉ số COHb hoàn toàn bình thường (1,1%!) — dấu ấn pháp y đặc trưng tuyệt đối của NGỘ ĐỘC XYANUA (NaCN) CẤP TÍNH (tế bào mất khả năng hấp thụ oxy nên máu tĩnh mạch vẫn giữ nguyên màu đỏ tươi!). Mở khoang miệng thoang thoảng mùi HẠNH NHÂN ĐẮNG rõ rệt! Dựa vào thân nhiệt, nạn nhân đã ngừng tim TRƯỚC tiếng trống chầu (22:50) đúng 7 phút!",
-              loc2: "Xét nghiệm nhanh chén trà sâm nóng còn dở trên bàn hóa trang và dịch dạ dày ông Quân: dương tính cực mạnh với ion Xyanua (CN⁻) nồng độ tử thần (250mg — gây ngừng thở và ngừng tim chỉ sau 6–8 phút uống)!",
-              loc3: "Hai cổ tay nạn nhân bị buộc dây tơ rối treo lên nhưng vết hằn hoàn toàn KHÔNG có tụ máu phản ứng sống — khẳng định xác bị treo lên SAU khi nạn nhân đã chết ít nhất vài phút! Dán dưới nắp hộp son phấn Tổ nghề tại bàn hóa trang có ghi: 'Chữ số thứ 3 rương mặt nạ là " + p3 + "'.",
-              loc4: "Kiểm tra nhanh đầu ngón tay 4 nghi phạm: riêng móng tay trỏ của Đào còn dính vi lượng muối Natri Xyanua và vết dầu trầm hương đậm đặc!",
-              loc5: "Bác bỏ hoàn toàn giả thuyết đột quỵ xuất huyết não hay nhiễm độc sơn chì — mạch máu não nạn nhân hoàn toàn bình thường."
+              loc1: "Kết luận cốt lõi: Da tử thi ửng đỏ hồng tươi, NHƯNG niêm mạc khí quản hoàn toàn sạch — không hề có hạt muội than hay dấu hiệu ngạt khí CO! Ngược lại, quanh mũi miệng, vết trầy cạo râu dưới cằm và lớp lót trong chiếc mặt nạ gỗ bốc lên mùi hạnh nhân đắng cực sắc — dương tính cực mạnh với ĐỘC CHẤT XYANUA đậm đặc! Dựa trên độ nguội tử thi, nạn nhân đã chết TRƯỚC lúc sập cầu dao (23:40) đúng 25 phút!",
+              loc2: "Thử nhanh mẫu nước sâm trong ấm ngoài quầy và vũng nước đổ dưới sàn phòng hậu trường: hoàn toàn sạch, không chứa thuốc an thần hay độc tố.",
+              loc3: "Xét nghiệm các hạt tinh thể trắng rơi cạnh hộp phấn màu đỏ son trên bàn hóa trang của Sơn: trùng khớp 100% muối xyanua tìm thấy trên mặt nạ nạn nhân! Riêng thuốc trong túi Thảo chỉ là thuốc an thần nhẹ không đủ gây tử vong cấp. Dán dưới đáy hộp phấn chính có mảnh giấy nhớ của ông Bách ghi: 'Số thứ 3 rương Tổ Nghiệp: " + p3 + "'.",
+              loc4: "Kiểm tra hai bàn tay của ông Liêm: chỉ dính dầu máy bôi trơn cũ và bụi gỗ sân khấu, hoàn toàn không có vết hóa chất hay phấn đỏ.",
+              loc5: "Đôi găng tay cao su văng ra từ hòm trống chầu dính cả dấu phấn đỏ lẫn cặn xyanua trùng khớp hoàn toàn — cỡ găng tay số 8 khớp bàn tay nghệ sĩ Sơn!"
             }
           },
           profiler: {
             badge: "CÁN BỘ THẨM VẤN",
-            title: "Thẩm vấn lời khai & đối chiếu ngoại phạm",
-            brief: "Bạn phụ trách đối chiếu lời khai quanh mốc 22:35–23:00 và vạch trần kế hoạch thoát thân trong im lặng.",
-            secret: "Nghệ nhân Nghĩa có mối thù vợ chết 6 năm trước còn Toàn vừa cãi nhau lớn lúc 21:40 — hãy hỏi thật kỹ xem AI đang đứng cùng nhau ở sân sau lúc trống chầu vang lên!",
+            title: "Thẩm vấn & đối chiếu ngoại phạm",
+            brief: "Bạn phụ trách khai thác mâu thuẫn lời khai từng khoảng 5–10 phút và động cơ giấu kín của 4 nghi phạm.",
+            secret: "Mối thù mất cha của ông Liêm khiến ông ta trông rất đáng ngờ — đừng để cảm tính bỏ qua lời khai vòng vo của những người còn lại!",
             clues: {
-              loc1: "Nghệ nhân Nghĩa, nhạc công Toàn và quản lý Bình có chứng cứ ngoại phạm vững chắc bảo vệ lẫn nhau: từ 22:35 đến 23:00 cả ba ngồi chung trong phòng bảo vệ gần sân sau cùng kiểm kê hóa đơn tháo dỡ sân khấu và bàn chuyện chuyển đồ rối đi gửi kho (bác bảo vệ gác cổng xác nhận không một ai rời khỏi phòng!).",
-              loc2: "Kẻ duy nhất biến mất hoàn toàn không một nhân chứng từ 22:30 đến 23:00 chính là nữ đào chính Đào! Cô khai mình ngồi khóa cửa phòng phục trang nữ tẩy trang một mình — đúng căn phòng có cửa ngách nối thẳng sang hậu trường và có lối hành lang dẫn thẳng ra dây kéo trống chầu lẫn hộp cầu dao!",
-              loc3: "Quản lý Bình sực nhớ chi tiết chí mạng: khoảng 19:30 tối nay chính mắt anh thấy Đào lúi húi mở tủ hóa chất xi mạ mũ mão kim loại dù bình thường diễn viên tuyệt đối không bao giờ đụng vào dung dịch Xyanua đánh bóng đó!",
-              loc4: "Ông thủ từ giữ rạp cũ kể với vẻ tự hào: 'Chữ số cuối mật mã rương Tổ nghề là số vở tuồng cổ kinh điển làm nên tên tuổi gánh hát — đúng " + p4 + " vở'. Ngoài ra Toàn tiết lộ lúc 21:55 anh nghe Đào khóc van xin ông Quân trả lại chiếc USB 4 năm trước nhưng bị ông ta tát thẳng mặt!",
-              loc5: "Khi bị đối chất với mảnh tua rua đỏ kẹt cửa ngách và chiếc thìa dính muối Xyanua, nước mắt Đào khô cong đầy uất hận: 'Bốn năm ông ta biến tôi thành con rối không hơn không kém. Một chén trà sâm đổi lại tự do cho tôi, tôi không hối hận!'"
+              loc1: "Sơn thừa nhận có mang hộp phấn mới và mặt nạ kép cổ vào phòng hậu trường lúc 23:05 để 'tặng kỷ niệm đêm diễn cuối' rồi rời đi lúc 23:09, khẳng định mình không hề quay lại cánh gà hay tủ cầu dao. Khi bị hỏi vì sao tay áo choàng đỏ bị tước mất chùm tua kim tuyến, Sơn lắp bắp đổ cho va vào cánh cửa từ chiều — nhưng cô Đào khẳng định lúc 22:25 chào khán giả cuối vở, tay áo anh ta còn nguyên vẹn!",
+              loc2: "Cô Đào thú nhận lúc 22:55 mang nước sâm vào và lúc 23:18 có đi ngang hành lang gương, nhưng từ 23:00 đến 23:16 cô ngồi cãi nhau với Thảo ngay tại sảnh đón khách về chuyện tiền giải tỏa — cả hai xác nhận ngoại phạm cho nhau vào đúng phút án mạng!",
+              loc3: "Thảo thừa nhận lúc 23:30 có lẻn vào phòng vé tìm bản hợp đồng định giá đất để xóa phần chiết khấu ngầm, nhưng thề chưa từng chạm vào cửa Phòng Hậu Trường số 01.",
+              loc4: "Bác bảo vệ già trước khi ra cổng trú mưa hồi 21:00 có dặn: 'Chữ số cuối cùng của rương Tổ Nghiệp ông Bách đặt theo số chiếc mặt nạ tuồng cổ treo trên bàn thờ Tổ — đúng " + p4 + " chiếc'. Ngoài ra, đúng 23:39 trước khi rạp tối om, Thảo thấy bóng áo choàng đỏ của Sơn đi nhanh về phía tủ cầu dao tổng!",
+              loc5: "Ông Liêm không giấu sự căm hận chuyện 25 năm trước, nhưng ông nói thẳng: 'Tôi giữ hết bằng chứng cũ để kiện lão ra tòa cho thân bại danh liệt, không đời nào làm bẩn sân khấu nơi cha tôi từng đứng hát'."
             }
           },
           cyber: {
             badge: "KỸ THUẬT VIÊN PHÁP CHỨNG SỐ",
-            title: "Đồng hồ sức khỏe, camera cổng sau & lịch sử tìm kiếm",
-            brief: "Bạn phụ trách đọc đồng hồ thông minh nạn nhân, camera phòng bảo vệ và dữ liệu điện thoại.",
-            secret: "Nhịp tim nạn nhân ngừng đập lúc 22:43 — sớm hơn 7 phút so với tiếng trống chầu ma lúc 22:50 — sẽ đập tan màn kịch phòng kín!",
+            title: "Dữ liệu thiết bị & camera hậu trường",
+            brief: "Bạn phụ trách trích xuất vòng tay sức khỏe nạn nhân, camera hành lang hậu trường và nhật ký thiết bị sân khấu.",
+            secret: "Hệ thống lưu trữ ngoại tuyến của rạp sắp đầy bộ nhớ — hãy chia sẻ chính xác từng mốc phút để khóa chặt ngoại phạm của cả 4 người!",
             clues: {
-              loc1: "Đồng hồ thông minh trên tay ông Quân ghi nhận nhịp tim bỗng tăng vọt kịch phát lúc 22:39 kèm cơn co giật ngắn rồi ngừng đập vĩnh viễn vào đúng 22:43 (TRƯỚC tiếng trống chầu tự vang 22:50 đúng 7 phút!).",
-              loc2: "Camera hồng ngoại gắn tại phòng bảo vệ sân sau xác nhận Nghĩa, Toàn và Bình ngồi làm việc cùng bác bảo vệ liên tục từ 22:35 đến 23:00 — cả ba hoàn toàn ngoại phạm!",
-              loc3: "Camera hành lang cánh gà phía nam ghi nhận một bóng nữ mặc áo khoác tối màu (dáng Đào) chạy vọt từ hành lang phòng phục trang ra sát hộp cầu dao điện lúc 22:49:40 — đúng 20 giây trước khi đèn phụt tắt và trống chầu vang lên!",
-              loc4: "Lịch sử tìm kiếm bị xóa trên điện thoại Đào 2 ngày trước: 'natri xyanua xi mạ bạc pha trà nóng gây chết trong bao lâu' và 'dầu trầm hương có che được mùi hạnh nhân không'.",
-              loc5: "Ghi chú trong điện thoại ông Quân nêu quy tắc mở rương Tổ nghề: '2 số cuối năm dựng rạp hát tuồng cổ + số dán nắp hộp son phấn bàn hóa trang + số vở tuồng cổ kinh điển của gánh hát'."
+              loc1: "Đồng hồ sức khỏe trên cổ tay trái ông Bách ghi nhận nhịp tim tăng vọt hỗn loạn lúc 23:14 rồi tụt về 0 vĩnh viễn vào đúng 23:15 (trước lúc sập cầu dao 23:40 đúng 25 phút).",
+              loc2: "Camera hành lang hậu trường ghi rõ nghệ sĩ Sơn là người cuối cùng bước vào Phòng Hậu Trường số 01 lúc 23:05 mang theo chiếc mặt nạ gỗ và hộp phấn đỏ, rồi khép cửa bước ra vội vã lúc 23:09 với đôi găng tay cao su nhét nửa chừng trong túi áo.",
+              loc3: "Tin nhắn trong điện thoại Sơn cho thấy lúc 21:45 anh nhận được ảnh chụp hợp đồng bán rạp kèm điều khoản xóa bỏ toàn bộ tên tuổi và bản quyền kịch bản tuồng cổ của anh.",
+              loc4: "Camera giám sát cửa kho đạo cụ chứng minh ông Liêm hoàn toàn ngoại phạm vào phút án mạng: từ 23:10 đến 23:35 ông ngồi sửa lại thanh gỗ khung màn sân khấu ngay dưới đèn hành lang kho, không hề động tới máy tạo khói hay bức vách sau phòng hóa trang!",
+              loc5: "Ghi chú mã hóa trên máy tính bảng nạn nhân giải thích cấu trúc mã rương Tổ Nghiệp: '2 số cuối năm mở rạp khắc dưới gương + số dán dưới đáy hộp phấn chính + số mặt nạ treo trên bàn thờ Tổ'."
             }
           }
         }
       };
     }
 
-    // NHÁNH B: NGHĨA (NGHỆ NHÂN CHẠM RỐI GỖ) — BẪY NƯỚC ĐÁNH TRỐNG CHẦU LÚC 22:50 + THÒNG LỌNG DÂY THÉP RỐI TỪ GIÀN GIÁO TRẦN SIẾT CỔ LÚC 22:52
+    // CASE 19 - VARIANT B (ÔNG LIÊM — ĐẤU ỐNG MÁY KHÓI BƠM KHÍ CO XUYÊN VÁCH SAU GƯƠNG)
     return {
       ...base,
       code1,
-      code2: "2252",
-      solution: { suspect: "Nghia", method: "PulleyGarrote", motive: "WifePuppetRevenge" },
-      twistText: "Một hạt bụi gỗ mịn rơi lả tả từ tấm bạt đen trên trần xuống trúng mặt gương vỡ! Soi đèn pin ngược lên cao, cả đội lạnh buốt sống lưng: ngay thẳng đỉnh đầu chiếc ghế hóa trang là một CỬA SẬP GIÀN GIÁO THẢ RỐI vừa mới được kéo hé trượt êm trên ray mỡ, và vắt ngang trục gỗ trên cao là một sợi DÂY THÉP ĐIỀU KHIỂN RỐI SIÊU MẢNH còn dính mấy sợi tóc bạc lẫn vệt máu cổ của ông Quân! Cả đội được cộng thêm +1 lượt khám nghiệm.",
-      lock1Unlocked: `Mở được rương mặt nạ Tổ nghề (mã ${code1})! Bên trong đảo lộn hoàn toàn sự thật: (1) Chiếc USB vụ tai nạn của Đào thực ra chỉ là ảnh cắt ghép dọa nạt chứ ông Quân không hề có bằng chứng thật nào; (2) Ngược lại, kẹp sâu dưới lớp nhung đỏ là cuốn nhật ký thú tội bị xé dở từ 6 năm trước của chính ông Quân: năm xưa vì muốn chiếm kịch bản và ép vợ của <strong>nghệ nhân Nghĩa</strong> khuất phục không thành, ông ta đã đánh thuốc ngủ rồi chính tay treo cổ cô lên xà sân khấu dàn dựng cảnh tự tử — khiến bức rối 'Cô Đào Bạc Mệnh' Nghĩa tạc theo mặt vợ mãi mang nỗi oan khuất! Kèm theo là <strong>chiếc máy ghi âm cassette cổ giấu trong bụng con rối khóa 4 số</strong>: <em>"Mật khẩu = Giờ:Phút (HHMM) chính xác lúc ông Quân ngừng tim."</em>`,
-      lock2Title: "Máy ghi âm cassette trong bụng con rối cổ (HHMM)",
-      lock2Prompt: "Suy luận đúng mốc giờ:phút (4 số liền nhau) lúc nạn nhân tử vong từ mốc trống chầu tự vang 3 hồi (22:50) và kết quả pháp y:",
-      lock2Unlocked: "Giải mã cuộn băng (22:52)! Đúng 22:50, tiếng trống chầu cổ ngoài sân khấu dội ầm 3 hồi át sạch tiếng động đúng lúc đèn hậu trường vụt tắt; ngay giây đó micro gần ghế hóa trang thu được tiếng cửa sập trên trần trượt mở, tiếng sợi dây thép rít xẹt xuống quấn cổ ông Quân kéo giật ngược ra sau! Giữa tiếng chân đá đổ ghế, giọng ông Quân nghẹn tắc không ra hơi xen giọng <strong>Nghĩa</strong> thì thầm lạnh rợn từ bóng tối trên trần: <em>'Sáu năm trước mày treo cổ vợ tao trên xà gỗ này... đêm nay chính sợi dây rối của cô ấy siết họng mày!'</em> — tiếng giãy giụa im bặt lúc 22:52!",
-      fullTruth: "<strong>Nghĩa (Nghệ nhân chạm rối gỗ)</strong> là hung thủ. Tình cờ phát hiện bí mật kinh hoàng rằng chính ông Quân đã sát hại vợ mình và dựng cảnh treo cổ tự tử 6 năm trước trên chính xà gỗ sân khấu này, Nghĩa quyết định biến phòng hậu trường chốt cửa thành phòng hành quyết hoàn hảo. Trước 22:40, anh cài một <strong>bẫy nước nhỏ giọt đòn bẩy</strong> đánh 3 hồi trống chầu cổ và làm chập đoản mạch cầu dao đúng lúc 22:50, sau đó leo kín lên <strong>giàn giáo ròng rọc trên trần hậu trường</strong>. Đúng 22:50 khi trống chầu gầm vang và đèn phụt tắt, Nghĩa kéo mở cửa sập trần ngay đỉnh đầu chiếc ghế hóa trang (trong khi cửa chính hậu trường vẫn chốt then gỗ kín mít!), thả thòng lọng <strong>dây thép điều khiển rối siêu mảnh</strong> chụp qua đầu ông Quân rồi dùng lực đòn bẩy ròng rọc kéo thốc lên siết cổ khiến nạn nhân ngạt chết lúc <strong>22:52</strong> (2 phút SAU tiếng trống chầu!). Xong việc, Nghĩa dùng kỹ thuật thắt nút rối điêu luyện cột hai cổ tay nạn nhân treo giật lên trục dây như con rối sống rồi đóng sập cửa trần rút êm về xưởng gỗ!",
+      code2: "2325",
+      solution: { suspect: "Liem", method: "SmokeTubeCO", motive: "StageFallRevenge" },
+      twistText: "Một tấm ván gỗ dưới gầm bục kho đạo cụ bật mở do nước mưa dột làm phồng gỗ! Giấu kín bên dưới là một đoạn ống cao su chịu nhiệt dài 3 mét đen kịt muội khói than vừa bị rút vội, nối với một bình đốt than tổ ong chế gọn cùng chiếc loa nhỏ cài băng tiếng hát tuồng ma quái. Cả đội được cộng thêm +1 lượt khám nghiệm.",
+      lock1Unlocked: `Mở được rương gỗ Tổ Nghiệp (mã ${code1})! Bên trong có 2 bí mật rúng động: (1) Bản phụ lục mới ký chiều nay xác nhận ông Bách đã đồng ý trả riêng 5 tỷ và giữ trọn bản quyền kịch bản tuồng cổ cho nghệ sĩ Sơn; (2) Tập nhật ký cũ cùng biên bản bị ém nhẹm chứng minh 25 năm trước chính ông Bách đã cố tình cưa gần đứt dây cáp giàn đèn khiến cha của <strong>Ông Liêm</strong> rơi tử vong để độc chiếm rạp hát! Kèm theo là <strong>điện thoại dự phòng khóa 4 số</strong> dán mảnh giấy: <em>"Mật khẩu = Giờ:Phút (HHMM) chính xác lúc ông Bách ngừng tim."</em>`,
+      lock2Title: "Điện thoại dự phòng trong rương Tổ Nghiệp (HHMM)",
+      lock2Prompt: "Suy luận mốc giờ:phút (4 số liền nhau) lúc nạn nhân tử vong dựa vào giờ sập cầu dao (23:40) và báo cáo pháp y:",
+      lock2Unlocked: "Giải mã điện thoại (23:25)! Đoạn ghi âm khẩn cấp vô tình bấm nhầm lúc 23:24 vang lên tiếng ho sặc sụa đầy ám ảnh kèm tiếng rít khẽ phát ra từ sau bàn gương: <em>'Mùi khói gì ngạt thở thế này... từ sau tấm gương phả ra... đầu quay cuồng quá... chốt cửa nặng quá không vặn nổi...'</em> rồi tiếng chén sâm vỡ choang và tiếng cơ thể đổ gục lúc 23:25!",
+      fullTruth: "<strong>Ông Liêm (Thợ máy hậu đài)</strong> là hung thủ. Hai mươi lăm năm trước cha ông bị ông Bách cố tình cưa cáp giàn đèn giết hại ngay trên sân khấu rạp tuồng để cướp quyền quản lý. Biết rạp sắp bị phá bỏ xóa sạch dấu tích tội ác xưa, ông Liêm đợi ngay sau khi Sơn rời Phòng Hậu Trường số 01 lúc 23:09 (tạo vỏ bọc nghi phạm hoàn hảo) liền chui vào kho đạo cụ từ 23:15 đến 23:35. Tận dụng khe hở bí mật sau bàn gương hóa trang, ông luồn ống dẫn nối máy tạo khói cải tiến đốt than kín bơm thẳng khí CO đậm đặc vào phòng hóa trang đóng kín, khiến ông Bách choáng váng ngộ độc khí CO tử vong đúng <strong>23:25</strong>. Lúc 23:40, ông Liêm chủ động sập cầu dao tổng 5 phút (bật loa giả tiếng trống chầu và giọng hát tuồng rợn người) để tháo rút ống khói, bịt lại vách gương và giấu tang vật dưới gầm kho.",
       roles: {
         detective: {
           badge: "ĐIỀU TRA VIÊN HIỆN TRƯỜNG",
-          title: "Khám nghiệm hậu trường, giàn giáo trần & trống chầu",
-          brief: "Bạn phụ trách kiểm tra cửa sập trần, dây thép rối, bẫy trống chầu và tủ hóa chất phòng phục trang.",
-          secret: "Chén trà sâm nóng do Đào bưng vào lúc 22:15 nằm ngay trước xác là cái bẫy cực kỳ khéo — hãy rọi đèn thẳng lên trần hậu trường phía trên ghế hóa trang và kiểm tra trống chầu!",
+          title: "Khám nghiệm vật chứng & dấu vết",
+          brief: "Bạn phụ trách đọc dấu vết tại Phòng Hậu Trường số 01, khe vách sau gương, kho đạo cụ, máy tạo khói và tủ cầu dao.",
+          secret: "Chiếc mặt nạ cổ rơi ngay sát mặt nạn nhân rất dễ khiến bạn nghĩ ngay tới nghệ sĩ Sơn — hãy kiểm tra thật kỹ phía sau bàn gương và kho đạo cụ!",
           clues: {
-            loc1: "Phát hiện chí mạng: Ngay phía trên ghế hóa trang, cửa sập giàn giáo thả rối vừa bị đẩy trượt làm rơi bụi gỗ xuống mặt gương vỡ; hai cổ tay ông Quân bị buộc bằng 'nút thắt cổ ngỗng kép' — kiểu nút cực kỳ đặc trưng chỉ nghệ nhân rối lành nghề mới thắt được trong bóng tối! Cánh cửa ngách phòng phục trang bị kẹt rỉ gỉ sắt đóng cứng nhiều năm không hề mở! Khắc chìm dưới mặt gỗ bàn hóa trang: '2 số đầu rương mặt nạ Tổ nghề là 2 số cuối năm dựng rạp hát tuồng cổ: " + p12 + "' (tránh nhầm 30 con rối hay 60 tỷ).",
-            loc2: "Trèo lên giàn giáo ròng rọc trên trần hậu trường: trên thanh xà gỗ ngay mép cửa sập có vết tì cứa sâu mới tinh của dây thép chịu tải nặng và một cuộn dây thép mảnh điều khiển rối còn dính 3 sợi tóc bạc cùng vết máu cổ ông Quân! Dấu giày vải dính mạt cưa gỗ dẫn thẳng về xưởng chạm rối của Nghĩa!",
-            loc3: "Tủ hóa chất đánh bóng mũ mão kim loại ở phòng phục trang nữ vẫn khóa nguyên vẹn, lọ dung dịch Natri Xyanua còn đầy niêm phong phủ bụi dày — không ai mở!",
-            loc4: "Gắn dưới gầm giá đỡ trống chầu cổ là một cơ cấu bẫy nước nhỏ giọt tự chế bằng ống tre và dây thừng — khi xô nước đầy đúng 22:50 sẽ bật đòn bẩy đánh 3 hồi trống và kéo chập cầu chì đèn hậu trường!",
-            loc5: "Trong xưởng chạm rối của Nghĩa giấu chiếc găng tay da dày bị cứa hai vệt hằn dây thép rách sâu dọc lòng bàn tay!"
+            loc1: "Phát hiện rùng mình: Lớp lót trong chiếc mặt nạ gỗ kép cổ hoàn toàn khô ráo sạch sẽ, không hề có hóa chất lạ! Nhưng khi soi đèn khe hẹp sau bàn gương hóa trang, một tấm nẹp gỗ nhỏ vừa bị tháo đóng lại còn vương đầy muội than đen mịn mới bám, và mặt kính gương có dấu vết tay nạn nhân cào trượt xuống! Dưới chân gương khắc rõ: '2 số đầu rương Tổ Nghiệp là năm mở rạp cổ (2 số cuối): " + p12 + "'.",
+            loc2: "Ấm nước sâm ngoài quầy sạch hoàn toàn, không cặn thuốc. Hành lang gương có vết giày của cô Đào đi qua lúc 23:18 nhưng cửa phòng hóa trang lúc đó đóng kín im lìm.",
+            loc3: "Kiểm tra bàn pha phấn hóa trang của Sơn: toàn bộ hộp phấn đỏ và dung môi đều là màu vẽ sân khấu bình thường, không có tinh thể độc nào. Áo choàng đỏ của Sơn còn nguyên tua kim tuyến không rách. Túi Thảo chỉ có vỉ thuốc an thần thông thường.",
+            loc4: "Chấn động trong kho đạo cụ sát lưng Phòng Hậu Trường số 01: Máy tạo khói hậu đài vẫn còn NÓNG BỎNG dù vở diễn đã tan hơn 1 tiếng! Mặt sau vách gỗ ngăn sang phòng hóa trang có một lỗ tròn nhỏ vừa được nhét giẻ che lại, xung quanh đen kịt muội than, và trên tay gạt cầu dao tổng (bị sập lúc 23:40) in rõ dấu vân tay dính dầu mỡ đen của ông Liêm!",
+            loc5: "Dưới gầm hòm trống chầu ở cánh gà có mẩu băng keo cách nhiệt màu bạc cắt dở — trùng khớp hoàn toàn cuộn băng keo trong hộp đồ nghề thợ máy của ông Liêm."
           }
         },
         forensic: {
           badge: "BÁC SĨ PHÁP Y",
-          title: "Giám định tử thi & độc chất học",
-          brief: "Bạn phụ trách kiểm tra rãnh siết dây thép vùng cổ, xét nghiệm chén trà sâm và tính chính xác giờ chết.",
-          secret: "CẢNH BÁO PHÁP Y: Hãy lau sạch lớp phấn tuồng trắng bệch dày cộp bôi quanh vùng cổ tử thi — bạn sẽ thấy ngay bằng chứng hung khí rợn người ẩn bên dưới!",
+          title: "Giám định tử thi & độc chất",
+          brief: "Bạn phụ trách phân biệt nguyên nhân tử vong (độc xyanua trên mặt nạ, ngộ độc khí CO hay thuốc an thần) và tính chính xác giờ chết.",
+          secret: "CẢNH BÁO CHUYÊN MÔN: Cả ngộ độc khí CO lẫn xyanua đều làm da tử thi có sắc đỏ anh đào! Hãy đọc thật kỹ xét nghiệm máu COHb và khí quản để tránh bắt oan!",
           clues: {
-            loc1: "Kết luận đanh thép: Lau sạch lớp phấn hóa trang quanh cổ ông Quân lộ ra một RÃNH SIẾT DÂY THÉP SIÊU MẢNH (rộng chỉ 1,5mm) ăn sâu sắc nét rỉ máu chạy vòng từ trước thanh quản XẾCH CHẾCH LÊN CAO VỀ PHÍA SAU GÁY (hướng lực kéo giật từ trên trần xuống!), xương móng và sụn giáp gãy vỡ hoàn toàn kèm xuất huyết kết mạc dày đặc! Da thịt không có màu đỏ hồng Xyanua! Dựa vào thân nhiệt, nạn nhân đã ngừng tim SAU tiếng trống chầu tự vang (22:50) đúng 2 phút!",
-            loc2: "Xét nghiệm nhanh chén trà sâm nóng uống dở và dịch dạ dày ông Quân: 100% là trà sâm sạch nguyên chất, HOÀN TOÀN ÂM TÍNH với Natri Xyanua (NaCN) và mọi độc chất uống!",
-            loc3: "Không có dấu hiệu xuất huyết não hay ngộ độc bụi chì. Dán dưới nắp hộp son phấn Tổ nghề tại bàn hóa trang có ghi: 'Chữ số thứ 3 rương mặt nạ là " + p3 + "'.",
-            loc4: "Khám nhanh bàn tay và cánh tay 4 nghi phạm: Đào, Toàn và Bình sạch nguyên; riêng mặt trong cổ tay và kẽ ngón tay phải của nghệ nhân Nghĩa hằn sâu vết đỏ bầm tì dây thép dù đã đeo găng da!",
-            loc5: "Tổn thương rãnh siết cổ có phản ứng xuất huyết sống dữ dội
+            loc1: "Phát hiện lật kèo: Mặt nạ gỗ và lớp phấn vẽ trên mặt nạn nhân HOÀN TOÀN VÔ HẠI, không hề có mùi hạnh nhân hay xyanua! Ngược lại, trong khí quản tử thi bám đầy bụi muội than đen mịn và xét nghiệm máu cho chỉ số COHb lên tới 71% — tử vong chắc chắn do NGỘ ĐỘC KHÍ CO CẤP TÍNH! Mùi hăng khó chịu trong phòng chính là mùi khói than ẩm! Dựa vào thân nhiệt, nạn nhân đã gục chết TRƯỚC lúc sập cầu dao (23:40) đúng 15 phút!",
+            loc2: "Thử nhanh ấm nước sâm và vũng nước đổ dưới sàn: hoàn toàn sạch, không chứa thuốc an thần hay độc tố; nạn nhân làm đổ chén nước vì choáng váng lao ra cửa tìm không khí.",
+            loc3: "Kiểm tra toàn bộ hộp phấn hóa trang trên bàn của Sơn: 100% phấn màu sân khấu an toàn. Dán dưới đáy hộp phấn chính có mảnh giấy nhớ của ông Bách ghi: 'Số thứ 3 rương Tổ Nghiệp: " + p3 + "'.",
+            loc4: "Đoạn ống cao su tìm thấy dưới gầm kho đạo cụ bám đặc muội than ẩm giống hệt mẫu muội trong khí quản nạn nhân và khe vách sau bàn gương!",
+            loc5: "Kiểm tra bàn tay các nghi phạm: tay Sơn, cô Đào và Thảo đều sạch muội than; riêng trong kẽ móng tay và cổ tay áo ông Liêm vẫn còn vệt muội than đen lẫn vết phồng rộp nhẹ do vừa chạm vào ống nóng!"
+          }
+        },
+        profiler: {
+          badge: "CÁN BỘ THẨM VẤN",
+          title: "Thẩm vấn & đối chiếu ngoại phạm",
+          brief: "Bạn phụ trách đối chiếu lời khai từng phút để vạch trần kẻ dựng chuyện 'hồn kép báo oán' nhằm che đậy vụ trả thù.",
+          secret: "Đừng tin lời tự khai 'ở một mình dọn kho đạo cụ' — hãy kiểm tra xem ai là người biến mất suốt 20 phút sát vách phòng hóa trang!",
+          clues: {
+            loc1: "Sơn thừa nhận vào phòng hóa trang lúc 23:05 đưa mặt nạ và ra ngoài lúc 23:09, nhưng anh giải thích chiều nay ông Bách thực ra đã chịu ký giữ trọn bản quyền kịch bản tuồng cổ và đền bù riêng cho anh 5 tỷ nên hai người không còn xung đột.",
+            loc2: "Cô Đào và Thảo đều xác nhận ngay sau khi ra khỏi phòng hậu trường lúc 23:09, nghệ sĩ Sơn đã ngồi ở sảnh đón khách cùng họ uống trà và nói chuyện về tương lai đoàn tuồng liên tục từ 23:12 đến 23:30 — cả ba người đều có ngoại phạm vững chắc vào phút án mạng!",
+            loc3: "Thảo thú nhận lúc 23:30 mới rời sảnh vào phòng vé lục hợp đồng đất. Cô Đào khai lúc 23:18 đi ngang hành lang gương nghe loáng thoáng tiếng máy khói ù ù rất lạ phát ra từ phía kho đạo cụ của ông Liêm.",
+            loc4: "Bác bảo vệ già trước khi ra cổng trú mưa hồi 21:00 có dặn: 'Chữ số cuối cùng của rương Tổ Nghiệp ông Bách đặt theo số chiếc mặt nạ tuồng cổ treo trên bàn thờ Tổ — đúng " + p4 + " chiếc'. Ngoài ra, đúng 5 phút cầu dao sập tối om (23:40–23:45), cả Sơn, cô Đào và Thảo đều đang đứng chung ở sảnh gọi nhau — duy nhất ông Liêm mất hút trong kho đạo cụ!",
+            loc5: "Khi bị nhắc tới cái chết của cha mình trên sân khấu 25 năm trước, mắt ông Liêm đỏ vằn lên giữa ánh đèn vàng: 'Cha tôi chết tức tưởi ngay giữa ánh đèn sân khấu này vì sự tham tàn của lão... trước khi rạp hát trăm năm này sập xuống, nợ máu cũng phải trả sạch ngay sau bức gương hậu trường'."
+          }
+        },
+        cyber: {
+          badge: "KỸ THUẬT VIÊN PHÁP CHỨNG SỐ",
+          title: "Dữ liệu thiết bị & camera hậu trường",
+          brief: "Bạn phụ trách trích xuất vòng tay sức khỏe nạn nhân, camera sảnh và nhật ký điện năng sân khấu.",
+          secret: "Biểu đồ điện năng kho đạo cụ là bằng chứng thép — hãy đối chiếu ngay từng mốc phút với giờ tử vong!",
+          clues: {
+            loc1: "Đồng hồ sức khỏe trên cổ tay trái ông Bách ghi nhận nồng độ oxy máu (SpO2) sụt giảm kinh hoàng từ 23:20 và tim ngừng đập vĩnh viễn vào đúng 23:25 (trước lúc sập cầu dao 23:40 đúng 15 phút).",
+            loc2: "Camera sảnh đón khách ghi hình rõ nét: Nghệ sĩ Sơn, cô Đào và Thảo đều ngồi trong tầm quét camera từ 23:12 đến 23:30 (cô Đào chỉ rời khung hình đi vệ sinh đúng 2 phút lúc 23:18) — cả ba hoàn toàn ngoại phạm vào đúng phút án mạng 23:25!",
+            loc3: "Tin nhắn trong điện thoại Sơn xác nhận lúc 19:00 ông Bách đã gửi bản phụ lục giữ nguyên bản quyền kịch bản và khoản đền bù 5 tỷ cho anh.",
+            loc4: "Nhật ký đồng hồ điện thông minh nhánh kho đạo cụ vạch trần toàn bộ thủ đoạn: từ 23:17 đến 23:27 máy tạo khói công suất lớn trong kho bị bật thủ công suốt 10 phút (đúng lúc ông Liêm ở một mình trong kho từ 23:15–23:35!), và lúc 23:40 cầu dao tổng bị gạt tay ngắt điện suốt 5 phút!",
+            loc5: "Ghi chú mã hóa trên máy tính bảng nạn nhân giải thích cấu trúc mã rương Tổ Nghiệp: '2 số cuối năm mở rạp khắc dưới gương + số dán dưới đáy hộp phấn chính + số mặt nạ treo trên bàn thờ Tổ'."
+          }
+        }
+      }
+    };
+  }
+};
