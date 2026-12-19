@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>HỒ SƠ ÁN MẠNG V3.0 — Trinh Thám 3–4 Người</title>
+  <title>HỒ SƠ ÁN MẠNG V4.0 — Trinh Thám Cân Não (Conan Mode)</title>
   <style>
     :root {
       --bg: #07080b;
@@ -22,13 +22,16 @@
       --purple: #9d6be8;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      overflow-anchor: auto;
+    }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
       max-width: 520px;
       margin: 0 auto;
-      padding: 14px 14px 48px;
+      padding: 14px 14px 56px;
       line-height: 1.58;
       -webkit-font-smoothing: antialiased;
     }
@@ -97,6 +100,24 @@
       color: #ffe0e4;
       box-shadow: 0 0 18px rgba(201, 42, 58, 0.22);
     }
+    .peek-box {
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px dashed rgba(255, 107, 120, 0.55);
+      border-radius: 7px;
+      padding: 9px 10px;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+    .peek-btn {
+      margin-top: 6px;
+      padding: 8px 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-align: left;
+      background: #3d1117;
+      border: 1px solid #7d2530;
+      color: #ffd8dc;
+    }
     .innocent-alert {
       background: #121a29;
       border: 1px solid #354769;
@@ -106,15 +127,6 @@
       font-size: 13px;
       color: #c5d5f2;
     }
-    .alert-banner {
-      background: #2f0b10;
-      border: 1px solid var(--red);
-      color: #ffd6da;
-      padding: 11px 12px;
-      border-radius: 8px;
-      font-size: 13.5px;
-      margin-bottom: 12px;
-    }
     .info-banner {
       background: #0e2233;
       border: 1px solid var(--blue);
@@ -122,6 +134,15 @@
       padding: 11px 12px;
       border-radius: 8px;
       font-size: 13.5px;
+      margin-bottom: 12px;
+    }
+    .legacy-note {
+      background: #1c1910;
+      border: 1px solid #5e4b22;
+      color: #ebd09b;
+      padding: 9px 11px;
+      border-radius: 7px;
+      font-size: 12.5px;
       margin-bottom: 12px;
     }
 
@@ -139,7 +160,7 @@
       color: var(--text);
     }
     textarea {
-      min-height: 96px;
+      min-height: 110px;
       resize: vertical;
       font-size: 14px;
       line-height: 1.5;
@@ -155,8 +176,7 @@
     button.secondary { background: #202634; color: var(--text); border: 1px solid #30384c; }
     button.green { background: var(--green); }
     button.blue { background: #21608f; }
-    button.gold { background: #ad7026; }
-    button:disabled { opacity: 0.4; cursor: not-allowed; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
 
     .top-bar {
       display: flex;
@@ -174,6 +194,11 @@
       backdrop-filter: blur(6px);
     }
     .timer { font-size: 19px; font-weight: 700; color: var(--red-bright); }
+    .timer.expired { color: #ff4255; animation: pulseTimer 1.2s infinite; }
+    @keyframes pulseTimer {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
     .sound-btn {
       width: auto;
       margin-top: 0;
@@ -184,12 +209,13 @@
       color: var(--muted);
     }
 
+    .loc-wrap { margin-top: 8px; }
     .loc-btn {
       text-align: left;
       background: var(--card-2);
       border: 1px solid var(--border);
       padding: 12px;
-      margin-top: 8px;
+      margin-top: 0;
       font-weight: 600;
       font-size: 14px;
     }
@@ -216,7 +242,28 @@
       font-size: 13.5px;
     }
     .suspect-item strong { color: var(--gold); }
+    .suspect-num {
+      display: inline-block;
+      background: #232a3b;
+      color: #dfe6f5;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+    .log-item {
+      padding: 6px 9px;
+      background: #0d1119;
+      border-left: 2px solid var(--blue);
+      border-radius: 0 5px 5px 0;
+      margin-top: 6px;
+      font-size: 12.5px;
+      color: #cfd8ea;
+    }
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
     .hidden { display: none !important; }
     ul { margin: 7px 0 6px 18px; }
     li { margin-bottom: 4px; }
@@ -225,12 +272,32 @@
     .status-pill {
       display: inline-block;
       margin-top: 8px;
-      padding: 4px 9px;
-      border-radius: 99px;
+      padding: 5px 10px;
+      border-radius: 12px;
       font-size: 12px;
       background: #161d2b;
       border: 1px solid #2b3852;
       color: #9ec5f8;
+      line-height: 1.45;
+    }
+    .status-pill.warn {
+      background: #291a10;
+      border-color: #8c5a22;
+      color: #ffd399;
+    }
+    .truth-breakdown {
+      background: #0c1018;
+      border: 1px solid #293246;
+      padding: 11px 12px;
+      border-radius: 7px;
+      margin-top: 12px;
+      font-size: 13.5px;
+    }
+    .truth-breakdown li { margin-bottom: 6px; color: #d8e0ef; }
+    .tool-btn {
+      font-size: 12.5px;
+      padding: 10px 6px;
+      margin-top: 0;
     }
   </style>
 </head>
@@ -239,10 +306,10 @@
   <!-- MÀN HÌNH 1: SẢNH CHỜ -->
   <div id="screenLobby">
     <div class="card">
-      <span class="badge badge-red mono">TRINH THÁM 3–4 NGƯỜI • BẢN 3.0</span>
+      <span class="badge badge-red mono">TRINH THÁM 3–4 NGƯỜI • BẢN 4.0 CONAN</span>
       <h1 style="margin-top:8px;">HỒ SƠ ÁN MẠNG ĐÊM KHUYA</h1>
       <p class="muted">
-        Mỗi vụ án có <strong>2 chân tướng đảo ngược hoàn toàn</strong>, 4 nghi phạm đều mang chứng cứ giả chồng chéo và tùy chọn <strong>1 Kẻ Đồng Phạm ngầm</strong> trà trộn ngay trong nhóm điều tra. <strong>Tuyệt đối không nhìn điện thoại của nhau!</strong>
+        Đã <strong>gỡ bỏ toàn bộ khóa số &amp; spoil giữa trận</strong>, tự động <strong>xáo trộn thứ tự nghi phạm/hung khí/động cơ</strong> đồng bộ cho cả phòng, cân bằng lượt khám nghiệm để mọi mảnh ghép phải được <strong>ghép từ chi tiết nhỏ</strong> — và tiếp thêm đất diễn thật sự cho <strong>Kẻ Đồng Phạm</strong>!
       </p>
       <div id="caseCountPill" class="status-pill mono">Đang tải kho hồ sơ...</div>
     </div>
@@ -268,15 +335,23 @@
 
       <label for="accompliceSelect">Chế độ Kẻ Đồng Phạm (Nội gián):</label>
       <select id="accompliceSelect">
-        <option value="on" selected>Bật — 1 người chơi là Đồng Phạm của hung thủ (Cực khó &amp; kịch tính)</option>
+        <option value="on" selected>Bật — 1 người chơi là Đồng Phạm (Có quyền đọc trộm 1 manh mối đội)</option>
         <option value="off">Tắt — Cả nhóm hoàn toàn hợp tác phá án</option>
+      </select>
+
+      <label for="apSelect">Mức độ manh mối (Lượt khám nghiệm / người):</label>
+      <select id="apSelect">
+        <option value="auto" selected>Tự cân bằng — 2 lượt (4 người) / 3 lượt (3 người) / 4 lượt (2 người)</option>
+        <option value="2">Conan Hardcore — 2 lượt / người (Khó, nhiều khoảng mờ)</option>
+        <option value="3">Tiêu chuẩn — 3 lượt / người (≈ 60% hồ sơ)</option>
+        <option value="4">Mở rộng — 4 lượt / người (≈ 80% hồ sơ, dễ hơn)</option>
       </select>
 
       <label for="durationSelect">Thời gian phá án:</label>
       <select id="durationSelect">
         <option value="40">40 phút (Nhịp căng thẳng)</option>
         <option value="50" selected>50 phút (Tiêu chuẩn — khuyên dùng)</option>
-        <option value="65">65 phút (Suy luận chậm &amp; tranh luận sâu)</option>
+        <option value="65">65 phút (Tranh luận &amp; soi chi tiết sâu)</option>
       </select>
 
       <button style="margin-top:12px;" onclick="createRoom()">+ Tạo Phòng Điều Tra Mới</button>
@@ -287,13 +362,13 @@
       <button class="secondary" onclick="joinRoom()">Vào Phòng Bằng Mã</button>
     </div>
 
-    <!-- Chế độ đọc thử 1 máy để kiểm tra từng vụ án mới -->
+    <!-- Chế độ đọc thử 1 máy -->
     <div class="card">
       <button class="secondary" style="font-size:13px; padding:10px; margin-top:0;" onclick="togglePanel('soloTestBox')">
-        Mở Chế Độ Đọc Thử 1 Máy (Kiểm tra vụ án mới / Không cần đủ người)
+        Mở Chế Độ Đọc Thử 1 Máy (Kiểm tra vụ án / Không cần đủ người)
       </button>
       <div id="soloTestBox" class="hidden" style="margin-top:10px;">
-        <p class="muted">Dùng để bạn tự kiểm tra kịch bản sau khi thêm file vụ án mới mà không cần rủ đủ bạn:</p>
+        <p class="muted">Dùng để kiểm tra kịch bản, độ xáo trộn thứ tự và cân bằng manh mối:</p>
         <div class="row-2">
           <select id="demoCasePick"></select>
           <select id="demoVariantPick">
@@ -301,10 +376,16 @@
             <option value="B">Nhánh hung thủ B</option>
           </select>
         </div>
-        <select id="demoAccomplicePick">
-          <option value="off">Xem góc nhìn: Điều tra viên bình thường</option>
-          <option value="on">Xem góc nhìn: Kẻ Đồng Phạm ngầm</option>
-        </select>
+        <div class="row-2">
+          <select id="demoAccomplicePick">
+            <option value="off">Góc nhìn: Điều tra viên</option>
+            <option value="on">Góc nhìn: Kẻ Đồng Phạm</option>
+          </select>
+          <select id="demoApPick">
+            <option value="5" selected>5 lượt (Đọc hết kịch bản)</option>
+            <option value="2">2 lượt (Chơi thử thật)</option>
+          </select>
+        </div>
         <div class="row-2" style="margin-top:4px;">
           <button class="secondary" onclick="startSoloTest('detective')">1. Hiện trường</button>
           <button class="secondary" onclick="startSoloTest('forensic')">2. Pháp y</button>
@@ -327,7 +408,7 @@
     <div class="card">
       <h3>Nhóm điều tra đã tập hợp (<span id="playerCount">1</span>/4):</h3>
       <ul id="playerList" style="font-size:15px;"></ul>
-      <button id="btnStartGame" class="green hidden" onclick="startGame()">MỞ NIÊM PHONG &amp; CHIA VAI NGẪU NHIÊN</button>
+      <button id="btnStartGame" class="green hidden" onclick="startGame()">MỞ HỒ SƠ &amp; XÁO TRỘN NGẪU NHIÊN</button>
       <p id="waitingHint" class="muted" style="margin-top:8px;">Đang chờ Chủ phòng mở hồ sơ vụ án...</p>
     </div>
   </div>
@@ -336,8 +417,8 @@
   <div id="screenGame" class="hidden">
     <div class="top-bar">
       <div>
-        <div style="font-size:10px; color:var(--muted);">LƯỢT KHÁM NGHIỆM</div>
-        <div id="apDisplay" style="font-size:17px; font-weight:700; color:var(--gold);">3 lượt</div>
+        <div style="font-size:10px; color:var(--muted);">LƯỢT CỦA BẠN</div>
+        <div id="apDisplay" style="font-size:17px; font-weight:700; color:var(--gold);">2 lượt</div>
       </div>
       <div style="text-align:center;">
         <div style="font-size:10px; color:var(--muted);">THỜI GIAN CÒN</div>
@@ -352,19 +433,18 @@
       <button class="secondary" style="padding:8px; font-size:13px;" onclick="backToLobbyFromSolo()">← Quay lại chọn vụ án / vai khác (Đọc thử)</button>
     </div>
 
+    <!-- Thông báo riêng cho vụ cũ (case02..20 chưa viết lại theo chuẩn V4.0) -->
+    <div id="legacyNotice" class="legacy-note hidden">
+      Hồ sơ này đang dùng kịch bản đời cũ (đã <strong>tự động ẩn khóa số</strong> và xáo trộn thứ tự nghi phạm). Các câu gợi ý mật mã két/rương cũ đã được lọc bớt để không làm nhiễu suy luận.
+    </div>
+
     <!-- CẢNH BÁO ĐỒNG PHẠM HOẶC NỘI BỘ -->
     <div id="accompliceBanner" class="accomplice-box hidden"></div>
     <div id="innocentBanner" class="innocent-alert hidden">
-      <strong>CẢNH BÁO NỘI BỘ:</strong> Có <strong>1 Kẻ Đồng Phạm</strong> của hung thủ đang trà trộn ngay trong đội điều tra! Người đó biết trước hung thủ thật và có thể cố tình đọc sai manh mối hoặc đổ tội cho nghi phạm vô tội. Hãy đối chiếu chéo thật kỹ trước khi bỏ phiếu!
+      <strong>CẢNH BÁO NỘI BỘ:</strong> Có <strong>1 Kẻ Đồng Phạm</strong> của hung thủ đang trà trộn trong nhóm! Người đó biết trước chân tướng, có thể ỉm đi chi tiết nhỏ hoặc lợi dụng bằng chứng nhiễu để dẫn hướng sang nghi phạm khác. Hãy đối chiếu lời kể chéo thật kỹ trước khi bỏ phiếu!
     </div>
 
-    <!-- Diễn biến bất ngờ giữa trận -->
-    <div id="twistBanner" class="alert-banner hidden">
-      <strong>DIỄN BIẾN BẤT NGỜ (+1 LƯỢT KHÁM NGHIỆM CHO CẢ ĐỘI):</strong>
-      <div id="twistText" style="margin-top:5px;"></div>
-    </div>
-
-    <!-- Tóm tắt vụ án + Dòng thời gian + Nghi phạm + Sổ tay -->
+    <!-- Tóm tắt vụ án + Dòng thời gian + 3 ngăn phụ không làm giật trang -->
     <div class="card">
       <span id="caseTagBadge" class="badge badge-gold mono">HỒ SƠ VỤ ÁN</span>
       <h1 id="caseTitleDisplay" style="margin-top:6px;">---</h1>
@@ -375,19 +455,26 @@
         <ul id="caseTimelineList"></ul>
       </div>
 
-      <div class="row-2" style="margin-top:10px;">
-        <button class="secondary" style="font-size:13px; padding:10px;" onclick="togglePanel('suspectPanel')">Hồ sơ 4 nghi phạm</button>
-        <button class="secondary" style="font-size:13px; padding:10px;" onclick="togglePanel('notepadPanel')">Sổ tay ghi chép</button>
+      <div class="row-3" style="margin-top:10px;">
+        <button class="secondary tool-btn" onclick="togglePanel('suspectPanel')">4 nghi phạm</button>
+        <button class="secondary tool-btn" onclick="togglePanel('logPanel')">Nhật ký (<span id="logCountBadge">0</span>)</button>
+        <button class="secondary tool-btn" onclick="togglePanel('notepadPanel')">Sổ tay</button>
       </div>
 
       <div id="suspectPanel" class="hidden" style="margin-top:10px;">
-        <h3 style="color:var(--gold);">4 người có mặt tại hiện trường:</h3>
+        <h3 style="color:var(--gold);">4 người có mặt tại hiện trường (thứ tự đã xáo trộn đồng bộ):</h3>
         <div id="suspectListContainer"></div>
+      </div>
+
+      <div id="logPanel" class="hidden" style="margin-top:10px;">
+        <h3 style="color:#8ad0ff;">Nhật ký khám nghiệm công khai:</h3>
+        <p class="muted" style="font-size:12px;">Chỉ ghi ai đã kiểm tra khu vực nào — <strong>không lộ nội dung</strong> để giữ trọn kịch tính trao đổi &amp; đánh lạc hướng.</p>
+        <div id="teamLogContainer"></div>
       </div>
 
       <div id="notepadPanel" class="hidden" style="margin-top:10px;">
         <h3 style="color:#8ad0ff;">Sổ tay riêng của bạn (Tự lưu trên máy):</h3>
-        <textarea id="personalNotes" placeholder="Ghi lại mốc giờ, con số mật mã, lời khai mâu thuẫn hoặc điểm đáng ngờ của đồng đội..."></textarea>
+        <textarea id="personalNotes" placeholder="Ghi lại mốc phút, chi tiết vật lý nhỏ, câu nói mâu thuẫn của nghi phạm hoặc đồng đội..."></textarea>
       </div>
     </div>
 
@@ -405,41 +492,13 @@
     <!-- 5 Khu vực hiện trường -->
     <div class="card">
       <h3>Khám nghiệm hiện trường (5 khu vực)</h3>
-      <p class="muted">Mỗi người có 3 lượt ban đầu (+1 lượt sau diễn biến bất ngờ). Hãy bàn bạc chia khu vực với đồng đội trước khi bấm mở.</p>
+      <p class="muted" id="investigationHint">Hãy bàn bạc chia khu vực với đồng đội trước khi bấm mở. Dữ liệu chuyên môn chỉ hiện trên máy người mở!</p>
       <div id="locationsContainer"></div>
     </div>
 
-    <!-- Tầng khóa 1 -->
+    <!-- Chốt phiếu -->
     <div class="card">
-      <span class="badge badge-gold">TẦNG 1 • VẬT CHỨNG NIÊM PHONG</span>
-      <h3 id="lock1Title" style="margin-top:6px;">---</h3>
-      <div id="lock1LockedArea">
-        <p id="lock1Prompt" class="muted">---</p>
-        <div class="row-2">
-          <input type="text" id="lock1Input" placeholder="Nhập 4 chữ số..." inputmode="numeric" maxlength="4" />
-          <button class="gold" onclick="tryLock1()">Mở Khóa</button>
-        </div>
-      </div>
-      <div id="lock1UnlockedArea" class="clue-text hidden" style="border-color:var(--green); color:#c3f7eb;"></div>
-    </div>
-
-    <!-- Tầng khóa 2 -->
-    <div id="lock2Section" class="card hidden" style="border-color:var(--blue);">
-      <span class="badge badge-blue">TẦNG 2 • SUY LUẬN MỐC THỜI GIAN ÁN MẠNG</span>
-      <h3 id="lock2Title" style="margin-top:6px;">---</h3>
-      <div id="lock2LockedArea">
-        <p id="lock2Prompt" class="muted">---</p>
-        <div class="row-2">
-          <input type="text" id="lock2Input" placeholder="4 số HHMM (VD: 2115)" inputmode="numeric" maxlength="4" />
-          <button class="blue" onclick="tryLock2()">Giải Mã</button>
-        </div>
-      </div>
-      <div id="lock2UnlockedArea" class="clue-text hidden" style="border-color:var(--blue); color:#d2eeff;"></div>
-    </div>
-
-    <!-- Diễn biến & Bỏ phiếu -->
-    <div class="card">
-      <button id="btnTriggerTwist" class="secondary" onclick="triggerTwist()">Kích hoạt Diễn biến bất ngờ (+1 lượt khám nghiệm cho cả đội)</button>
+      <p class="muted" style="margin-top:0;">Không có khóa mở sẵn và không có ghi âm đọc tên thủ phạm. Mọi suy luận phải ghép từ những chi tiết nhỏ nhất!</p>
       <button style="margin-top:10px;" onclick="goToVote()">Chốt Hồ Sơ &amp; Bỏ Phiếu Kết Án</button>
     </div>
   </div>
@@ -453,7 +512,7 @@
         Mỗi người gửi phiếu kín. Nhóm phải đạt <strong>đa số quá bán</strong> (ít nhất 2/3 hoặc 3/4 phiếu đồng thuận). Hòa phiếu đồng nghĩa án treo!
       </p>
 
-      <label for="voteSuspect">1. Ai là hung thủ thực sự?</label>
+      <label for="voteSuspect">1. Ai là hung thủ thực sự? (Đối chiếu đúng số #1–#4)</label>
       <select id="voteSuspect"></select>
 
       <label for="voteMethod">2. Hung thủ đã sát hại nạn nhân bằng cách nào?</label>
@@ -474,7 +533,7 @@
     </div>
   </div>
 
-  <!-- MÀN HÌNH 5: KẾT CỤC (8 ENDINGS) -->
+  <!-- MÀN HÌNH 5: KẾT CỤC -->
   <div id="screenEnding" class="hidden">
     <div class="card">
       <span id="endingBadge" class="badge badge-gold">KẾT CỤC</span>
@@ -488,6 +547,16 @@
         <div id="endingFullTruth" style="margin-top:6px;"></div>
       </div>
 
+      <div id="endingBreakdown" class="truth-breakdown hidden">
+        <strong style="color:var(--gold);">CHUỖI SUY LUẬN &amp; GỠ BẪY NGHI PHẠM:</strong>
+        <ul id="endingBreakdownList" style="margin-top:6px;"></ul>
+      </div>
+
+      <div class="clue-text" style="margin-top:12px;">
+        <strong>ĐÁP ÁN CHÍNH XÁC:</strong>
+        <div id="endingCorrectAnswer" style="margin-top:5px; font-size:13.5px; color:#8ee5d1;"></div>
+      </div>
+
       <div class="clue-text" style="margin-top:12px;">
         <strong>PHIẾU KẾT LUẬN CỦA CÁC ĐIỀU TRA VIÊN:</strong>
         <ul id="endingSummary" style="margin-top:6px; font-size:13.5px;"></ul>
@@ -498,8 +567,11 @@
   </div>
 
   <!-- =========================================================================
-       KHO HỒ SƠ MẶC ĐỊNH: VỤ 01 (BẢN V3.0 KÍN KẼ, RÙNG RỢN, CÂN BẰNG 4 NGHI PHẠM)
-       Các vụ 02..20 sẽ tự động nạp từ thư mục ./cases/case02.js ... case20.js
+       KHO HỒ SƠ MẶC ĐỊNH: VỤ 01 (CHUẨN CONAN HARDCORE V4.0)
+       - Không khóa số, không spoil cái kết trước giờ bình chọn
+       - 4 nghi phạm đều có động cơ nặng, đều nói dối ít nhất 1 chi tiết
+       - Không có "bằng chứng bắn hạ" đọc tên hung thủ
+       - Giải được trọn vẹn cho cả nhóm 3 người lẫn 4 người
        ========================================================================= -->
   <script>
     window.CASE_BANK = window.CASE_BANK || {};
@@ -507,182 +579,180 @@
     window.CASE_BANK["case01"] = {
       id: "case01",
       order: 1,
-      menuTitle: "Vụ 01: Đêm Mưa Nhà Gỗ Rừng Thông (Sạt lở cô lập)",
-      build: function(variant, code1) {
-        const p12 = code1.slice(0, 2);
-        const p3 = code1.slice(2, 3);
-        const p4 = code1.slice(3, 4);
-
+      noLocks: true,
+      menuTitle: "Vụ 01: Đêm Mưa Nhà Gỗ Rừng Thông (Conan Hardcore)",
+      build: function(variant, _legacyCode) {
         const base = {
-          tag: "HỒ SƠ #01 • NHÀ GỖ RỪNG THÔNG",
+          noLocks: true,
+          tag: "HỒ SƠ #01 • NHÀ GỖ RỪNG THÔNG • CONAN MODE",
           title: "ĐÊM MƯA TẠI NHÀ GỖ BỊ CÔ LẬP",
-          intro: "Gió núi rít qua từng kẽ gỗ mục. Doanh nhân Trần Quân mời 4 người có dính líu đến vụ tai nạn 3 năm trước lên căn nhà gỗ biệt lập giữa rừng thông để 'giải quyết dứt điểm mọi món nợ'. Đúng 22:00, cả 4 người lên gõ cửa phòng áp mái theo hẹn nhưng chỉ nghe tiếng gió đập cửa sổ. Khi phá khóa xông vào, ông Quân đã gục chết bên chân cửa sổ đang hé mở, hai mắt mở trừng trừng, tay trái bóp nát một góc ảnh cháy xém, ly rượu trên bàn đổ loang lổ và cả căn phòng lạnh buốt ám một mùi hăng lạ khó gọi tên.",
+          intro: "Gió núi rít qua từng kẽ gỗ cũ. Doanh nhân Trần Quân (54 tuổi) mời 4 người dính líu đến vụ tai nạn công trình 3 năm trước lên căn nhà gỗ biệt lập giữa rừng thông để 'chốt dứt điểm mọi món nợ'. Sau bữa tối, đất đá sạt lở chặn kín đường xuống núi và làm mất sóng di động (riêng điện nội bộ, Wi-Fi cục bộ và cảm biến vẫn lưu nhật ký). Đúng 22:00, cả nhóm lên gõ cửa phòng áp mái theo hẹn nhưng im bặt. Khi phá chốt gỗ cài trong xông vào, ông Quân đã gục chết dưới chân cửa sổ đang hé mở chừng 10cm, ly rượu vang đế thấp đổ cạn, cạnh đó là một cốc sứ gừng mật ong còn vương vệt cặn nhạt, mùi cay hăng lạ thoang thoảng trong không khí và lò sưởi than củi đã nguội gần hết.",
           timeline: [
-            "18:30 — Cả 4 vị khách (Hoàng, Linh, Phát, Trang) đã có mặt đầy đủ ăn tối cùng ông Quân.",
-            "20:30 — Đất đá sạt lở chặn kín con đường duy nhất xuống núi, mất hoàn toàn sóng điện thoại. Ông Quân than mệt, cầm một ly rượu lên phòng áp mái nghỉ và hẹn đúng 22:00 cả nhóm lên họp.",
-            "21:45 — Toàn bộ nhà gỗ đột ngột mất điện tối om suốt 6 phút.",
-            "21:51 — Máy phát điện dự phòng nổ trở lại.",
-            "22:00 — Cả 4 người lên gõ cửa phòng áp mái đúng hẹn, phá cửa và phát hiện thi thể."
+            "19:00 — Cả 4 vị khách (Hoàng, Linh, Phát, Trang) ăn tối cùng ông Quân tại tầng trệt.",
+            "20:30 — Sạt lở chắn đường đèo, mất sóng điện thoại. Ông Quân than lạnh và mệt, lên phòng áp mái nghỉ sớm, hẹn đúng 22:00 cả nhóm lên họp.",
+            "20:45 — Phát mang một xô than củi lên nhóm lò sưởi áp mái trước mặt mọi người rồi xuống tầng trệt; khói thoát bình thường.",
+            "21:45 — Cả căn nhà gỗ đột ngột mất điện tối om suốt 6 phút.",
+            "21:51 — Nguồn điện dự phòng sáng trở lại bình thường.",
+            "22:00 — Cả 4 người gõ cửa không thấy đáp, phá chốt khóa trong và phát hiện thi thể."
           ],
           suspects: [
-            { id: "Hoang", name: "Hoàng (Đối tác làm ăn cũ)", desc: "Bị ông Quân ép gánh khoản nợ 12 tỷ sau vụ sập công trình. Vừa cãi nhau gay gắt với nạn nhân lúc ăn tối và mang rượu lên phòng áp mái lúc 21:10." },
-            { id: "Linh", name: "Linh (Vợ cũ nạn nhân)", desc: "Mất quyền nuôi con vì hồ sơ giả của ông Quân. Đặt sẵn vé bay rời thành phố lúc 06:00 sáng mai, từng gửi tin nhắn đe dọa và lén lên gõ cửa phòng áp mái lúc 21:05." },
-            { id: "Phat", name: "Phát (Tài xế cũ vừa ra tù)", desc: "Ngồi tù thay ông Quân 3 năm vụ tai nạn chết người; mẹ anh vừa mất bệnh do thiếu tiền chạy thận. Lái xe bán tải đầy bùn đỏ lên núi và bỏ ra sân giữa mưa lúc 21:14." },
-            { id: "Trang", name: "Trang (Nhà báo điều tra)", desc: "Từng bị ông Quân dùng tiền ép sa thải, hủy sự nghiệp vì dám phanh phui vụ tai nạn 3 năm trước. Mang thuốc ngủ mạnh trong túi và lén lục phòng làm việc lúc 21:30." }
+            { id: "Hoang", name: "Hoàng (Đối tác làm ăn cũ)", desc: "Gánh khoản nợ 12 tỷ sau vụ sập công trình 3 năm trước. Cãi vã gay gắt với nạn nhân lúc ăn tối và mang chai rượu vang lên phòng áp mái khoảng 21:05." },
+            { id: "Linh", name: "Linh (Vợ cũ nạn nhân)", desc: "Đang tranh chấp quyền nuôi con sau ly hôn. Bàn tay phải có vết xước nông mới, gọi điện tranh cãi gay gắt chiều nay và mang cốc nước gừng nóng lên lầu khoảng 21:13." },
+            { id: "Phat", name: "Phát (Tài xế cũ vừa ra tù)", desc: "Ngồi tù thay ông Quân 3 năm vụ tai nạn; mẹ anh vừa qua đời vì suy thận thiếu tiền chạy thận. Rành cơ khí, điện, lò sưởi và rời phòng khách ra ngoài trời mưa từ 21:12 đến 21:24." },
+            { id: "Trang", name: "Trang (Nhà báo điều tra)", desc: "Từng bị ông Quân dùng tiền ép tổng biên tập sa thải vì loạt bài điều tra 3 năm trước. Mang thuốc ngủ kê đơn trong balo, hay lén ghi âm và rời phòng khách quanh khung 21:16–21:32." }
           ],
           methods: [
-            { id: "IceCyanide", label: "Đông cứng chất độc xyanua trong viên đá lạnh thả vào ly rượu" },
-            { id: "COGas", label: "Bịt kín ống khói lò sưởi than củi từ mái nhà gây ngộ độc khí CO ngầm" },
-            { id: "SleepingOverdose", label: "Pha quá liều thuốc ngủ kê đơn vào rượu rồi dàn dựng mất điện" }
+            { id: "PoisonDrink", label: "Đầu độc nhanh qua đồ uống riêng trong phòng áp mái (ngay khi lên gặp nạn nhân)" },
+            { id: "COGas", label: "Chặn đường thoát khói lò sưởi từ bên ngoài khiến khí CO dội ngược vào phòng kín" },
+            { id: "SedativeOverdose", label: "Pha quá liều thuốc an thần liều mạnh kết hợp cồn gây ức chế hô hấp" }
           ],
           motives: [
-            { id: "DebtLand", label: "Xóa sổ hợp đồng nợ 12 tỷ và giữ quyền dự án đất ven hồ" },
-            { id: "MotherRevenge", label: "Trả thù vì ông Quân nuốt lời chu cấp, để mẹ người đi tù thay chết bệnh" },
-            { id: "CustodyExpose", label: "Giành lại quyền nuôi con hoặc trả thù việc bị hủy hoại sự nghiệp báo chí" }
+            { id: "M_Debt", label: "Xóa khoản nợ tài chính lớn / giữ quyền dự án đất ven hồ" },
+            { id: "M_Revenge", label: "Trả thù cho người thân đã khuất hoặc nỗi đau bị hủy hoại cuộc đời" },
+            { id: "M_Silence", label: "Bịt miệng nạn nhân trước khi bằng chứng phạm pháp / hồ sơ giả bị gửi đi" }
           ],
           locations: [
-            { id: "loc1", name: "1. Phòng áp mái, lò sưởi & quanh thi thể ông Quân" },
-            { id: "loc2", name: "2. Phòng khách, cầu thang gỗ & quầy rượu tầng trệt" },
-            { id: "loc3", name: "3. Nhà bếp, tủ đông đá & hành lý của 4 vị khách" },
-            { id: "loc4", name: "4. Phòng máy phát điện, mái hiên & hố bùn ngoài sân" },
-            { id: "loc5", name: "5. Phòng làm việc tầng 1 & xe bán tải ngoài sân" }
-          ],
-          lock1Title: "Két gỗ âm tường trong phòng làm việc (Khóa 4 chữ số)",
-          lock1Prompt: "Ghép đúng 4 chữ số mật mã từ hồ sơ của nhóm (chú ý vị trí từng số, tránh các con số gây nhiễu):"
+            { id: "loc1", name: "1. Phòng áp mái, lò sưởi & quanh thi thể" },
+            { id: "loc2", name: "2. Phòng khách, cầu thang gỗ & quầy rượu" },
+            { id: "loc3", name: "3. Nhà bếp, tủ đông & túi đồ 4 vị khách" },
+            { id: "loc4", name: "4. Phòng máy phát, tường ngoài & sân sau" },
+            { id: "loc5", name: "5. Phòng làm việc tầng 1 & xe bán tải" }
+          ]
         };
 
         if (variant === "A") {
           return {
             ...base,
-            code1,
-            code2: "2115",
-            solution: { suspect: "Hoang", method: "IceCyanide", motive: "DebtLand" },
-            twistText: "Một cơn gió quật tung cánh cửa gỗ sau bếp! Soi đèn ra hố bùn sát tường máy phát điện, cả nhóm lạnh gáy khi thấy chiếc cầu chì dự phòng bị vứt sâu dưới bùn và một xấp tro giấy ướt nhẹp vẫn còn vương vài dòng chữ hợp đồng vay nợ. Cả đội được cộng thêm +1 lượt khám nghiệm.",
-            lock1Unlocked: `Mở được két gỗ (mã ${code1})! Bên trong có 2 tập hồ sơ nóng bỏng: (1) Bản sao kê cho thấy ông Quân quả thật đã cắt tiền chạy thận cho mẹ Phát suốt năm ngoái; (2) Bản gốc hợp đồng vay 12 tỷ buộc <strong>Hoàng</strong> sang tên toàn bộ dự án đất ven hồ nếu không trả đủ trước nửa đêm nay. Kèm theo là <strong>điện thoại vệ tinh dự phòng khóa 4 số</strong> dán mẩu giấy: <em>"Mật khẩu = Giờ:Phút (HHMM) chính xác lúc ông Quân ngừng tim."</em>`,
-            lock2Title: "Điện thoại vệ tinh trong két gỗ (HHMM)",
-            lock2Prompt: "Suy luận mốc giờ:phút (4 số liền nhau) lúc nạn nhân tử vong dựa vào giờ mất điện (21:45) và kết quả pháp y:",
-            lock2Unlocked: "Giải mã điện thoại vệ tinh (21:15)! Tin nhắn cuối cùng ông Quân gõ dở lúc 21:14 gửi luật sư trước khi bàn tay cứng đờ: <em>'Hoàng vừa rót rượu thả hai viên đá vuông rồi rời đi, vừa uống ngụm đầu đã thấy cổ họng bỏng rát, mùi hạnh nhân nồng nặc, tay chân tê cứng...'</em>",
-            fullTruth: "<strong>Hoàng (Đối tác cũ)</strong> là hung thủ. Dù Linh, Phát và Trang đều có động cơ căm hận và hành vi lén lút trong đêm, nhưng người ra tay lúc <strong>21:15</strong> chính là Hoàng. Biết mình sắp mất trắng dự án đất vì khoản nợ 12 tỷ, Hoàng chuẩn bị sẵn khay đá vuông pha muối xyanua giấu ở ngăn đông từ lúc vừa đến nhà gỗ. Lúc 21:10, hắn mang chai rượu lên phòng áp mái 'giảng hòa', rót chung một chai cho cả hai để xóa nghi ngờ, nhưng chỉ thả viên đá độc vào ly nạn nhân. Đá tan giải phóng xyanua giết ông Quân lúc 21:15. Đến 21:45, Hoàng rút cầu chì máy phát làm mất điện 6 phút (để sót sợi len xanh rêu) nhằm lén đốt bản gốc giấy nợ trong lò sưởi phòng làm việc.",
+            solution: { suspect: "Linh", method: "PoisonDrink", motive: "M_Silence" },
+            fullTruth: "<strong>Linh (Vợ cũ)</strong> là hung thủ — hạ độc bằng chất độc thực vật vị cay hắc pha vào <strong>cốc nước gừng mật ong</strong> lúc <strong>21:13–21:18</strong> vì động cơ <strong>bịt miệng đơn tố giác hình sự (làm giả hồ sơ giám hộ &amp; chứng từ tài sản)</strong>, chứ không đơn thuần là nỗi đau tranh con.",
+            deductionSteps: [
+              "Loại trừ khí CO: Ống xả ngang bên hông máy phát khô thoáng, không có dấu vết chặn; xét nghiệm niêm mạc mũi và khí quản tử thi sạch bóng muội than, COHb bình thường (~3%).",
+              "Loại trừ thuốc ngủ &amp; rượu vang: Chai rượu vang và khay đá tủ đông sạch; độc chất tác động tim cực nhanh (4–7 phút) kèm mùi tinh dầu đắng hắc; vỉ thuốc ngủ trong balo Trang là loại nhẹ khớp đúng đơn bác sĩ cấp cách đây 2 ngày.",
+              "Loại trừ Hoàng (nghi phạm thế thân #1): Anh ta nói dối chỉ đứng cửa vì lén chụp trộm hợp đồng lúc 21:10 (để rơi khuy măng-sét). Chính bức ảnh chụp trộm lúc 21:10 lại minh oan cho anh ta: ly rượu còn đầy, chưa hề có cốc sứ gừng và cửa sổ vẫn đóng kín. Ngoài ra, 21:13 điện thoại ông Quân vẫn ghi lưu bản nháp công việc.",
+              "Loại trừ Phát (nghi phạm thế thân #2): Anh ta ra sân lúc 21:12–21:24 để sửa chốt mưa và ném găng tay dầu rách, đồng thời là người ngắt cầu chì lúc 21:45 (sau giờ chết 23 phút!) hòng lẻn vào phòng làm việc tìm giấy cam kết chu cấp.",
+              "Bắt lỗi Linh (chi tiết giao điểm nhỏ nhất): Linh khai chỉ đặt cốc gừng rồi xuống ngay lúc 21:15 khi nạn nhân 'mở cửa sổ kêu nóng, chưa uống ngụm nào'. Nhưng lời khai thực của Trang + nhật ký đèn cảm biến chân cầu thang xác nhận Linh mãi tới 21:18 mới từ lầu 2 bước xuống hướng bếp (nơi giấu lọ thủy tinh mùi cay đắng, sát phút nhịp tim ông Quân rối loạn 21:19, ngừng hẳn 21:22), và mặt trong cốc sứ gừng đã cạn sạch.",
+              "Chốt động cơ thật: Trong phòng làm việc tầng 1, hồ sơ nợ của Hoàng có bản nháp gia hạn; còn phong bì niêm phong ghi gửi sáng mai chứa bằng chứng Linh từng làm giả giấy tờ giám hộ và có thể đối mặt án tù hình sự — biến động cơ thành 'Bịt miệng trước khi bị tố cáo'."
+            ],
             roles: {
               detective: {
                 badge: "ĐIỀU TRA VIÊN HIỆN TRƯỜNG",
                 title: "Khám nghiệm vật chứng & dấu vết",
-                brief: "Bạn phụ trách đọc dấu vết tại hiện trường, ống khói, tủ bếp, hộp điện và các vật dụng bất thường.",
-                secret: "Năm ngoái bạn từng điều tra hụt một vụ sập giàn giáo của công ty Hoàng và luôn cảm thấy hắn là kẻ cực kỳ gian xảo — nhưng đừng kết tội nếu chưa loại trừ được Linh, Phát và Trang!",
+                brief: "Bạn phụ trách đọc dấu vết vật lý tại hiện trường, ống khói, nhà bếp, sân sau và phòng làm việc.",
+                secret: "Đừng tin vào ấn tượng ban đầu về vẻ ngoài hiền lành hay gay gắt của bất kỳ ai — một chi tiết vật lý nhỏ như độ sạch của rêu hay vị trí cốc nước còn đáng giá hơn mọi lời buộc tội.",
                 clues: {
-                  loc1: "Lò sưởi than củi trong phòng áp mái đã tắt nguội từ lâu, ống khói thông thoáng hoàn toàn và không hề có muội than ứ đọng trên trần. Dưới vũng rượu đổ gần xác có hai vết nước tan hình vuông rõ nét. Trong túi áo vest nạn nhân có mẩu danh thiếp ghi: '2 số đầu két gỗ là số lô đất ven hồ: " + p12 + "'.",
-                  loc2: "Trên bậc cầu thang gỗ dẫn lên áp mái có một vết bùn đỏ mờ (dấu giày vải cỡ 37 của phụ nữ) và một chiếc khuy măng-sét bằng bạc bị rơi sát tay vịn. Dưới quầy rượu, chai rượu vang còn nửa chai — ly của Hoàng để lại trên quầy khô ráo, không hề có vệt đọng nước đá.",
-                  loc3: "Ngăn đông tủ lạnh có 2 khay đá: khay tròn dùng chung vẫn đầy nguyên, nhưng giấu sát vách sau là một khay đá hình vuông nhỏ bằng silicon đã mất đúng 2 viên, đáy ô trống còn đọng lớp cặn tinh thể trắng mịn. Trong túi xách của nhà báo Trang cũng có 1 vỉ thuốc ngủ mạnh mất 2 viên.",
-                  loc4: "Mở hộp cầu chì phòng máy phát (nơi bị ngắt đúng 21:45): trên lẫy sắt sắc cạnh mắc một sợi len dệt màu xanh rêu đậm — trùng màu chiếc áo len cổ lọ Hoàng đang mặc! Ngoài sân, đường bùn đỏ in dấu chân giày bảo hộ của Phát đi vòng quanh chiếc xe bán tải.",
-                  loc5: "Trong lò sưởi tầng 1 còn nhiều tro giấy mới đốt còn hơi ấm; một mảnh sót lại có con dấu đỏ và chữ '...chuyển nhượng toàn bộ dự án đất ven hồ nếu không thanh toán 12 tỷ...'. Trên bàn làm việc có dấu vân tay mới của Trang trên tập bìa hồ sơ."
+                  loc1: "Ống khói lò sưởi thông thoáng, quanh miệng lò không có muội dội ngược. Rêu xanh trên bệ mái hiên dưới cửa sổ hé mở nguyên vẹn 100%, không dấu giày leo trèo. Dưới gầm bàn rơi 1 chiếc khuy măng-sét bạc. Trên mặt bàn còn 2 vòng ẩm tròn: ly rượu vang đổ cạn và 1 cốc sứ nhỏ cạn đáy có vệt gừng mật ong lẫn mùi cay hắc thoang thoảng.",
+                  loc2: "Trên bậc cầu thang gỗ có 2 vệt bùn đỏ rất mờ ở sát mép phải. Chai rượu vang mở dở trên quầy còn hơn nửa chai; tay vịn tầng 2 có vết xước móng nhẹ sát đoạn rẽ vào phòng áp mái.",
+                  loc3: "Tủ đông có khay đá tròn đầy và 1 khay đá vuông thiếu 2 viên, đáy khô ráo. Kẹt dưới mép khăn lau cạnh bồn rửa bát có 1 lọ thủy tinh nhỏ cỡ ngón tay không nhãn đã tráng sạch nhưng thoảng mùi tinh dầu cay đắng rất lạ. Trong balo Trang có vỉ thuốc ngủ thiếu đúng 2 viên kèm hóa đơn hiệu thuốc mua 2 ngày trước.",
+                  loc4: "Miệng thoát ngang của đường khói phụ bên hông phòng máy phát khô ráo, mạng nhện cũ trên mép sắt còn nguyên. Sát vũng bùn gần máy phát có 1 chiếc găng tay lao động rách dính dầu máy cũ. Trong hộp cầu chì có dấu trầy kim loại rất mới ở lẫy ngắt tổng.",
+                  loc5: "Trên bàn làm việc tầng 1 có 3 tập hồ sơ: (1) Giấy vay 12 tỷ của Hoàng kẹp tờ nháp 'chấp nhận gia hạn thêm 6 tháng nếu ký bổ sung'; (2) Sao kê cắt tiền viện phí chạy thận của mẹ Phát suốt năm ngoái; (3) Một phong bì niêm phong dán nhãn 'Gửi sáng mai' đựng giấy xác nhận giám hộ bị khoanh đỏ nghi làm giả chữ ký."
                 }
               },
               forensic: {
                 badge: "BÁC SĨ PHÁP Y",
                 title: "Giám định tử thi & độc chất",
-                brief: "Bạn phụ trách phân biệt nguyên nhân tử vong (độc xyanua, khí CO hay thuốc ngủ) và xác định chính xác giờ chết.",
-                secret: "Mười phút trước khi vào khám nghiệm, bạn nhận ra sắc da đỏ hồng này có thể là khí CO HOẶC xyanua — nếu chẩn đoán nhầm một trong hai chất này, cả đội sẽ bắt oan người vô tội!",
+                brief: "Bạn phụ trách phân tích nguyên nhân tử vong, độc chất và khoảng thời gian tử vong tương đối.",
+                secret: "Nhiều độc chất và khí ngạt cho biểu hiện bề ngoài rất giống nhau — chỉ bám vào kết quả mô học và mẫu thử thực tế, đừng tự đoán hung thủ!",
                 clues: {
-                  loc1: "Kết luận cốt lõi: Da tử thi ửng đỏ hồng tươi, nhưng niêm mạc mũi và khí quản HOÀN TOÀN SẠCH — không hề có hạt muội than hay dấu hiệu ngạt khí CO! Ngược lại, từ khoang miệng và vũng rượu đổ bốc lên mùi hạnh nhân đắng cực sắc (mùi đặc trưng của muối xyanua). Dựa trên tốc độ co cứng cơ và độ nguội tử thi, nạn nhân đã chết TRƯỚC lúc nhà mất điện (21:45) đúng 30 phút!",
-                  loc2: "Lấy mẫu rượu còn lại trong chai trên quầy rượu tầng trệt thử nhanh: hoàn toàn sạch, không chứa độc tố hay thuốc ngủ. Điều đó chứng tỏ chất độc KHÔNG nằm trong chai rượu!",
-                  loc3: "Thử nhanh cặn tinh thể trắng dưới đáy khay đá silicon hình vuông sau tủ đông: phản ứng dương tính cực mạnh với muối xyanua! Riêng vỉ thuốc ngủ trong túi Trang là loại an thần nhẹ không đủ gây tử vong cấp tính. Dán dưới gờ tủ đông có mảnh băng keo viết: 'Số thứ 3 két gỗ: " + p3 + "'.",
-                  loc4: "Cổ tay Linh có vết xước nông do cào phải cành thông ngoài hiên lúc chiều, không có dấu máu của nạn nhân hay hóa chất độc trên tay cô ta.",
-                  loc5: "Khám nhanh đồ nghề trong cốp xe bán tải của Phát: đầy dầu mỡ cũ và bùn đất, hoàn toàn không có hóa chất hay máu."
+                  loc1: "Da mặt nạn nhân hơi sẫm tái, không có muội than trong khoang mũi hay khí quản; chỉ số COHb trong máu ở mức bình thường (~3%). Dấu hiệu suy hô hấp kèm co thắt mạch vành cấp tính cho thấy nạn nhân trúng độc chất tác động nhanh (từ lúc hấp thu tới tử vong chỉ 4–7 phút). Thân nhiệt ước tính tử vong trong khung 21:20–21:26.",
+                  loc2: "Lấy mẫu rượu còn lại trong chai trên quầy tầng trệt và phần rượu vang ngấm trên thảm gần bàn áp mái: không phát hiện cặn độc tố mạnh hay lượng thuốc an thần bất thường. Mùi cay hắc lạ tập trung rõ hơn quanh thành cốc sứ cạn đáy.",
+                  loc3: "Nước đá trong cả 2 khay của tủ đông đều là nước lọc sạch (cặn trắng rất mỏng ở ô vuông thực ra là cặn vôi đun nước máy). Kiểm tra vỉ thuốc ngủ của Trang: loại an thần nhẹ kê đơn liều 1 viên/tối — hai viên thiếu hoàn toàn khớp với ngày mua cách đây 2 ngày.",
+                  loc4: "Chiếc găng tay rách ngoài sân chỉ dính dầu bôi trơn máy phát điện cũ, không có muội than ẩm hay hóa chất hữu cơ. Trên cổ tay nạn nhân không có vết vật lộn hay xước tự vệ.",
+                  loc5: "Bàn tay của cả 4 vị khách khi quan sát nhanh dưới ánh đèn đều không có vết bỏng hóa chất hay bột lạ. Riêng mu bàn tay phải của Linh có 1 vết xước nông mảnh đã khép miệng, Hoàng có vệt mực bi trên ngón giữa, Phát có kẽ móng dính dầu máy cũ."
                 }
               },
               profiler: {
                 badge: "CÁN BỘ THẨM VẤN",
                 title: "Thẩm vấn & đối chiếu ngoại phạm",
-                brief: "Bạn phụ trách khai thác mâu thuẫn lời khai, kiểm chứng ngoại phạm từng khoảng 5–10 phút và động cơ giấu kín.",
-                secret: "Bạn rất đồng cảm với hoàn cảnh của Linh bị cướp mất con và Phát bị đi tù oan — nhưng đừng để cảm tính khiến bạn bỏ qua những khoảng trống thời gian của bất kỳ ai!",
+                brief: "Bạn phụ trách nghe từng câu tự nhiên của 4 vị khách — ai cũng có lý do để nói dối một điều gì đó.",
+                secret: "Quy tắc vàng ở vụ án này: một người nói dối chưa chắc là hung thủ, nhưng người có lời nói dối gắn chặt vào đúng khoảng thời gian biến mất trước giây tử vong thì cực kỳ nguy hiểm.",
                 clues: {
-                  loc1: "Linh thừa nhận có nhắn tin đe dọa lúc chiều và lên gõ cửa phòng áp mái lúc 21:05 để xin lại quyền nuôi con, nhưng ông Quân mắng chửi đuổi thẳng cổ. Cô chạy xuống nhà lúc 21:08 trong nước mắt — Trang xác nhận đã ngồi an ủi Linh liên tục dưới sảnh từ 21:10 đến 21:25.",
-                  loc2: "Phát kể lúc 21:10 anh thấy Hoàng xách chai rượu và hai chiếc ly lên lầu tìm ông Quân, Hoàng chỉ quay xuống phòng khách lúc 21:18 với vẻ mặt căng thẳng bất thường. Khi bị hỏi sao không bỏ đá vào ly mình, Hoàng ấp úng bảo bị viêm họng — nhưng lúc 18:45 ăn tối, cả bàn đều thấy Hoàng uống nước ngọt đầy đá!",
-                  loc3: "Trang thừa nhận lúc 21:30 có lẻn vào phòng làm việc tầng 1 để chụp trộm hợp đồng cũ phục vụ bài báo phanh phui ông Quân, và mang thuốc ngủ vì bị mất ngủ mãn tính sau khi bị sa thải.",
-                  loc4: "Bà quản gia trước khi xuống núi hồi 17:00 có dặn lại: 'Chữ số cuối cùng của két gỗ ông Quân đặt theo số cây thông cổ thụ ngay trước hiên nhà — đúng " + p4 + " cây'. Ngoài ra Linh xác nhận lúc 21:44 cô thấy Hoàng đi ra hướng phòng máy phát điện ngay trước khi nhà sập điện.",
-                  loc5: "Phát không hề giấu sự căm hận khi biết ông Quân cắt tiền chạy thận của mẹ mình, anh nói thẳng: 'Tôi lên đây để đòi ông ta quỳ trước mộ mẹ tôi, không phải để đầu độc hèn hạ sau lưng'."
+                  loc1: "Linh khai rất mạch lạc: 'Tôi mang cốc nước gừng mật ong lên lúc 21:13 vì thấy anh Quân ho khan, đặt lên bàn rồi xuống ngay lúc 21:15 — lúc đó anh ấy kêu nóng, đã tự mở hé cửa sổ và vẫn đang cầm điện thoại chưa uống ngụm nào'. Cô nói mình ngồi phòng khách suốt từ 21:16 với Trang.",
+                  loc2: "Hoàng ban đầu khẳng định chỉ đứng ngay bậc cửa đưa rượu lúc 21:05 rồi xuống lúc 21:11, nhưng khi bị gặng hỏi về vết mực và chiếc khuy bạc anh ta mới đỏ mặt thú nhận: đã lẻn tới tận bàn chụp trộm tờ hợp đồng khi ông Quân vào nhà vệ sinh, làm rớt khuy áo vì luống cuống.",
+                  loc3: "Trang thú nhận nói dối về việc không rời phòng khách từ 21:16–21:32. Cô khai mình nấp gần chân cầu thang gỗ nghe lỏm: 'Khoảng 21:17 tôi vẫn nghe tiếng lầu 2 đóng cửa rất khẽ, rồi tầm 21:18 có người bước xuống cầu thang nhưng tôi nép vào góc tối chỉ thấy dáng áo len đi nhanh về phía bếp; tới 21:20 tôi lẻn qua phòng làm việc'.",
+                  loc4: "Phát khai anh ra sân từ 21:12–21:24 chỉ để xem xe bán tải ngập nước và kiểm tra nắp máy phát điện, sau đó thừa nhận mình có lỡ tay rút cầu chì lúc 21:45 — anh bảo chỉ muốn có vài phút tối trời lẻn vào phòng làm việc tìm tờ cam kết chu cấp cho mẹ vì quá uất ức.",
+                  loc5: "Cả 4 người đều tỏ ra né tránh khi nhắc tới chuyện cũ: Hoàng sợ lộ việc chụp trộm tài liệu nợ; Phát hận chuyện mẹ chết bệnh; Trang sợ mất nguồn tin báo chí; riêng Linh khựng lại khá lâu khi nghe ai đó nhắc tới 'bản giám định bệnh viện' mà cô từng nộp cho tòa."
                 }
               },
               cyber: {
                 badge: "KỸ THUẬT VIÊN PHÁP CHỨNG SỐ",
-                title: "Dữ liệu thiết bị & camera ngoại tuyến",
-                brief: "Bạn phụ trách trích xuất nhật ký đồng hồ thông minh, camera hành trình xe, cảm biến tủ lạnh và ảnh chụp.",
-                secret: "Thiết bị đọc dữ liệu của bạn sắp cạn pin trong đêm mất sóng — hãy ưu tiên chia sẻ chính xác từng mốc phút để khóa chặt ngoại phạm của cả 4 người!",
+                title: "Nhật ký cảm biến & thiết bị nội bộ",
+                brief: "Bạn phụ trách đọc dữ liệu lạnh tanh từ đồng hồ, điện thoại ngoại tuyến và cảm biến nội bộ nhà gỗ.",
+                secret: "Mỗi dòng nhật ký đều không biết nói dối — nhưng tự nó không chỉ mặt ai cả; hãy đặt mốc giờ của bạn cạnh lời khai mà Cán bộ Thẩm vấn nghe được.",
                 clues: {
-                  loc1: "Đồng hồ sức khỏe trên cổ tay trái ông Quân ghi nhận nhịp tim tăng vọt đột biến lúc 21:14 rồi tụt về 0 vĩnh viễn vào đúng 21:15 (trước lúc mất điện 21:45 đúng 30 phút).",
-                  loc2: "Thẻ nhớ máy ảnh của Trang có tấm ảnh chụp trộm Hoàng đi ngang cầu thang lúc 21:10 cầm chai rượu và 2 ly — zoom kỹ thấy ly bên tay phải có 2 viên đá vuông sắc cạnh, ly còn lại trống trơn.",
-                  loc3: "Cảm biến điện tử trên tủ lạnh thông minh ghi nhận cửa ngăn đá mở 2 lần bất thường: lúc 18:22 (ngay khi Hoàng tới nhà gỗ sớm nhất) và lúc 21:08 (trước khi Hoàng mang rượu lên lầu 2 phút).",
-                  loc4: "Camera hành trình chế độ đỗ xe trên xe bán tải của Phát ghi hình rõ nét: Phát ra sân mở cốp lúc 21:14, lấy chiếc áo mưa và bao thuốc lá, rồi đứng hút thuốc dưới mái hiên xe ngay trước ống kính liên tục từ 21:15 đến 21:22 — anh ta hoàn toàn ngoại phạm vào đúng phút án mạng!",
-                  loc5: "Ghi chú mã hóa trên máy tính bảng nạn nhân giải thích cấu trúc mã két gỗ: '2 số lô đất ven hồ + số dán dưới gờ tủ đông + số cây thông cổ thụ trước hiên'."
+                  loc1: "Đồng hồ sức khỏe trên tay ông Quân ghi: nhịp tim ổn định tới 21:18, đột ngột tăng vọt và loạn nhịp dữ dội lúc 21:19, sau đó ngừng tim hoàn toàn vào đúng 21:22. Trong điện thoại nạn nhân, bản ghi chú công việc được gõ thêm vài chữ và tự lưu lần cuối lúc 21:13.",
+                  loc2: "Thư viện ảnh trên máy Hoàng (đồng bộ qua Wi-Fi nội bộ lúc 21:11) lưu 1 ảnh chụp vội mặt bàn áp mái đóng dấu giờ 21:10: tờ hợp đồng nợ chiếm giữa khung hình, góc ảnh cho thấy ly rượu vang vẫn còn đầy, hoàn toàn chưa có cốc sứ gừng và chốt cửa sổ phía sau vẫn đóng chặt.",
+                  loc3: "Nhật ký đèn cảm biến chuyển động chân cầu thang nối vào cửa bếp ghi nhận 3 lần bật sáng đáng chú ý: 21:11 (đi xuống), 21:13 (đi lên) và 21:18 (đi xuống thẳng hướng bếp). Riêng điện thoại Linh để sạc ở bàn phòng khách không hề có thao tác mở màn hình từ 21:12 đến 21:19.",
+                  loc4: "Đèn cảm biến ở cửa phụ phòng máy phát bật lúc 21:13 và 21:22 (mưa hắt có thể kích hoạt nhẹ); đồng hồ nước ngoài sân không biến động bất thường, nhưng cầu dao phụ phòng làm việc bị ngắt tay đúng 21:45–21:51.",
+                  loc5: "Trên máy tính bảng ông Quân lưu 1 email nháp chưa gửi tới cơ quan điều tra: đính kèm biên bản xác minh chứng từ y tế/chữ ký trong vụ giành quyền nuôi con, tiêu đề nhắc rõ 'Đề nghị khởi tố hành vi làm giả giấy tờ nếu không hòa giải sáng mai' — tên người nhận bị viết tắt 'L.'."
                 }
               }
             }
           };
         }
 
-        // CASE 01 - VARIANT B (PHÁT — BỊT ỐNG KHÓI GÂY NGỘ ĐỘC KHÍ CO — KHÔNG CÒN SẠN!)
+        // CASE 01 - VARIANT B (PHÁT — CHẶN ỐNG XẢ NGANG GÂY NGỘ ĐỘC KHÍ CO — M_Revenge)
         return {
           ...base,
-          code1,
-          code2: "2125",
-          solution: { suspect: "Phat", method: "COGas", motive: "MotherRevenge" },
-          twistText: "Gió núi quật đổ tấm ván che bên hông phòng máy phát điện! Dưới lớp bùn đen đặc sát gốc cây thông lộ ra một chiếc cầu chì dự phòng bị ném đi cùng một tấm giẻ vải bảo hộ dày ướt sũng, đen kịt muội than vừa mới bị vứt vội. Cả đội được cộng thêm +1 lượt khám nghiệm.",
-          lock1Unlocked: `Mở được két gỗ (mã ${code1})! Bên trong có 2 hồ sơ chấn động: (1) Hợp đồng nợ 12 tỷ của Hoàng nhưng đã có chữ ký gia hạn thêm 6 tháng vào chiều nay; (2) Tập sao kê ngân hàng chứng minh suốt 14 tháng qua, ông Quân đã âm thầm khóa tài khoản chu cấp chạy thận cho mẹ <strong>Phát</strong> khiến bà mất trong tuyệt vọng. Kèm theo là <strong>điện thoại vệ tinh dự phòng khóa 4 số</strong> dán giấy nhớ: <em>"Mật khẩu = Giờ:Phút (HHMM) chính xác lúc nạn nhân gục chết dưới cửa sổ."</em>`,
-          lock2Title: "Điện thoại vệ tinh trong két gỗ (HHMM)",
-          lock2Prompt: "Suy luận mốc giờ:phút (4 số liền nhau) lúc nạn nhân tử vong dựa vào giờ mất điện (21:45) và nhận định pháp y:",
-          lock2Unlocked: "Giải mã điện thoại vệ tinh (21:25)! Đoạn ghi âm khẩn cấp vô tình bấm nhầm lúc 21:24 vang lên tiếng ho sặc sụa đầy ám ảnh giữa tiếng củi nổ lách tách: <em>'Khói... sao ống khói không thoát được... đầu quay cuồng quá... chốt cửa sổ kẹt rồi... cứu...'</em> rồi tiếng ly rượu rơi vỡ và một tiếng ngã nặng nề lúc 21:25!",
-          fullTruth: "<strong>Phát (Tài xế cũ)</strong> là hung thủ. Ba năm trước anh chấp nhận đi tù thay ông Quân chỉ để đổi lấy tiền chạy thận cho mẹ, nhưng vừa ra tù Phát phát hiện ông Quân nuốt lời khiến mẹ anh chết bệnh. Chờ lúc ông Quân đốt lò sưởi than củi đóng kín phòng áp mái (và sau khi Linh, Hoàng vừa lần lượt lên cãi nhau tạo vỏ bọc hoàn hảo), Phát ra sân lấy chiếc móc sắt và tấm giẻ bảo hộ thấm nước từ cốp xe bán tải lúc 21:14, trèo lên mái hiên gỗ bịt kín miệng ống khói lúc <strong>21:20</strong>. Khí CO không màu cùng khói than ẩm dội ngược vào phòng kín, giết chết ông Quân bên khung cửa sổ lúc <strong>21:25</strong>. Đến 21:45, Phát tự ngắt cầu chì máy phát để lợi dụng 6 phút tối đen leo lên rút tấm giẻ muội than phi tang xuống hố bùn.",
+          solution: { suspect: "Phat", method: "COGas", motive: "M_Revenge" },
+          fullTruth: "<strong>Phát (Tài xế cũ)</strong> là hung thủ — chặn kín <strong>miệng thoát khói ngang nối lò sưởi</strong> từ ngoài sân lúc <strong>21:15–21:27</strong> khiến khí CO dội ngược vào phòng kín, vì <strong>trả thù chuyện ông Quân cắt sạch tiền chạy thận khiến mẹ anh chết bệnh</strong>.",
+          deductionSteps: [
+            "Bẫy kép màu da &amp; loại trừ độc uống: Da tử thi ửng đỏ hồng tươi rất dễ bị đoán nhầm thành ngộ độc rượu/xyanua — nhưng cả chai rượu vang, khay đá tủ đông lẫn cốc gừng mật ong đều sạch hoàn toàn, còn niêm mạc mũi họng bám bụi muội than cực mịn và COHb máu vọt lên 64%.",
+            "Loại trừ thuốc ngủ &amp; Trang: Vỉ thuốc ngủ trong balo Trang là loại nhẹ khớp đơn mua 2 ngày trước; không phát hiện dư lượng thuốc an thần trong máu nạn nhân.",
+            "Loại trừ Hoàng &amp; Linh: Ảnh chụp trộm lúc 21:10 và lời khai Trang nghe rõ người xuống cầu thang lúc 21:15 (Linh) cho thấy cả Hoàng lẫn Linh đều rời phòng áp mái trước khi oxy máu tụt dần lúc 21:18 và ngừng tim 21:26. Ngoài ra trong phòng làm việc, nợ của Hoàng đã có bản nháp gia hạn và Linh vừa thắng tạm quyền nuôi con — động cơ hai người dịu lại rõ rệt.",
+            "Bắt lỗi Phát (chuỗi 3 chi tiết nhỏ): (1) Phát khai suốt 21:12–21:24 chỉ đứng bên 'hiên trước' xem xe ngập lốp — nhưng nhật ký đèn cảm biến hiên trước KHÔNG hề bật trong khung 21:10–21:28; (2) Lưu lượng nước máy ở vòi sau bếp tăng vọt đúng 2 mốc 21:13 (thấm ướt vật chặn khói) và 21:48 (trong 6 phút mất điện để rửa tay/vải!); (3) Cạnh miệng thoát khói ngang bên hông máy phát có thùng gỗ lấm bùn đỏ cao 5cm cùng vòng rêu bị quẹt trượt mới tinh.",
+            "Chốt động cơ: Hồ sơ sao kê tầng 1 xác nhận suốt 14 tháng qua tài khoản viện phí của mẹ Phát bị nạn nhân khóa không gửi một đồng nào, đúng nguyên nhân dẫn đến cái chết của bà — động cơ 'Trả thù cho người thân đã khuất'."
+          ],
           roles: {
             detective: {
               badge: "ĐIỀU TRA VIÊN HIỆN TRƯỜNG",
               title: "Khám nghiệm vật chứng & dấu vết",
-              brief: "Bạn phụ trách đọc dấu vết tại hiện trường, lò sưởi, ống khói, hộp điện và các dấu tích ngoài sân.",
-              secret: "Nhìn vẻ ngoài trầm lặng chịu thương chịu khó của Phát, bạn ban đầu nghi Hoàng hoặc Linh nhiều hơn — hãy kiểm tra thật kỹ mọi vết bẩn quanh phòng áp mái và mái hiên!",
+              brief: "Bạn phụ trách đọc dấu vết vật lý tại hiện trường, ống khói, nhà bếp, sân sau và phòng làm việc.",
+              secret: "Hãy chú ý tới những dấu vết nhỏ bất hợp lý giữa trong nhà và ngoài sân — đôi khi hung thủ chẳng hề bước vào phòng nạn nhân vào phút gây án.",
               clues: {
-                loc1: "Lò sưởi than củi trong phòng áp mái vẫn còn than hồng âm ỉ, nhưng lạ lùng là xung quanh miệng lò và trần gỗ phủ một lớp bụi muội than đen mỏng mới bám — dấu hiệu khói vừa bị ứ ngược vào phòng cực mạnh! Nạn nhân nằm gục ngay dưới cửa sổ, các đầu ngón tay cào xước lên chốt gỗ. Trong túi áo vest nạn nhân có mẩu danh thiếp ghi: '2 số đầu két gỗ là số lô đất ven hồ: " + p12 + "'.",
-                loc2: "Trên cầu thang có vết bùn nhẹ cỡ giày phụ nữ (Linh lên lúc 21:05) và Hoàng cũng xác nhận có mang 2 ly rượu lên lúc 21:10 rồi cãi nhau to bỏ xuống lúc 21:16. Ly rượu dưới quầy của Hoàng không có đá.",
-                loc3: "Trong tủ đông có khay đá hình vuông sạch sẽ chứa đá tinh khiết. Trong túi xách của nhà báo Trang có 1 vỉ thuốc ngủ mạnh bị khuyết 2 viên và một tờ ghi chép chi tiết sơ đồ nhà gỗ.",
-                loc4: "Rùng mình: Quan sát mái hiên gỗ nối từ phòng máy phát lên sát ống khói phòng áp mái, lớp rêu xanh trên mái có vết trượt dài mới toanh in hằn rãnh đế giày bảo hộ cỡ 42! Mở hộp cầu chì bị ngắt lúc 21:45, trên lẫy kim loại vướng một mảnh sợi vải bạt dày màu xám dính muội đen — đúng chất liệu áo khoác bảo hộ của Phát!",
-                loc5: "Kiểm tra cốp xe bán tải của Phát (bánh dính đầy bùn đỏ): tấm giẻ vải bảo hộ dày anh ta hay dùng lau máy đã biến mất, chỉ còn cây móc sắt dài 1 mét đầu dính đầy muội than đen kịt."
+                loc1: "Lò sưởi than củi đã nguội, nhưng sát miệng lò có một vệt tro bụi xám bị thổi tản ngược ra mặt sàn gỗ khác hẳn thường lệ. Chốt cửa sổ hé mở chừng 10cm, trên bệ gỗ trong có vệt trượt móng tay hướng ra ngoài. Dưới gầm bàn rơi 1 chiếc khuy măng-sét bạc; trên bàn còn ly rượu vang đổ cạn và cốc sứ gừng mật ong uống dở.",
+                loc2: "Trên bậc cầu thang gỗ có 2 vệt bùn đỏ mờ ở mép phải. Chai rượu vang dưới quầy mở dở còn hơn nửa chai; gần tay vịn tầng 2 có vài giọt nước trà gừng nhỏ rơi khô.",
+                loc3: "Tủ đông còn nguyên khay đá sạch (ô vuông thiếu đúng 2 viên). Trên mặt bàn bếp ẩm nước có vết lau vội bằng khăn khô; trong balo Trang có vỉ thuốc ngủ thiếu đúng 2 viên kèm hóa đơn hiệu thuốc mua 2 ngày trước.",
+                loc4: "Rất đáng lưu ý: ngay bên hông tường máy phát điện có miệng thoát ngang nối đường khói phụ của lò sưởi áp mái. Quanh viền sắt rêu phủ kín bỗng xuất hiện một vòng quẹt trượt sạch trơn còn ẩm; bên dưới là 1 thùng gỗ kê phụ tùng in 2 vệt bùn đỏ cao chừng 5cm, khác hẳn đất đen quanh bánh xe bán tải.",
+                loc5: "Trên bàn làm việc tầng 1 có 3 giấy tờ đáng chú ý: (1) Giấy vay 12 tỷ của Hoàng kẹp tờ nháp 'chấp nhận gia hạn 6 tháng'; (2) Sao kê ngân hàng cho thấy tài khoản viện phí chạy thận của mẹ Phát bị ngừng chuyển suốt 14 tháng qua; (3) Thư luật sư của Linh thông báo tòa vừa tạm chấp thuận cho cô giữ quyền nuôi con chính."
               }
             },
             forensic: {
               badge: "BÁC SĨ PHÁP Y",
               title: "Giám định tử thi & độc chất",
-              brief: "Bạn phụ trách phân biệt nguyên nhân tử vong (độc xyanua, khí CO hay thuốc ngủ) và tính chính xác giờ chết.",
-              secret: "CẢNH BÁO CHUYÊN MÔN: Cả ngộ độc xyanua lẫn ngộ độc khí CO đều làm da nạn nhân có màu đỏ hồng tươi! Hãy đọc cực kỹ xét nghiệm niêm mạc và rượu để không mắc bẫy!",
+              brief: "Bạn phụ trách phân tích nguyên nhân tử vong, độc chất và khoảng thời gian tử vong tương đối.",
+              secret: "CẢNH BÁO NGHỀ NGHIỆP: Nhiều độc chất và khí ngạt cho sắc da hoàn toàn giống nhau! Hãy đọc kỹ mẫu khí quản, máu và đồ uống trước khi nói ra bất kỳ kết luận nào.",
               clues: {
-                loc1: "Phát hiện lật kèo: Da tử thi có sắc đỏ anh đào rất dễ nhầm với xyanua, NHƯNG kiểm tra khoang miệng và khí quản lại dày đặc các hạt muội than đen mịn, đồng thời máu cho chỉ số COHb lên tới 68% — tử vong chắc chắn do NGỘ ĐỘC KHÍ CO CẤP TÍNH! Mùi hăng khó gọi tên trong phòng chính là mùi khói than ẩm ứ đọng. Dựa vào thân nhiệt, nạn nhân đã gục chết TRƯỚC lúc mất điện (21:45) đúng 20 phút!",
-                loc2: "Xét nghiệm nhanh cả chai rượu trên quầy lẫn vũng rượu đổ trên sàn phòng áp mái: HOÀN TOÀN SẠCH, không hề có xyanua hay thuốc ngủ! Nạn nhân làm đổ ly rượu chỉ vì choáng váng lao về phía cửa sổ tìm không khí.",
-                loc3: "Kiểm tra toàn bộ đá trong tủ đông: nước tinh khiết 100%, không chứa chất độc. Dán dưới gờ tủ đông là mẩu băng keo ghi: 'Số thứ 3 két gỗ: " + p3 + "'.",
-                loc4: "Tấm giẻ vải bảo hộ ướt sũng tìm thấy dưới hố bùn ngoài sân có vết hằn hình tròn đen kịt muội than ở chính giữa — khớp đúng đường kính miệng ống khói lò sưởi phòng áp mái!",
-                loc5: "Kiểm tra bàn tay các nghi phạm: tay Hoàng và Linh hoàn toàn sạch muội than; riêng trong kẽ móng tay Phát vẫn còn vương bụi muội đen mịn dù đã rửa vội."
+                loc1: "Da mặt và môi nạn nhân ửng đỏ hồng tươi (rất dễ nhầm nếu chỉ nhìn bằng mắt thường), nhưng không hề có mùi hạnh nhân đắng. Soi sâu niêm mạc mũi họng thấy nhiều hạt bụi muội mịn li ti; kết quả nhanh COHb trong máu vượt ngưỡng 64%. Ước tính nạn nhân ngừng thở trong khoảng 21:24–21:28.",
+                loc2: "Lấy mẫu rượu vang trong chai, cốc đổ trên sàn và cặn cốc sứ gừng mật ong: đều hoàn toàn sạch, không có dấu hiệu độc chất tác động nhanh hay thuốc an thần liều cao.",
+                loc3: "Đá trong tủ đông là nước lọc sạch 100%. Vỉ thuốc ngủ trong balo Trang là thuốc an thần nhẹ liều 1 viên/tối, hai viên đã dùng khớp đúng hóa đơn mua cách đây 2 ngày; trong máu nạn nhân không phát hiện dư lượng thuốc này.",
+                loc4: "Quan sát quanh nền đất sân sau cạnh vòi nước ngoài trời có vài mảng nước đục màu xám đen mới thấm xuống đất sỏi chưa kịp khô hẳn, lẫn mùi khét ẩm của tro than lạnh.",
+                loc5: "Quan sát nhanh tay 4 vị khách: tay Hoàng có vết mực bi, tay phải Linh có vết xước nông mảnh đã khép miệng, tay Trang sạch; riêng ngón tay Phát có vài vệt ẩm xám đã được rửa rất kỹ bằng xà phòng."
               }
             },
             profiler: {
               badge: "CÁN BỘ THẨM VẤN",
               title: "Thẩm vấn & đối chiếu ngoại phạm",
-              brief: "Bạn phụ trách đối chiếu lời khai từng phút của 4 nghi phạm để vạch trần kẻ nói dối.",
-              secret: "Trang đang ghi chép từng câu hỏi của bạn — đừng bỏ sót bất kỳ khoảng trống thời gian nào từ 21:15 đến 21:51!",
+              brief: "Bạn phụ trách nghe từng câu tự nhiên của 4 vị khách — ai cũng giấu một bí mật riêng để khỏi bị nghi ngờ.",
+              secret: "Hãy hỏi kỹ từng người ĐỨNG Ở ĐÂU ngoài sân hoặc trong nhà, và nhớ rằng một lời nói dối về vị trí đứng đôi khi còn nặng hơn việc mang đồ lên phòng!",
               clues: {
-                loc1: "Linh khai thật có lên gõ cửa cãi nhau lúc 21:05 nhưng bị đuổi xuống ngay lúc 21:08 rồi ngồi khóc với Trang tới 21:25. Hoàng thừa nhận lên đưa rượu lúc 21:10 và to tiếng về khoản nợ, nhưng khẳng định lúc 21:16 ông Quân vẫn còn khỏe mạnh chửi đuổi hắn ra ngoài.",
-                loc2: "Hoàng, Linh và Trang đều xác nhận lúc 21:17 Hoàng đã xuống ngồi dưới phòng khách uống nước với họ. Riêng Phát lấy cớ 'ra sân xem xe ngập bùn' từ 21:14 và mãi đến 21:26 mới quay vào trong trạng thái áo khoác ướt sũng.",
-                loc3: "Trang thừa nhận 21:30 có lén vào phòng làm việc chụp hồ sơ và mang theo thuốc ngủ vì bị mất ngủ kéo dài. Hoàng giải thích chiều nay ông Quân thực ra đã chịu ký gia hạn nợ thêm 6 tháng, nên lúc 21:10 hai người chỉ cãi nhau vì tiền lãi.",
-                loc4: "Bà quản gia trước khi xuống núi hồi 17:00 có dặn lại: 'Chữ số cuối cùng của két gỗ ông Quân đặt theo số cây thông cổ thụ ngay trước hiên nhà — đúng " + p4 + " cây'. Ngoài ra, đúng lúc nhà mất điện 21:45, Linh nhớ rõ chỉ có tiếng cửa hậu bật mở rất khẽ và Phát không hề có mặt ở phòng khách suốt 6 phút mất điện!",
-                loc5: "Khi nhắc tới mẹ mình vừa qua đời vì suy thận trong lúc anh ngồi tù thay ông Quân, giọng Phát lạnh băng đến rợn người: 'Mẹ tôi chết ngạt trong phòng cấp cứu không có tiền chạy máy... thứ chết êm ái nhất đôi khi lại là thứ tàn nhẫn nhất.'"
+                loc1: "Linh khai mang nước gừng nóng lên lúc 21:13 vì nghe ông Quân ho, hai người chỉ trao đổi vài câu lạnh nhạt rồi cô rời phòng đúng 21:15 — lúc đó cửa sổ vẫn đóng kín và ông Quân kêu phòng hôm nay hơi bí mùi khói nhẹ nhưng vẫn tỉnh táo.",
+                loc2: "Hoàng ban đầu khẳng định chỉ đứng ngay bậc cửa đưa rượu lúc 21:05 rồi xuống lúc 21:11, sau đó mới thú nhận vì nợ nần nên lẻn tới bàn chụp trộm tờ hợp đồng lúc ông Quân vào nhà vệ sinh, làm rơi chiếc khuy bạc.",
+                loc3: "Trang thừa nhận lúc 21:16 rời phòng khách đi nghe lén và lẻn vào phòng làm việc tới 21:32. Cô xác nhận lúc vừa tới chân cầu thang khoảng 21:15 đã thấy Linh đi xuống rất vội với vẻ mặt căng thẳng, sau đó cả Hoàng và Linh đều ở khu phòng khách tới 21:30.",
+                loc4: "Phát khẳng định chắc nịch: 'Từ 21:12 đến 21:24 tôi chỉ đứng trú ở mái hiên trước trông xe bán tải vì sợ nước sạt lở ngập lốp'. Khi hỏi về 6 phút mất điện lúc 21:45, anh nói mình ngồi ngay hành lang sau tối om chờ máy phát tự khởi động lại.",
+                loc5: "Khi vô tình nghe đến tên bệnh viện chạy thận của mẹ mình, gương mặt Phát thoáng cứng đờ trong 2 giây rồi hạ giọng lạnh lẽo: 'Người lớn hay bảo chết lúc đang ngủ là nhẹ nhàng nhất... nhưng bị bỏ mặc ngạt thở dần trong phòng kín mới thật sự khổ sở'."
               }
             },
             cyber: {
               badge: "KỸ THUẬT VIÊN PHÁP CHỨNG SỐ",
-              title: "Dữ liệu thiết bị & camera ngoại tuyến",
-              brief: "Bạn phụ trách đọc đồng hồ sức khỏe nạn nhân, camera hành trình xe và cảm biến trong nhà gỗ.",
-              secret: "Dữ liệu cảm biến của bạn có thể bác bỏ ngay mọi lời nói dối về ngoại phạm — hãy đối chiếu cẩn thận giờ của Phát và Hoàng!",
+              title: "Nhật ký cảm biến & thiết bị nội bộ",
+              brief: "Bạn phụ trách đọc dữ liệu lạnh tanh từ đồng hồ, điện thoại ngoại tuyến và hệ thống cảm biến nhà gỗ.",
+              secret: "Dữ liệu thiết bị chỉ là con số — hãy kiểm tra xem đồng hồ nước hay đèn cảm biến nào đang phản bội lại lời khai bình thản nhất.",
               clues: {
-                loc1: "Đồng hồ thông minh trên tay ông Quân ghi nhận nồng độ oxy trong máu (SpO2) sụt giảm kinh hoàng từ 21:21 và tim ngừng đập hoàn toàn vào đúng 21:25 (trước lúc mất điện 21:45 đúng 20 phút).",
-                loc2: "Thẻ nhớ máy ảnh của Trang có tấm ảnh chụp góc phòng khách lúc 21:20: cả Hoàng và Linh đều xuất hiện rõ nét trong khung hình dưới tầng trệt!",
-                loc3: "Cảm biến nhiệt độ tủ đông xác nhận cửa tủ chỉ mở 1 lần lúc 21:09 (khi Hoàng lấy đá bình thường cho ly rượu của nạn nhân), hoàn toàn không có dấu hiệu giấu đồ từ lúc 18:22.",
-                loc4: "Camera hành trình chế độ đỗ xe trên xe bán tải của Phát vạch trần lời nói dối: lúc 21:14 Phát mở cốp lấy giẻ vải + móc sắt rồi ĐI KHUẤT về phía hông nhà máy phát suốt từ 21:16 đến 21:24 (không hề đứng kiểm tra xe như lời khai!).",
-                loc5: "Ghi chú mã hóa trên máy tính bảng nạn nhân giải thích cấu trúc mã két gỗ: '2 số lô đất ven hồ + số dán dưới gờ tủ đông + số cây thông cổ thụ trước hiên'."
+                loc1: "Đồng hồ sức khỏe của ông Quân cho thấy nồng độ oxy máu (SpO2) bắt đầu tụt đều từ 21:18 (chậm hơn độc tố cấp nhưng dứt khoát) và ngừng tim hẳn vào đúng 21:26. Điện thoại nạn nhân còn ghi nhận 1 lần mở khóa màn hình ngắn lúc 21:17.",
+                loc2: "Ảnh chụp trộm hợp đồng trên máy Hoàng (tự đồng bộ lúc 21:11) đóng dấu giờ 21:10: phía sau tờ hợp đồng, cửa sổ phòng áp mái đóng kín và ngọn lửa lò sưởi lúc đó vẫn đang cháy sáng đều.",
+                loc3: "Cảm biến đèn chân cầu thang bật sáng lúc 21:11 (đi xuống), 21:13 (đi lên) và 21:15 (đi xuống). Từ 21:16 đến 21:29 không có bất kỳ chuyển động nào tại hành lang lầu 2.",
+                loc4: "Điểm mấu chốt: đèn cảm biến tự động ở mái hiên trước (khu vực đậu xe bán tải) KHÔNG hề bật lần nào từ 21:10 đến 21:28! Ngược lại, đồng hồ lưu lượng nước máy vòi sau bếp tăng vọt bất thường đúng 2 lần: 21:13 và 21:48 (giữa 6 phút mất điện).",
+                loc5: "Trên máy tính bảng ông Quân lưu bản sao lịch chuyển tiền: mục 'Chu cấp viện phí - bà M.' bị đánh dấu 'Tạm ngưng vô thời hạn' từ 14 tháng trước, không kèm bất kỳ thông báo nào gửi tới người nhận."
               }
             }
           }
@@ -691,7 +761,7 @@
     };
   </script>
 
-  <!-- LÕI VẬN HÀNH V3.0 + FIREBASE + ĐỒNG PHẠM + TỰ ĐỘNG NẠP VỤ 02..20 -->
+  <!-- LÕI VẬN HÀNH V4.0 + FIREBASE + XÁO TRỘN ĐỒNG BỘ + ĐỒNG PHẠM NÂNG CẤP + CHỐNG NHẢY TRANG -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getDatabase, ref, set, get, update, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
@@ -710,19 +780,30 @@
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
 
-    const SESSION_KEY = "noir_detective_session_v3";
-    const LAST_CASE_KEY = "noir_last_case_v3";
+    const SESSION_KEY = "noir_detective_session_v4";
+    const LAST_CASE_KEY = "noir_last_case_v4";
 
-    // TỰ ĐỘNG NẠP CÁC FILE VỤ ÁN TỪ ./cases/case02.js ĐẾN ./cases/case20.js
+    const ROLE_SHORT_LABELS = {
+      detective: "Hiện trường",
+      forensic: "Pháp y",
+      profiler: "Thẩm vấn",
+      cyber: "Pháp chứng số"
+    };
+
+    // ==================== 1. NẠP & BÁO LỖI CHI TIẾT FILE VỤ ÁN ====================
     function loadExternalCases() {
       const tasks = [];
       for (let i = 2; i <= 20; i++) {
         const num = String(i).padStart(2, "0");
+        const key = "case" + num;
         tasks.push(new Promise((resolve) => {
           const s = document.createElement("script");
-          s.src = `./cases/case${num}.js?v=${Math.floor(Date.now() / 60000)}`;
-          s.onload = () => resolve(true);
-          s.onerror = () => resolve(false);
+          s.src = `./cases/${key}.js?v=${Math.floor(Date.now() / 60000)}`;
+          s.onload = () => {
+            const ok = !!(window.CASE_BANK && window.CASE_BANK[key]);
+            resolve({ num, status: ok ? "ok" : "bad_script" });
+          };
+          s.onerror = () => resolve({ num, status: "missing" });
           document.head.appendChild(s);
         }));
       }
@@ -733,11 +814,22 @@
       return Object.values(window.CASE_BANK || {}).sort((a, b) => (a.order || 99) - (b.order || 99));
     }
 
-    function populateCaseSelectors() {
+    function populateCaseSelectors(loadResults = []) {
       const list = getSortedCases();
-      const totalTruths = list.length * 2;
-      document.getElementById("caseCountPill").textContent =
-        `Kho hồ sơ hiện có: ${list.length} / 20 vụ án (${totalTruths} chân tướng)`;
+      const badScripts = loadResults.filter(r => r.status === "bad_script").map(r => r.num);
+      const missingFiles = loadResults.filter(r => r.status === "missing").map(r => r.num);
+      const pill = document.getElementById("caseCountPill");
+
+      const parts = [`Kho hồ sơ: ${list.length} / 20 vụ (${list.length * 2} chân tướng)`];
+      if (badScripts.length > 0) parts.push(`Lỗi cú pháp/sai khóa: ${badScripts.join(", ")}`);
+      if (missingFiles.length > 0) parts.push(`Thiếu file: ${missingFiles.join(", ")}`);
+
+      if (badScripts.length > 0 || missingFiles.length > 0) {
+        pill.classList.add("warn");
+      } else {
+        pill.classList.remove("warn");
+      }
+      pill.textContent = parts.join(" • ");
 
       const mainSel = document.getElementById("caseSelect");
       const demoSel = document.getElementById("demoCasePick");
@@ -762,7 +854,129 @@
       });
     }
 
-    // ÂM THANH CĂNG THẲNG (WEB AUDIO API)
+    // ==================== 2. XÁO TRỘN NGẪU NHIÊN ĐỒNG BỘ (DETERMINISTIC) ====================
+    function hashString(str) {
+      let h = 2166136261 >>> 0;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return h >>> 0;
+    }
+
+    function mulberry32(seed) {
+      let a = seed >>> 0;
+      return function() {
+        a = (a + 0x6D2B79F5) >>> 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function seededShuffle(arr, seedStr) {
+      const a = [...(arr || [])];
+      const rng = mulberry32(hashString(seedStr));
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(rng() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    // Lọc câu nhắc mật mã két/rương cũ (chỉ áp dụng cho case cũ không có noLocks: true, giữ nguyên dấu '...')
+    const LEGACY_CODE_RE = /(2 số đầu|hai số đầu|số thứ 3|số thứ ba|số thứ 4|số thứ tư|chữ số cuối|số cuối cùng|công thức mã|cấu trúc mã|mật mã két|mật mã rương|mật mã hòm|mật khẩu két|mật khẩu rương|mật khẩu hòm)/i;
+    function splitSentencesSafe(text) {
+      const sentinel = "\u0000ELLIPSIS\u0000";
+      const safe = text.trim().replace(/\.\.\./g, sentinel);
+      const out = [];
+      let buf = "";
+      for (let i = 0; i < safe.length; i++) {
+        const ch = safe[i];
+        buf += ch;
+        if (ch === "." || ch === "!" || ch === "?") {
+          const next = safe[i + 1] || "";
+          const next2 = safe[i + 2] || "";
+          // Chỉ tách câu khi sau dấu chấm là khoảng trắng hoặc hết chuỗi (không tách giữa từ viết tắt)
+          if (!next || next === " " || ((next === "'" || next === '"') && (!next2 || next2 === " "))) {
+            if (next === "'" || next === '"') {
+              buf += next;
+              i++;
+            }
+            const trimmed = buf.replace(new RegExp(sentinel, "g"), "...").trim();
+            if (trimmed) out.push(trimmed);
+            buf = "";
+          }
+        }
+      }
+      const tail = buf.replace(new RegExp(sentinel, "g"), "...").trim();
+      if (tail) out.push(tail);
+      return out;
+    }
+
+    function sanitizeClueText(text, isNoLocks) {
+      if (!text || isNoLocks) return text || "";
+      const chunks = splitSentencesSafe(text);
+      const kept = chunks.filter(s => !LEGACY_CODE_RE.test(s));
+      if (!kept.length) {
+        return "Không phát hiện thêm dấu vết bất thường liên quan tới vụ án tại điểm này (ghi chú mật mã cũ đã được ẩn ở bản 4.0).";
+      }
+      return kept.join(" ").trim();
+    }
+
+    let cachedCaseKey = "";
+    let cachedCaseObj = null;
+
+    function getPreparedCase(caseId, variant, code1, seedKey) {
+      const fullKey = `${caseId}_${variant}_${code1}_${seedKey}`;
+      if (cachedCaseKey === fullKey && cachedCaseObj) return cachedCaseObj;
+
+      const entry = window.CASE_BANK[caseId] || window.CASE_BANK["case01"];
+      const raw = entry.build(variant, code1 || "4729");
+      const isNoLocks = !!raw.noLocks || !!entry.noLocks;
+
+      const shuffledSuspects = seededShuffle(raw.suspects, seedKey + "_sus").map((s, idx) => ({
+        ...s,
+        displayNum: idx + 1
+      }));
+      const shuffledMethods = seededShuffle(raw.methods, seedKey + "_met");
+      const shuffledMotives = seededShuffle(raw.motives, seedKey + "_mot");
+
+      const cleanedRoles = {};
+      Object.keys(raw.roles || {}).forEach(rk => {
+        const origRole = raw.roles[rk];
+        const cleanedClues = {};
+        Object.keys(origRole.clues || {}).forEach(lk => {
+          cleanedClues[lk] = sanitizeClueText(origRole.clues[lk], isNoLocks);
+        });
+        cleanedRoles[rk] = {
+          ...origRole,
+          clues: cleanedClues
+        };
+      });
+
+      cachedCaseKey = fullKey;
+      cachedCaseObj = {
+        ...raw,
+        noLocks: isNoLocks,
+        suspects: shuffledSuspects,
+        methods: shuffledMethods,
+        motives: shuffledMotives,
+        roles: cleanedRoles
+      };
+      return cachedCaseObj;
+    }
+
+    // ==================== 3. ÂM THANH NHẸ ====================
     let soundEnabled = true;
     function playSound(type) {
       if (!soundEnabled) return;
@@ -776,30 +990,17 @@
         osc.connect(gain);
         gain.connect(ctx.destination);
 
-        if (type === "unlock") {
+        if (type === "peek") {
           osc.type = "triangle";
-          osc.frequency.setValueAtTime(300, now);
-          osc.frequency.exponentialRampToValueAtTime(660, now + 0.18);
-          gain.gain.setValueAtTime(0.11, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
-          osc.start(now); osc.stop(now + 0.36);
-        } else if (type === "twist") {
-          osc.type = "sawtooth";
-          osc.frequency.setValueAtTime(135, now);
-          osc.frequency.exponentialRampToValueAtTime(48, now + 0.65);
-          gain.gain.setValueAtTime(0.14, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.7);
-          osc.start(now); osc.stop(now + 0.72);
-        } else if (type === "error") {
-          osc.type = "square";
-          osc.frequency.setValueAtTime(125, now);
+          osc.frequency.setValueAtTime(260, now);
+          osc.frequency.exponentialRampToValueAtTime(480, now + 0.16);
           gain.gain.setValueAtTime(0.08, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
-          osc.start(now); osc.stop(now + 0.24);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+          osc.start(now); osc.stop(now + 0.26);
         } else {
           osc.type = "sine";
           osc.frequency.setValueAtTime(420, now);
-          gain.gain.setValueAtTime(0.05, now);
+          gain.gain.setValueAtTime(0.045, now);
           gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
           osc.start(now); osc.stop(now + 0.09);
         }
@@ -811,49 +1012,52 @@
       document.getElementById("btnSoundToggle").textContent = soundEnabled ? "Âm: Bật" : "Âm: Tắt";
     };
 
-    // TRẠNG THÁI VÁN CHƠI
+    // ==================== 4. TRẠNG THÁI & CHỐNG NHẢY TRANG ====================
+    let currentScreenId = "screenLobby";
+
     let state = {
       isSoloMode: false,
+      soloSeed: "",
       roomCode: "",
       playerSlot: "",
       role: "",
       caseId: "",
       variant: "",
-      code1: "",
+      code1: "4729",
+      maxAp: 2,
       accompliceMode: false,
       accompliceSlot: "",
-      ap: 3,
+      accomplicePeek: null,
+      ap: 2,
       unlockedLocs: {},
-      lock1Unlocked: false,
-      lock2Unlocked: false,
-      twistTriggered: false,
       currentTimerEnd: 0,
       timerInterval: null,
-      lastLocRenderKey: "",
-      lastVoteRenderKey: "",
+      unsubscribe: null,
+      lastNotesRoomKey: "",
+      lastWaitingRenderKey: "",
+      lastAccompliceRenderKey: "",
       lastMetaCaseKey: "",
-      unsubscribe: null
+      lastLocBuildKey: "",
+      lastVoteRenderKey: "",
+      lastLogRenderKey: ""
     };
 
     function showScreen(id) {
+      if (currentScreenId === id) return;
+      currentScreenId = id;
       ["screenLobby", "screenWaiting", "screenGame", "screenVote", "screenEnding"].forEach(s => {
         document.getElementById(s).classList.add("hidden");
       });
       document.getElementById(id).classList.remove("hidden");
-      window.scrollTo(0, 0);
+      try {
+        window.scrollTo({ top: 0, behavior: "instant" });
+      } catch (e) {
+        window.scrollTo(0, 0);
+      }
     }
 
     function generateCode1() {
-      const d1 = Math.floor(1 + Math.random() * 8);
-      const d2 = Math.floor(1 + Math.random() * 9);
-      const d3 = Math.floor(1 + Math.random() * 9);
-      const d4 = Math.floor(1 + Math.random() * 9);
-      return `${d1}${d2}${d3}${d4}`;
-    }
-
-    function getCaseData(caseId, variant, code1) {
-      const entry = window.CASE_BANK[caseId] || window.CASE_BANK["case01"];
-      return entry.build(variant, code1);
+      return `${Math.floor(1 + Math.random() * 8)}${Math.floor(1 + Math.random() * 9)}${Math.floor(1 + Math.random() * 9)}${Math.floor(1 + Math.random() * 9)}`;
     }
 
     function saveSession(roomCode, playerSlot) {
@@ -897,24 +1101,29 @@
       location.reload();
     };
 
-    // SỔ TAY CÁ NHÂN
+    // SỔ TAY CÁ NHÂN (chỉ tải 1 lần mỗi phòng, không bao giờ ghi đè khi đang gõ)
     const notesEl = document.getElementById("personalNotes");
     notesEl.addEventListener("input", () => {
-      try { localStorage.setItem("noir_notes_v3_" + (state.roomCode || "solo"), notesEl.value); } catch (e) {}
+      try { localStorage.setItem("noir_notes_v4_" + (state.roomCode || "solo"), notesEl.value); } catch (e) {}
     });
-    function loadPersonalNotes() {
-      try { notesEl.value = localStorage.getItem("noir_notes_v3_" + (state.roomCode || "solo")) || ""; } catch (e) {}
+    function loadPersonalNotesOnce() {
+      const roomKey = state.roomCode || "solo";
+      if (state.lastNotesRoomKey === roomKey) return;
+      state.lastNotesRoomKey = roomKey;
+      if (document.activeElement === notesEl) return;
+      try { notesEl.value = localStorage.getItem("noir_notes_v4_" + roomKey) || ""; } catch (e) {}
     }
 
     window.togglePanel = function(id) {
       document.getElementById(id).classList.toggle("hidden");
     };
 
-    // TẠO PHÒNG MỚI
+    // ==================== 5. PHÒNG CHỜ & KHỞI TẠO VÁN ====================
     window.createRoom = async function() {
       const name = document.getElementById("playerName").value.trim() || "Điều tra viên 1";
       const caseMode = document.getElementById("caseSelect").value;
       const accompliceMode = document.getElementById("accompliceSelect").value === "on";
+      const apMode = document.getElementById("apSelect").value || "auto";
       const durationMin = Number(document.getElementById("durationSelect").value) || 50;
       const code = String(Math.floor(1000 + Math.random() * 9000));
 
@@ -927,23 +1136,23 @@
         caseMode,
         accompliceMode,
         accompliceSlot: "",
+        apMode,
+        maxAp: 2,
         durationMin,
         caseId: "",
         variant: "",
-        code1: "",
-        lock1Unlocked: false,
-        lock2Unlocked: false,
-        twistTriggered: false,
+        code1: "4729",
+        shuffleSeed: "",
         timerEnd: 0,
+        logs: null,
         players: {
-          p1: { name, role: "detective", ap: 3, voteSuspect: "", voteMethod: "", voteMotive: "", voteAccomplice: "" }
+          p1: { name, role: "detective", ap: 2, voteSuspect: "", voteMethod: "", voteMotive: "", voteAccomplice: "" }
         }
       });
       saveSession(code, "p1");
       listenToRoom(code);
     };
 
-    // VÀO PHÒNG ĐÃ CÓ
     window.joinRoom = async function() {
       const name = document.getElementById("playerName").value.trim() || "Điều tra viên";
       const code = document.getElementById("joinCodeInput").value.trim();
@@ -975,22 +1184,12 @@
       state.roomCode = code;
       state.playerSlot = slot;
       await update(ref(db, `rooms/${code}/players/${slot}`), {
-        name, role: "detective", ap: 3, voteSuspect: "", voteMethod: "", voteMotive: "", voteAccomplice: ""
+        name, role: "detective", ap: 2, voteSuspect: "", voteMethod: "", voteMotive: "", voteAccomplice: ""
       });
       saveSession(code, slot);
       listenToRoom(code);
     };
 
-    function shuffle(arr) {
-      const a = [...arr];
-      for (let i = a.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [a[i], a[j]] = [a[j], a[i]];
-      }
-      return a;
-    }
-
-    // BẮT ĐẦU VÁN CHƠI (CHỌN VỤ NGẪU NHIÊN + ĐẢO A/B + CHỌN ĐỒNG PHẠM)
     window.startGame = async function() {
       const snap = await get(ref(db, "rooms/" + state.roomCode));
       const room = snap.val();
@@ -1028,25 +1227,41 @@
       const assigned = shuffle(baseRoles);
       const durationMs = (room.durationMin || 50) * 60 * 1000;
 
-      // Chỉ kích hoạt Đồng Phạm nếu bật chế độ và có từ 3 người trở lên
+      // Tự cân bằng tổng số manh mối cả đội luôn ở mức 8–9 mảnh dù 2, 3 hay 4 người
+      let maxAp = 2;
+      if (room.apMode === "auto") {
+        if (pKeys.length >= 4) maxAp = 2;
+        else if (pKeys.length === 3) maxAp = 3;
+        else maxAp = 4;
+      } else {
+        maxAp = Math.max(1, Math.min(5, Number(room.apMode) || 2));
+      }
+
       const activeAccomplice = !!room.accompliceMode && pKeys.length >= 3;
       const accompliceSlot = activeAccomplice
         ? pKeys[Math.floor(Math.random() * pKeys.length)]
         : "";
+
+      const shuffleSeed = `${state.roomCode}_${Date.now()}_${Math.floor(Math.random() * 9999)}`;
 
       const updates = {
         status: "playing",
         caseId: chosenCase,
         variant: chosenVariant,
         code1: generateCode1(),
+        shuffleSeed,
+        maxAp,
         accompliceMode: activeAccomplice,
         accompliceSlot,
-        timerEnd: Date.now() + durationMs
+        timerEnd: Date.now() + durationMs,
+        logs: null
       };
 
       pKeys.forEach((k, idx) => {
         updates[`players/${k}/role`] = assigned[idx % assigned.length];
-        updates[`players/${k}/ap`] = 3;
+        updates[`players/${k}/ap`] = maxAp;
+        updates[`players/${k}/unlockedLocs`] = null;
+        updates[`players/${k}/accomplicePeek`] = null;
         updates[`players/${k}/voteSuspect`] = "";
         updates[`players/${k}/voteMethod`] = "";
         updates[`players/${k}/voteMotive`] = "";
@@ -1056,7 +1271,7 @@
       await update(ref(db, "rooms/" + state.roomCode), updates);
     };
 
-    // LẮNG NGHE PHÒNG FIREBASE
+    // ==================== 6. ĐỒNG BỘ REALTIME KHÔNG GIẬT TRANG ====================
     function listenToRoom(code) {
       if (state.unsubscribe) state.unsubscribe();
       state.unsubscribe = onValue(ref(db, "rooms/" + code), (snapshot) => {
@@ -1067,39 +1282,51 @@
         if (!me) return;
 
         state.role = me.role;
-        state.ap = typeof me.ap === "number" ? me.ap : 3;
+        state.maxAp = typeof room.maxAp === "number" ? room.maxAp : 2;
+        state.ap = typeof me.ap === "number" ? me.ap : state.maxAp;
         state.unlockedLocs = me.unlockedLocs || {};
         state.accompliceMode = !!room.accompliceMode;
         state.accompliceSlot = room.accompliceSlot || "";
+        state.accomplicePeek = me.accomplicePeek || null;
 
         if (room.status === "waiting") {
           showScreen("screenWaiting");
           document.getElementById("displayRoomCode").textContent = code;
-          const accLabel = room.accompliceMode ? "Có 1 Kẻ Đồng Phạm (khi đủ 3–4 người)" : "Hợp tác thuần túy";
+          const accLabel = room.accompliceMode ? "Có 1 Kẻ Đồng Phạm (khi 3–4 người)" : "Hợp tác thuần túy";
+          const apLabel = room.apMode === "auto" ? "Tự cân bằng lượt" : `${room.apMode} lượt/người`;
           document.getElementById("waitingConfigInfo").textContent =
-            `${accLabel} • ${room.durationMin || 50} phút`;
+            `${accLabel} • ${apLabel} • ${room.durationMin || 50} phút`;
 
-          const list = document.getElementById("playerList");
-          list.innerHTML = "";
           const keys = Object.keys(players).sort();
-          document.getElementById("playerCount").textContent = keys.length;
-          keys.forEach(k => {
-            const li = document.createElement("li");
-            li.textContent = `${players[k].name} (${k === "p1" ? "Chủ phòng" : "Điều tra viên"})`;
-            list.appendChild(li);
-          });
+          const waitKey = keys.map(k => `${k}:${players[k].name}`).join("|");
+          if (state.lastWaitingRenderKey !== waitKey) {
+            state.lastWaitingRenderKey = waitKey;
+            const list = document.getElementById("playerList");
+            list.innerHTML = "";
+            document.getElementById("playerCount").textContent = keys.length;
+            keys.forEach(k => {
+              const li = document.createElement("li");
+              li.textContent = `${players[k].name} (${k === "p1" ? "Chủ phòng" : "Điều tra viên"})`;
+              list.appendChild(li);
+            });
+          }
+
           if (state.playerSlot === "p1") {
             document.getElementById("btnStartGame").classList.remove("hidden");
             document.getElementById("waitingHint").textContent =
               keys.length < 3
-                ? "Khuyên đợi đủ 3–4 người để bật chế độ Kẻ Đồng Phạm và đủ mảnh ghép manh mối."
-                : "Đã đủ người! Bấm nút xanh phía trên để mở hồ sơ vụ án.";
+                ? "Khuyên đợi đủ 3–4 người để bật chế độ Kẻ Đồng Phạm và chia mảnh ghép cân não nhất."
+                : "Đã đủ người! Bấm nút xanh phía trên để mở hồ sơ & xáo trộn thứ tự nghi phạm.";
           }
-        } else if (room.status === "playing") {
+          return;
+        }
+
+        if (room.status === "playing") {
           state.caseId = room.caseId;
           state.variant = room.variant;
-          state.code1 = room.code1;
-          const caseData = getCaseData(room.caseId, room.variant, room.code1);
+          state.code1 = room.code1 || "4729";
+          const seedKey = room.shuffleSeed || `${code}_${room.caseId}_${room.variant}`;
+          const caseData = getPreparedCase(room.caseId, room.variant, state.code1, seedKey);
 
           const pKeys = Object.keys(players);
           const allVoted = pKeys.length > 0 && pKeys.every(k =>
@@ -1108,46 +1335,26 @@
           );
 
           if (allVoted) {
-            evaluateEnding(players, caseData, !!room.lock1Unlocked, !!room.lock2Unlocked, !!room.accompliceMode, room.accompliceSlot);
+            evaluateEnding(players, caseData, !!room.accompliceMode, room.accompliceSlot);
             return;
           }
 
-          const voteVisible = !document.getElementById("screenVote").classList.contains("hidden");
-          const endVisible = !document.getElementById("screenEnding").classList.contains("hidden");
-          if (!voteVisible && !endVisible) {
+          if (currentScreenId !== "screenVote" && currentScreenId !== "screenEnding") {
             showScreen("screenGame");
-            loadPersonalNotes();
+            loadPersonalNotesOnce();
           }
 
           document.getElementById("demoSwitchBar").classList.add("hidden");
-          renderAccompliceBanner(caseData);
-          renderCaseAndRole(caseData);
-          populateVoteDropdowns(caseData, players);
+          document.getElementById("legacyNotice").classList.toggle("hidden", !!caseData.noLocks);
+
+          renderAccompliceBanner(caseData, players);
+          renderCaseAndRole(caseData, seedKey);
+          renderTeamLogs(room.logs || null);
+          populateVoteDropdowns(caseData, players, seedKey);
 
           if (room.timerEnd && room.timerEnd !== state.currentTimerEnd) {
             startCountdown(room.timerEnd);
           }
-
-          if (room.twistTriggered && !state.twistTriggered) {
-            state.twistTriggered = true;
-            playSound("twist");
-            if (navigator.vibrate) navigator.vibrate([120, 70, 200]);
-          }
-          if (room.twistTriggered) updateTwistUI(caseData);
-
-          if (room.lock1Unlocked && !state.lock1Unlocked) {
-            state.lock1Unlocked = true;
-            playSound("unlock");
-            if (navigator.vibrate) navigator.vibrate([100, 50, 120]);
-          }
-          if (room.lock1Unlocked) updateLock1UI(caseData);
-
-          if (room.lock2Unlocked && !state.lock2Unlocked) {
-            state.lock2Unlocked = true;
-            playSound("unlock");
-            if (navigator.vibrate) navigator.vibrate([120, 60, 120, 60, 180]);
-          }
-          if (room.lock2Unlocked) updateLock2UI(caseData);
 
           const votedCount = pKeys.filter(k =>
             players[k].voteSuspect && players[k].voteMethod && players[k].voteMotive &&
@@ -1156,62 +1363,66 @@
           document.getElementById("voteProgressList").textContent =
             `Đã nộp bản kết luận: ${votedCount} / ${pKeys.length} điều tra viên.`;
 
-          const iVoted = me.voteSuspect && me.voteMethod && me.voteMotive && (!room.accompliceMode || me.voteAccomplice);
+          const iVoted = !!(me.voteSuspect && me.voteMethod && me.voteMotive && (!room.accompliceMode || me.voteAccomplice));
           if (iVoted) {
             document.getElementById("btnSubmitVote").disabled = true;
             document.getElementById("voteStatusText").textContent =
               "Bạn đã ký tên gửi kết luận! Đang chờ các thành viên còn lại...";
+          } else if (document.getElementById("btnSubmitVote").disabled && !state.isSoloMode) {
+            document.getElementById("btnSubmitVote").disabled = false;
+            document.getElementById("voteStatusText").textContent = "";
           }
         }
       });
     }
 
-    // CHẾ ĐỘ ĐỌC THỬ 1 MÁY
-    let soloCodes = {};
+    // ==================== 7. ĐỌC THỬ 1 MÁY ====================
     window.startSoloTest = function(roleKey) {
       const cId = document.getElementById("demoCasePick").value;
       const vKey = document.getElementById("demoVariantPick").value;
       const accOn = document.getElementById("demoAccomplicePick").value === "on";
-      const comboKey = `${cId}_${vKey}`;
-      if (!soloCodes[comboKey]) soloCodes[comboKey] = generateCode1();
+      const apPick = Number(document.getElementById("demoApPick").value) || 5;
 
       state.isSoloMode = true;
-      state.roomCode = "SOLO_" + comboKey;
+      state.soloSeed = `SOLO_${cId}_${vKey}_${Date.now()}`;
+      state.roomCode = "SOLO_" + cId + "_" + vKey;
       state.playerSlot = "p1";
       state.caseId = cId;
       state.variant = vKey;
-      state.code1 = soloCodes[comboKey];
+      state.code1 = generateCode1();
       state.role = roleKey;
       state.accompliceMode = accOn;
       state.accompliceSlot = accOn ? "p1" : "";
-      state.ap = 3;
+      state.accomplicePeek = null;
+      state.maxAp = apPick;
+      state.ap = apPick;
       state.unlockedLocs = {};
-      state.lock1Unlocked = false;
-      state.lock2Unlocked = false;
-      state.twistTriggered = false;
-      state.lastLocRenderKey = "";
+      state.lastNotesRoomKey = "";
+      state.lastAccompliceRenderKey = "";
+      state.lastMetaCaseKey = "";
+      state.lastLocBuildKey = "";
       state.lastVoteRenderKey = "";
+      state.lastLogRenderKey = "";
 
-      const caseData = getCaseData(cId, vKey, state.code1);
-      const fakePlayers = { p1: { name: "Bạn (Đọc thử)" }, p2: { name: "Đồng đội A" }, p3: { name: "Đồng đội B" } };
+      const caseData = getPreparedCase(cId, vKey, state.code1, state.soloSeed);
+      const fakePlayers = {
+        p1: { name: "Bạn (Đọc thử)", role: roleKey, unlockedLocs: {} },
+        p2: { name: "Minh (Mẫu)", role: roleKey === "forensic" ? "detective" : "forensic", unlockedLocs: { loc1: true } },
+        p3: { name: "Huyền (Mẫu)", role: "profiler", unlockedLocs: { loc2: true } }
+      };
 
       document.getElementById("demoSwitchBar").classList.remove("hidden");
-      document.getElementById("twistBanner").classList.add("hidden");
-      document.getElementById("btnTriggerTwist").classList.remove("hidden");
-      document.getElementById("lock1LockedArea").classList.remove("hidden");
-      document.getElementById("lock1UnlockedArea").classList.add("hidden");
-      document.getElementById("lock2Section").classList.add("hidden");
-      document.getElementById("lock2LockedArea").classList.remove("hidden");
-      document.getElementById("lock2UnlockedArea").classList.add("hidden");
+      document.getElementById("legacyNotice").classList.toggle("hidden", !!caseData.noLocks);
       document.getElementById("btnSubmitVote").disabled = false;
       document.getElementById("voteStatusText").textContent = "";
       document.getElementById("voteProgressList").textContent = "";
 
       showScreen("screenGame");
-      loadPersonalNotes();
-      renderAccompliceBanner(caseData);
-      renderCaseAndRole(caseData);
-      populateVoteDropdowns(caseData, fakePlayers);
+      loadPersonalNotesOnce();
+      renderAccompliceBanner(caseData, fakePlayers);
+      renderCaseAndRole(caseData, state.soloSeed);
+      renderTeamLogs(null);
+      populateVoteDropdowns(caseData, fakePlayers, state.soloSeed);
       startCountdown(Date.now() + 50 * 60 * 1000);
     };
 
@@ -1219,41 +1430,165 @@
       showScreen("screenLobby");
     };
 
-    function renderAccompliceBanner(caseData) {
+    // ==================== 8. BANNER ĐỒNG PHẠM + QUYỀN ĐỌC TRỘM 1 MANH MỐI ====================
+    function renderAccompliceBanner(caseData, players) {
       const accBox = document.getElementById("accompliceBanner");
       const innBox = document.getElementById("innocentBanner");
-      accBox.classList.add("hidden");
+
+      if (!state.accompliceMode) {
+        if (state.lastAccompliceRenderKey !== "OFF") {
+          state.lastAccompliceRenderKey = "OFF";
+          accBox.classList.add("hidden");
+          innBox.classList.add("hidden");
+        }
+        return;
+      }
+
+      if (state.playerSlot !== state.accompliceSlot) {
+        if (state.lastAccompliceRenderKey !== "INNOCENT") {
+          state.lastAccompliceRenderKey = "INNOCENT";
+          accBox.classList.add("hidden");
+          innBox.classList.remove("hidden");
+        }
+        return;
+      }
+
+      const teamUnlocked = [];
+      Object.keys(players || {}).sort().forEach(k => {
+        if (k === state.playerSlot) return;
+        const p = players[k];
+        if (!p || !p.unlockedLocs) return;
+        Object.keys(p.unlockedLocs).forEach(locId => {
+          if (p.unlockedLocs[locId]) {
+            teamUnlocked.push({
+              targetSlot: k,
+              targetName: p.name,
+              targetRole: p.role,
+              locId
+            });
+          }
+        });
+      });
+
+      const peekKey = state.accomplicePeek
+        ? `PEEKED:${state.accomplicePeek.targetSlot}:${state.accomplicePeek.locId}`
+        : `AVAIL:${teamUnlocked.map(x => `${x.targetSlot}-${x.locId}`).join(",")}`;
+      const renderKey = `ACC_${state.caseId}_${state.variant}_${peekKey}`;
+      if (state.lastAccompliceRenderKey === renderKey) return;
+
+      const savedScrollY = window.scrollY;
+      const peekPanelWasOpen = (() => {
+        const el = document.getElementById("accPeekDrawer");
+        return el ? !el.classList.contains("hidden") : false;
+      })();
+
+      state.lastAccompliceRenderKey = renderKey;
       innBox.classList.add("hidden");
+      accBox.classList.remove("hidden");
 
-      if (!state.accompliceMode) return;
+      const trueSuspect = caseData.suspects.find(s => s.id === caseData.solution.suspect);
+      const trueMethod = caseData.methods.find(m => m.id === caseData.solution.method);
+      const trueMotive = caseData.motives.find(m => m.id === caseData.solution.motive);
+      const decoys = caseData.suspects
+        .filter(s => s.id !== caseData.solution.suspect)
+        .map(s => `#${s.displayNum} ${s.name.split(" (")[0]}`)
+        .join(" • ");
 
-      if (state.playerSlot === state.accompliceSlot) {
-        const trueSuspect = caseData.suspects.find(s => s.id === caseData.solution.suspect);
-        const trueMethod = caseData.methods.find(m => m.id === caseData.solution.method);
-        const trueMotive = caseData.motives.find(m => m.id === caseData.solution.motive);
-        accBox.innerHTML =
-          `<div style="font-weight:700; color:#ff6b78; margin-bottom:4px;">TỐI MẬT — BẠN LÀ KẺ ĐỒNG PHẠM CỦA HUNG THỦ!</div>` +
-          `<div>• <strong>Hung thủ thật bạn cần bảo vệ:</strong> ${trueSuspect ? trueSuspect.name : ""}<br/>` +
-          `• <strong>Thủ pháp thật:</strong> ${trueMethod ? trueMethod.label : ""}<br/>` +
-          `• <strong>Động cơ thật:</strong> ${trueMotive ? trueMotive.label : ""}<br/>` +
-          `• <strong>Nhiệm vụ:</strong> Khéo léo đọc lệch chi tiết nhỏ, tận dụng chứng cứ giả để đẩy nghi ngờ sang 3 nghi phạm khác, khiến nhóm bắt sai người hoặc hòa phiếu mà <em>không bị đồng đội chỉ mặt</em>!</div>`;
-        accBox.classList.remove("hidden");
+      const frag = document.createDocumentFragment();
+      const head = document.createElement("div");
+      head.style.cssText = "font-weight:700; color:#ff6b78; margin-bottom:4px;";
+      head.textContent = "TỐI MẬT — BẠN LÀ KẺ ĐỒNG PHẠM!";
+      frag.appendChild(head);
+
+      const info = document.createElement("div");
+      info.innerHTML =
+        `• <strong>Bảo vệ hung thủ:</strong> #${trueSuspect ? trueSuspect.displayNum : "?"} ${trueSuspect ? trueSuspect.name : ""}<br/>` +
+        `• <strong>Thủ pháp thật:</strong> ${trueMethod ? trueMethod.label : ""}<br/>` +
+        `• <strong>Động cơ thật:</strong> ${trueMotive ? trueMotive.label : ""}<br/>` +
+        `• <strong>Mục tiêu đổ tội gợi ý:</strong> ${decoys}<br/>` +
+        `• <strong>Mẹo diễn:</strong> Chia sẻ thật những chi tiết vô hại, chỉ ỉm đi hoặc bẻ nhẹ đúng 1 chi tiết nối đến hung thủ để đẩy nhóm sang 1 nghi phạm có chứng cứ nhiễu khác!`;
+      frag.appendChild(info);
+
+      const togglePeekBtn = document.createElement("button");
+      togglePeekBtn.className = "secondary";
+      togglePeekBtn.style.cssText = "margin-top:8px; padding:8px; font-size:12.5px; border-color:#7d2530; background:#2b0c11; color:#ffd8dc;";
+      togglePeekBtn.textContent = state.accomplicePeek
+        ? "Xem lại manh mối bạn đã đọc trộm"
+        : `Quyền Nội Gián: Đọc trộm 1 manh mối đội (${teamUnlocked.length > 0 ? "sẵn sàng" : "chờ đội mở"})`;
+      togglePeekBtn.onclick = () => {
+        const d = document.getElementById("accPeekDrawer");
+        if (d) d.classList.toggle("hidden");
+      };
+      frag.appendChild(togglePeekBtn);
+
+      const drawer = document.createElement("div");
+      drawer.id = "accPeekDrawer";
+      drawer.className = peekPanelWasOpen ? "peek-box" : "peek-box hidden";
+
+      if (state.accomplicePeek) {
+        const pk = state.accomplicePeek;
+        const rObj = caseData.roles[pk.targetRole];
+        const locObj = caseData.locations.find(l => l.id === pk.locId);
+        const clueText = rObj && rObj.clues ? rObj.clues[pk.locId] : "";
+        const label = document.createElement("div");
+        label.style.cssText = "color:#ff9fa8; font-weight:700; margin-bottom:4px;";
+        label.textContent = `Đã đọc trộm kín: ${pk.targetName} (${ROLE_SHORT_LABELS[pk.targetRole] || pk.targetRole}) — ${locObj ? locObj.name : pk.locId}`;
+        drawer.appendChild(label);
+        const body = document.createElement("div");
+        body.style.color = "#f2e1e3";
+        body.textContent = clueText;
+        drawer.appendChild(body);
+      } else if (teamUnlocked.length === 0) {
+        drawer.textContent = "Chưa có đồng đội nào khám nghiệm. Khi đồng đội mở một khu vực, bạn có thể chọn đọc trộm kín đúng 1 manh mối (0 lượt, không hiện trong Nhật ký đội) để không nói hớ!";
       } else {
-        innBox.classList.remove("hidden");
+        const hint = document.createElement("div");
+        hint.style.marginBottom = "4px";
+        hint.textContent = "Chọn 1 manh mối của đồng đội để đọc trộm kín (chỉ được chọn 1 lần duy nhất):";
+        drawer.appendChild(hint);
+        teamUnlocked.forEach(item => {
+          const locObj = caseData.locations.find(l => l.id === item.locId);
+          const btn = document.createElement("button");
+          btn.className = "peek-btn";
+          btn.textContent = `Đọc trộm: ${item.targetName} (${ROLE_SHORT_LABELS[item.targetRole] || item.targetRole}) — ${locObj ? locObj.name : item.locId}`;
+          btn.onclick = () => accomplicePeekClue(item);
+          drawer.appendChild(btn);
+        });
+      }
+      frag.appendChild(drawer);
+      accBox.replaceChildren(frag);
+
+      if (currentScreenId === "screenGame") {
+        requestAnimationFrame(() => window.scrollTo({ top: savedScrollY, behavior: "instant" }));
       }
     }
 
-    function renderCaseAndRole(caseData) {
-      const metaKey = `${state.caseId}_${state.variant}`;
+    async function accomplicePeekClue(item) {
+      playSound("peek");
+      const payload = {
+        targetSlot: item.targetSlot,
+        targetName: item.targetName,
+        targetRole: item.targetRole,
+        locId: item.locId
+      };
+      if (state.isSoloMode) {
+        state.accomplicePeek = payload;
+        const caseData = getPreparedCase(state.caseId, state.variant, state.code1, state.soloSeed);
+        renderAccompliceBanner(caseData, {});
+        return;
+      }
+      await update(ref(db, `rooms/${state.roomCode}/players/${state.playerSlot}`), {
+        accomplicePeek: payload
+      });
+    }
+
+    // ==================== 9. VẼ HỒ SƠ & CẬP NHẬT KHU VỰC TẠI CHỖ (IN-PLACE) ====================
+    function renderCaseAndRole(caseData, seedKey) {
+      const metaKey = `${state.caseId}_${state.variant}_${seedKey}`;
       if (state.lastMetaCaseKey !== metaKey) {
         state.lastMetaCaseKey = metaKey;
         document.getElementById("caseTagBadge").textContent = caseData.tag;
         document.getElementById("caseTitleDisplay").textContent = caseData.title;
         document.getElementById("caseIntroDisplay").textContent = caseData.intro;
-        document.getElementById("lock1Title").textContent = caseData.lock1Title;
-        document.getElementById("lock1Prompt").textContent = caseData.lock1Prompt;
-        document.getElementById("lock2Title").textContent = caseData.lock2Title;
-        document.getElementById("lock2Prompt").textContent = caseData.lock2Prompt;
 
         const tlEl = document.getElementById("caseTimelineList");
         tlEl.innerHTML = "";
@@ -1268,10 +1603,14 @@
         caseData.suspects.forEach(s => {
           const div = document.createElement("div");
           div.className = "suspect-item";
+          const num = document.createElement("span");
+          num.className = "suspect-num";
+          num.textContent = `#${s.displayNum}`;
           const strong = document.createElement("strong");
           strong.textContent = s.name + ": ";
           const span = document.createElement("span");
           span.textContent = s.desc;
+          div.appendChild(num);
           div.appendChild(strong);
           div.appendChild(span);
           sContainer.appendChild(div);
@@ -1280,50 +1619,116 @@
 
       const r = caseData.roles[state.role];
       if (!r) return;
-      document.getElementById("roleBadge").textContent = r.badge;
-      document.getElementById("roleTitle").textContent = r.title;
-      document.getElementById("roleBrief").textContent = r.brief;
-      document.getElementById("roleSecret").textContent = r.secret;
-      document.getElementById("apDisplay").textContent = `${state.ap} lượt`;
 
-      const renderKey = JSON.stringify({
-        caseId: state.caseId,
-        variant: state.variant,
-        role: state.role,
-        ap: state.ap,
-        locs: state.unlockedLocs
-      });
-      if (renderKey === state.lastLocRenderKey) return;
-      state.lastLocRenderKey = renderKey;
+      const roleBadgeEl = document.getElementById("roleBadge");
+      if (roleBadgeEl.textContent !== r.badge) roleBadgeEl.textContent = r.badge;
+      const roleTitleEl = document.getElementById("roleTitle");
+      if (roleTitleEl.textContent !== r.title) roleTitleEl.textContent = r.title;
+      const roleBriefEl = document.getElementById("roleBrief");
+      if (roleBriefEl.textContent !== r.brief) roleBriefEl.textContent = r.brief;
+      const roleSecretEl = document.getElementById("roleSecret");
+      if (roleSecretEl.textContent !== r.secret) roleSecretEl.textContent = r.secret;
 
+      const apText = `${state.ap} lượt`;
+      const apEl = document.getElementById("apDisplay");
+      if (apEl.textContent !== apText) apEl.textContent = apText;
+
+      const buildKey = `${metaKey}_${state.role}`;
       const container = document.getElementById("locationsContainer");
-      container.innerHTML = "";
+
+      // Chỉ dựng khung 5 nút đúng 1 lần cho mỗi vai — sau đó cập nhật tại chỗ (in-place)
+      if (state.lastLocBuildKey !== buildKey) {
+        state.lastLocBuildKey = buildKey;
+        container.innerHTML = "";
+        caseData.locations.forEach(loc => {
+          const wrap = document.createElement("div");
+          wrap.className = "loc-wrap";
+          wrap.id = `loc_wrap_${loc.id}`;
+
+          const btn = document.createElement("button");
+          btn.id = `loc_btn_${loc.id}`;
+          btn.className = "loc-btn";
+          btn.onclick = () => investigate(loc.id);
+          wrap.appendChild(btn);
+
+          const clueDiv = document.createElement("div");
+          clueDiv.id = `loc_clue_${loc.id}`;
+          clueDiv.className = "clue-text hidden";
+          wrap.appendChild(clueDiv);
+
+          container.appendChild(wrap);
+        });
+      }
+
+      const savedScrollY = window.scrollY;
+      let domChanged = false;
       caseData.locations.forEach(loc => {
         const isOpened = !!state.unlockedLocs[loc.id];
-        const btn = document.createElement("button");
-        btn.className = isOpened ? "loc-btn opened" : "loc-btn";
-        btn.textContent = isOpened ? `Đã khám nghiệm: ${loc.name}` : `Khám nghiệm: ${loc.name} (-1 lượt)`;
-        btn.disabled = isOpened || state.ap <= 0;
-        btn.onclick = () => investigate(loc.id);
-        container.appendChild(btn);
+        const btn = document.getElementById(`loc_btn_${loc.id}`);
+        const clueDiv = document.getElementById(`loc_clue_${loc.id}`);
+        if (!btn || !clueDiv) return;
 
-        if (isOpened) {
-          const clueDiv = document.createElement("div");
-          clueDiv.className = "clue-text";
-          clueDiv.textContent = r.clues[loc.id];
-          container.appendChild(clueDiv);
+        const targetClass = isOpened ? "loc-btn opened" : "loc-btn";
+        const targetLabel = isOpened ? `Đã khám nghiệm: ${loc.name}` : `Khám nghiệm: ${loc.name} (-1 lượt)`;
+        const targetDisabled = isOpened || state.ap <= 0;
+
+        if (btn.className !== targetClass) btn.className = targetClass;
+        if (btn.textContent !== targetLabel) btn.textContent = targetLabel;
+        if (btn.disabled !== targetDisabled) btn.disabled = targetDisabled;
+
+        if (isOpened && clueDiv.classList.contains("hidden")) {
+          clueDiv.textContent = r.clues[loc.id] || "Không tìm thấy chi tiết nào tại khu vực này.";
+          clueDiv.classList.remove("hidden");
+          domChanged = true;
+        } else if (!isOpened && !clueDiv.classList.contains("hidden")) {
+          clueDiv.classList.add("hidden");
+          clueDiv.textContent = "";
+          domChanged = true;
         }
+      });
+      if (domChanged && currentScreenId === "screenGame") {
+        requestAnimationFrame(() => window.scrollTo({ top: savedScrollY, behavior: "instant" }));
+      }
+    }
+
+    function renderTeamLogs(logsObj) {
+      const items = logsObj
+        ? Object.values(logsObj).sort((a, b) => (a.ts || 0) - (b.ts || 0))
+        : [];
+      const key = items.map(x => `${x.ts}_${x.actor}_${x.locId}`).join("|");
+      if (state.lastLogRenderKey === key) return;
+      state.lastLogRenderKey = key;
+
+      document.getElementById("logCountBadge").textContent = String(items.length);
+      const box = document.getElementById("teamLogContainer");
+      box.innerHTML = "";
+      if (!items.length) {
+        const empty = document.createElement("p");
+        empty.className = "muted";
+        empty.style.fontSize = "12.5px";
+        empty.textContent = "Chưa có ai mở khu vực hiện trường nào.";
+        box.appendChild(empty);
+        return;
+      }
+      items.forEach(entry => {
+        const div = document.createElement("div");
+        div.className = "log-item";
+        const t = new Date(entry.ts || Date.now());
+        const hhmm = `${String(t.getHours()).padStart(2, "0")}:${String(t.getMinutes()).padStart(2, "0")}`;
+        div.textContent = `[${hhmm}] ${entry.actor} (${ROLE_SHORT_LABELS[entry.role] || entry.role}) đã khám nghiệm ${entry.locName}`;
+        box.appendChild(div);
       });
     }
 
-    function populateVoteDropdowns(caseData, players) {
+    function populateVoteDropdowns(caseData, players, seedKey) {
       const pKeys = Object.keys(players || {}).sort();
-      const key = `${state.caseId}_${state.variant}_${state.accompliceMode}_${pKeys.join(",")}`;
+      const key = `${state.caseId}_${state.variant}_${seedKey}_${state.accompliceMode}_${pKeys.join(",")}`;
       if (state.lastVoteRenderKey === key) return;
       state.lastVoteRenderKey = key;
 
-      const fill = (selectId, placeholder, items, labelKey) => {
+      const fill = (selectId, placeholder, items, labelFn) => {
         const sel = document.getElementById(selectId);
+        const prev = sel.value;
         sel.innerHTML = "";
         const opt0 = document.createElement("option");
         opt0.value = "";
@@ -1332,14 +1737,15 @@
         items.forEach(item => {
           const opt = document.createElement("option");
           opt.value = item.id;
-          opt.textContent = item[labelKey];
+          opt.textContent = labelFn(item);
           sel.appendChild(opt);
         });
+        if (prev && items.some(x => x.id === prev)) sel.value = prev;
       };
 
-      fill("voteSuspect", "-- Chọn hung thủ thực sự --", caseData.suspects, "name");
-      fill("voteMethod", "-- Chọn cách thức gây án --", caseData.methods, "label");
-      fill("voteMotive", "-- Chọn động cơ cốt lõi --", caseData.motives, "label");
+      fill("voteSuspect", "-- Chọn hung thủ thực sự --", caseData.suspects, s => `#${s.displayNum} — ${s.name}`);
+      fill("voteMethod", "-- Chọn cách thức gây án --", caseData.methods, m => m.label);
+      fill("voteMotive", "-- Chọn động cơ cốt lõi --", caseData.motives, m => m.label);
 
       const accWrap = document.getElementById("voteAccompliceWrap");
       if (state.accompliceMode) {
@@ -1349,7 +1755,7 @@
           label: `${players[k].name}${k === state.playerSlot ? " (Bạn)" : ""}`
         }));
         accOptions.push({ id: "unsure", label: "Không chắc / Chưa đủ bằng chứng" });
-        fill("voteAccomplice", "-- Nghi ngờ ai là Kẻ Đồng Phạm? --", accOptions, "label");
+        fill("voteAccomplice", "-- Nghi ngờ ai là Kẻ Đồng Phạm? --", accOptions, x => x.label);
       } else {
         accWrap.classList.add("hidden");
       }
@@ -1358,109 +1764,57 @@
     async function investigate(locId) {
       if (state.ap <= 0 || state.unlockedLocs[locId]) return;
       playSound("click");
-      if (navigator.vibrate) navigator.vibrate(45);
+      if (navigator.vibrate) navigator.vibrate(40);
+
+      const seedKey = state.isSoloMode ? state.soloSeed : "";
+      const caseData = cachedCaseObj || getPreparedCase(state.caseId, state.variant, state.code1, seedKey);
+      const locObj = caseData.locations.find(l => l.id === locId);
+      const locName = locObj ? locObj.name : locId;
 
       if (state.isSoloMode) {
         state.ap -= 1;
         state.unlockedLocs[locId] = true;
-        renderCaseAndRole(getCaseData(state.caseId, state.variant, state.code1));
+        renderCaseAndRole(caseData, state.soloSeed);
+        renderTeamLogs({
+          [Date.now()]: { ts: Date.now(), actor: "Bạn", role: state.role, locId, locName }
+        });
         return;
       }
+
+      const snap = await get(ref(db, `rooms/${state.roomCode}/players/${state.playerSlot}/name`));
+      const myName = snap.val() || state.playerSlot.toUpperCase();
+      const logKey = `${Date.now()}_${state.playerSlot}_${locId}`;
 
       const updates = {};
       updates[`players/${state.playerSlot}/ap`] = Math.max(0, state.ap - 1);
       updates[`players/${state.playerSlot}/unlockedLocs/${locId}`] = true;
+      updates[`logs/${logKey}`] = {
+        ts: Date.now(),
+        actor: myName,
+        role: state.role,
+        locId,
+        locName
+      };
       await update(ref(db, "rooms/" + state.roomCode), updates);
     }
 
-    function updateTwistUI(caseData) {
-      document.getElementById("twistText").textContent = caseData.twistText;
-      document.getElementById("twistBanner").classList.remove("hidden");
-      document.getElementById("btnTriggerTwist").classList.add("hidden");
-    }
-
-    function updateLock1UI(caseData) {
-      document.getElementById("lock1LockedArea").classList.add("hidden");
-      const area = document.getElementById("lock1UnlockedArea");
-      area.innerHTML = caseData.lock1Unlocked;
-      area.classList.remove("hidden");
-      document.getElementById("lock2Section").classList.remove("hidden");
-    }
-
-    function updateLock2UI(caseData) {
-      document.getElementById("lock2LockedArea").classList.add("hidden");
-      const area = document.getElementById("lock2UnlockedArea");
-      area.innerHTML = caseData.lock2Unlocked;
-      area.classList.remove("hidden");
-    }
-
-    window.tryLock1 = async function() {
-      const val = document.getElementById("lock1Input").value.trim();
-      if (val === state.code1) {
-        if (state.isSoloMode) {
-          state.lock1Unlocked = true;
-          playSound("unlock");
-          updateLock1UI(getCaseData(state.caseId, state.variant, state.code1));
-        } else {
-          await update(ref(db, "rooms/" + state.roomCode), { lock1Unlocked: true });
-        }
-      } else {
-        playSound("error");
-        if (navigator.vibrate) navigator.vibrate([90, 50, 90]);
-        alert("Sai mật mã! Hãy kiểm tra lại vị trí từng chữ số — và cẩn thận xem có ai trong nhóm đang đọc sai số không!");
-      }
-    };
-
-    window.tryLock2 = async function() {
-      const val = document.getElementById("lock2Input").value.trim();
-      const caseData = getCaseData(state.caseId, state.variant, state.code1);
-      if (val === caseData.code2) {
-        if (state.isSoloMode) {
-          state.lock2Unlocked = true;
-          playSound("unlock");
-          updateLock2UI(caseData);
-        } else {
-          await update(ref(db, "rooms/" + state.roomCode), { lock2Unlocked: true });
-        }
-      } else {
-        playSound("error");
-        if (navigator.vibrate) navigator.vibrate([90, 50, 90]);
-        alert("Sai mốc thời gian! Nhập đúng 4 chữ số liền nhau theo định dạng HHMM (ví dụ 2115 hoặc 0040).");
-      }
-    };
-
-    window.triggerTwist = async function() {
-      const caseData = getCaseData(state.caseId, state.variant, state.code1);
-      if (state.isSoloMode) {
-        if (state.twistTriggered) return;
-        state.twistTriggered = true;
-        state.ap += 1;
-        playSound("twist");
-        updateTwistUI(caseData);
-        renderCaseAndRole(caseData);
-        return;
-      }
-      const snap = await get(ref(db, "rooms/" + state.roomCode));
-      const room = snap.val();
-      if (!room || room.twistTriggered) return;
-      const updates = { twistTriggered: true };
-      const players = room.players || {};
-      Object.keys(players).forEach(k => {
-        updates[`players/${k}/ap`] = (players[k].ap ?? 3) + 1;
-      });
-      await update(ref(db, "rooms/" + state.roomCode), updates);
-    };
-
+    // ==================== 10. ĐẾM NGƯỢC & BỎ PHIẾU ====================
     function startCountdown(endTime) {
       state.currentTimerEnd = endTime;
       if (state.timerInterval) clearInterval(state.timerInterval);
+      const timerEl = document.getElementById("timerDisplay");
       const tick = () => {
         const diff = Math.max(0, endTime - Date.now());
+        if (diff === 0) {
+          timerEl.textContent = "HẾT GIỜ";
+          timerEl.classList.add("expired");
+          clearInterval(state.timerInterval);
+          return;
+        }
+        timerEl.classList.remove("expired");
         const mins = Math.floor(diff / 60000);
         const secs = Math.floor((diff % 60000) / 1000);
-        document.getElementById("timerDisplay").textContent =
-          `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
-        if (diff === 0) clearInterval(state.timerInterval);
+        timerEl.textContent = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
       };
       tick();
       state.timerInterval = setInterval(tick, 1000);
@@ -1480,11 +1834,11 @@
         return;
       }
       if (state.isSoloMode) {
-        const caseData = getCaseData(state.caseId, state.variant, state.code1);
+        const caseData = cachedCaseObj || getPreparedCase(state.caseId, state.variant, state.code1, state.soloSeed);
         const fakePlayers = {
           p1: { name: "Bạn (Đọc thử)", voteSuspect: suspect, voteMethod: method, voteMotive: motive, voteAccomplice: accVote }
         };
-        evaluateEnding(fakePlayers, caseData, state.lock1Unlocked, state.lock2Unlocked, state.accompliceMode, state.accompliceSlot);
+        evaluateEnding(fakePlayers, caseData, state.accompliceMode, state.accompliceSlot);
         return;
       }
       document.getElementById("btnSubmitVote").disabled = true;
@@ -1512,8 +1866,8 @@
       return null;
     }
 
-    // ĐÁNH GIÁ 8 KẾT CỤC
-    function evaluateEnding(players, caseData, l1Opened, l2Opened, accMode, accSlot) {
+    // ==================== 11. CHẤM 5 KẾT CỤC ====================
+    function evaluateEnding(players, caseData, accMode, accSlot) {
       if (state.timerInterval) clearInterval(state.timerInterval);
       showScreen("screenEnding");
 
@@ -1521,7 +1875,7 @@
       const list = pKeys.map(k => ({ slot: k, ...players[k] }));
       const findLabel = (arr, id, key) => {
         const f = arr.find(x => x.id === id);
-        return f ? f[key] : id;
+        return f ? (key === "name" && f.displayNum ? `#${f.displayNum} ${f[key]}` : f[key]) : id;
       };
 
       const summaryEl = document.getElementById("endingSummary");
@@ -1539,25 +1893,25 @@
         summaryEl.appendChild(li);
       });
 
-      // Kiểm tra xem Kẻ Đồng Phạm có bị tóm không
+      // Chỉ tính phiếu của người VÔ TỘI (trừ Kẻ Đồng Phạm) khi xét vạch trần nội gián
       let accompliceCaught = false;
       const accRevealEl = document.getElementById("endingAccompliceReveal");
-      if (accMode && accSlot && players[accSlot]) {
+      if (accMode && accSlot && players[accSlot] && list.length >= 3) {
+        const innocents = list.filter(p => p.slot !== accSlot);
         const accCounts = {};
-        list.forEach(p => {
+        innocents.forEach(p => {
           if (p.voteAccomplice && p.voteAccomplice !== "unsure") {
             accCounts[p.voteAccomplice] = (accCounts[p.voteAccomplice] || 0) + 1;
           }
         });
         const maxAcc = Object.values(accCounts).length ? Math.max(...Object.values(accCounts)) : 0;
         const topAcc = Object.keys(accCounts).filter(k => accCounts[k] === maxAcc);
-        const needed = Math.max(1, Math.ceil((list.length - 1) / 2));
-        accompliceCaught = topAcc.length === 1 && topAcc[0] === accSlot && maxAcc >= needed;
+        accompliceCaught = topAcc.length === 1 && topAcc[0] === accSlot && maxAcc > innocents.length / 2;
 
         accRevealEl.innerHTML =
           `<strong>LẬT MẶT NỘI GIÁN:</strong> Kẻ Đồng Phạm ẩn mình trong đội chính là <strong>${players[accSlot].name}</strong> — ` +
           (accompliceCaught
-            ? `<span style="color:#64e3c8;">ĐÃ BỊ ĐỒNG ĐỘI VẠCH TRẦN!</span>`
+            ? `<span style="color:#64e3c8;">ĐÃ BỊ ĐA SỐ NGƯỜI VÔ TỘI VẠCH TRẦN!</span>`
             : `<span style="color:#ff8590;">ĐÃ QUA MẶT THÀNH CÔNG CẢ ĐỘI!</span>`);
         accRevealEl.classList.remove("hidden");
       } else {
@@ -1571,60 +1925,65 @@
 
       let badge = "", title = "", desc = "";
       if (!majSuspect) {
-        badge = "KẾT CỤC 8 / 8 • ÁN TREO";
+        badge = "KẾT CỤC 5 / 5 • ÁN TREO";
         title = "NỘI BỘ TAN RÃ TRONG ĐÊM TỐI";
         desc = accMode
-          ? "Sự hoài nghi đã xé nát đội điều tra khiến phiếu bầu chia rẽ không đạt đa số quá bán! Kẻ Đồng Phạm hoàn thành xuất sắc màn tung hỏa mù, mở đường cho hung thủ xóa sạch dấu vết và biến mất khỏi màn sương."
-          : "Không đạt được đa số quá bán để ra lệnh bắt giữ. Trong lúc hồ sơ bế tắc, hung thủ thật đã bình thản tiêu hủy chứng cứ cuối cùng và tẩu thoát.";
+          ? "Sự hoài nghi xé nát đội điều tra khiến phiếu bầu không đạt đa số quá bán! Kẻ Đồng Phạm hoàn thành xuất sắc màn tung hỏa mù để hung thủ thoát tội."
+          : "Không đạt đa số quá bán để ra lệnh bắt giữ. Trong lúc hồ sơ bế tắc, hung thủ thật ung dung tiêu hủy dấu vết và rời khỏi hiện trường.";
       } else if (majSuspect !== sol.suspect) {
         const wrongName = findLabel(caseData.suspects, majSuspect, "name");
-        badge = accMode ? "KẾT CỤC 7 / 8 • ĐỒNG PHẠM ĐẠI THẮNG" : "KẾT CỤC 7 / 8 • OAN ÁN THẢM KHỐC";
+        badge = accMode ? "KẾT CỤC 4 / 5 • ĐỒNG PHẠM ĐẠI THẮNG" : "KẾT CỤC 4 / 5 • OAN ÁN THẢM KHỐC";
         title = "BẮT NHẦM NGƯỜI VÔ TỘI";
-        desc = `Cả đội đã đóng còng số 8 lên tay ${wrongName} trong tiếng kêu oan tuyệt vọng.` +
+        desc = `Cả đội đã đóng còng tay ${wrongName} trong tiếng kêu oan tuyệt vọng.` +
           (accMode
-            ? " Từ phía sau, Kẻ Đồng Phạm khẽ nhếch môi — màn kịch đánh lạc hướng đã thành công mỹ mãn, hung thủ thật ung dung thoát tội!"
-            : " Hung thủ thật đứng nhìn từ bóng tối, cười lạnh vì toàn bộ chứng cứ giả đã dẫn mũi các bạn hoàn hảo.");
+            ? " Phía sau lưng nhóm, Kẻ Đồng Phạm khẽ nhếch môi — màn dẫn dắt nghi phạm giả đã thành công mỹ mãn!"
+            : " Hung thủ thật đứng nhìn từ bóng tối vì mọi lời nói dối phụ của người vô tội đã che mắt hoàn hảo.");
       } else if (majMethod !== sol.method || majMotive !== sol.motive) {
-        badge = "KẾT CỤC 6 / 8 • ĐỔ BỂ TẠI TÒA";
+        badge = "KẾT CỤC 3 / 5 • ĐỔ BỂ TẠI TÒA";
         title = "ĐÚNG MẶT HUNG THỦ NHƯNG SAI THỦ PHÁP HOẶC ĐỘNG CƠ";
-        desc = "Các bạn đã gọi đúng tên kẻ sát nhân, nhưng bản cáo trạng sai cách thức gây án hoặc động cơ cốt lõi! Ra tòa, luật sư dễ dàng chỉ ra mâu thuẫn với biên bản pháp y khiến vụ án bị đình chỉ.";
-      } else if (!l1Opened) {
-        badge = "KẾT CỤC 5 / 8 • THIẾU VẬT CHỨNG";
-        title = "HUNG THỦ ĐƯỢC TẠI NGOẠI";
-        desc = "Suy luận của nhóm hoàn toàn sắc bén từ hung thủ, thủ pháp tới động cơ! Đáng tiếc vì không giải được mật mã vật chứng niêm phong (Tầng 1), cơ quan điều tra thiếu bằng chứng gốc để giữ người.";
-      } else if (!l2Opened && accMode && !accompliceCaught) {
-        badge = "KẾT CỤC 4 / 8 • CHIẾN THẮNG KHÔNG TRỌN VẸN";
-        title = "HUNG THỦ SA LƯỚI, NỘI GIÁN TẨU THOÁT";
-        desc = "Các bạn đã tóm được hung thủ cùng vật chứng Tầng 1! Thế nhưng vì chưa giải mã hồ sơ Tầng 2 và để sổng Kẻ Đồng Phạm, nhiều góc khuất phía sau vụ án vẫn chìm vào im lặng.";
-      } else if (!l2Opened) {
-        badge = "KẾT CỤC 3 / 8 • PHÁ ÁN THÀNH CÔNG";
-        title = "CHÂN TƯỚNG ĐƯỢC PHƠI BÀY";
-        desc = "Xuất sắc! Nhóm đã lật tẩy đúng hung thủ, thủ pháp, động cơ và mở thành công vật chứng Tầng 1. Chỉ tiếc một chút là chưa tính ra mốc giờ giải mã hồ sơ tối mật Tầng 2 để nghe toàn bộ diễn biến phút cuối.";
-      } else if (accMode && !accompliceCaught) {
-        badge = "KẾT CỤC 2 / 8 • PHÁ ÁN XUẤT SẮC NHƯNG LỌT NỘI GIÁN";
-        title = "ÁNH SÁNG LÊN NGÔI — BÓNG TỐI VẪN CÒN SÓT LẠI";
-        desc = "Tuyệt vời! Nhóm đã giải mã sạch sẽ cả 2 tầng khóa và tống hung thủ thật vào tù không chút kẽ hở. Tuy nhiên, Kẻ Đồng Phạm trong đội đã diễn quá sâu và kịp xóa dấu vết cá nhân trước khi ai kịp nhận ra!";
+        desc = "Nhóm đã gọi đúng tên kẻ sát nhân, nhưng cáo trạng bị sai cách thức gây án hoặc động cơ cốt lõi! Ra tòa, luật sư dễ dàng chỉ ra lỗ hổng logic khiến bản án không đứng vững.";
+      } else if (accMode && list.length >= 3 && !accompliceCaught) {
+        badge = "KẾT CỤC 2 / 5 • LỌT NỘI GIÁN";
+        title = "PHÁ ÁN XUẤT SẮC — BÓNG TỐI VẪN CÒN SÓT LẠI";
+        desc = "Đỉnh cao suy luận! Nhóm đã ghép trúng toàn bộ mảnh ghép nhỏ để bắt đúng hung thủ, thủ pháp và động cơ. Tuy nhiên Kẻ Đồng Phạm vẫn kịp đánh lạc hướng để thoát thân!";
       } else {
-        badge = "KẾT CỤC 1 / 8 • TRUE SECRET ENDING";
-        title = "PHÁ ÁN TUYỆT ĐỐI — VẠCH TRẦN MỌI BÓNG TỐI";
-        desc = accMode
-          ? "Đỉnh cao trinh thám! Nhóm không chỉ ghép khớp hoàn hảo hung thủ, thủ pháp, động cơ và giải mã đủ cả 2 tầng khóa, mà còn đọc vị lật mặt thành công Kẻ Đồng Phạm ngay giữa bàn đối chất!"
-          : "Đỉnh cao trinh thám! Nhóm đã xuyên thủng mọi chứng cứ giả, phá trọn vẹn cả hung thủ, thủ pháp, động cơ lẫn toàn bộ 2 tầng khóa niêm phong!";
+        badge = "KẾT CỤC 1 / 5 • TRUE ENDING";
+        title = "PHÁ ÁN TUYỆT ĐỐI — VẠCH TRẦN MỌI MẢNH GHÉP";
+        desc = accMode && list.length >= 3
+          ? "Trình độ thám tử bậc thầy! Nhóm không chỉ ghép đúng từng chi tiết nhỏ để lật mặt hung thủ, thủ pháp, động cơ — mà còn chỉ mặt trúng Kẻ Đồng Phạm ngay giữa bàn đối chất!"
+          : "Trình độ thám tử bậc thầy! Nhóm đã vượt qua toàn bộ nghi phạm thế thân và ghép khớp hoàn hảo mọi mảnh ghép nhỏ của vụ án!";
       }
 
       document.getElementById("endingBadge").textContent = badge;
       document.getElementById("endingTitle").textContent = title;
       document.getElementById("endingDesc").textContent = desc;
       document.getElementById("endingFullTruth").innerHTML = caseData.fullTruth;
+
+      document.getElementById("endingCorrectAnswer").textContent =
+        `${findLabel(caseData.suspects, sol.suspect, "name")}  •  ${findLabel(caseData.methods, sol.method, "label")}  •  ${findLabel(caseData.motives, sol.motive, "label")}`;
+
+      const bdWrap = document.getElementById("endingBreakdown");
+      const bdList = document.getElementById("endingBreakdownList");
+      if (Array.isArray(caseData.deductionSteps) && caseData.deductionSteps.length > 0) {
+        bdList.innerHTML = "";
+        caseData.deductionSteps.forEach(step => {
+          const li = document.createElement("li");
+          li.innerHTML = step;
+          bdList.appendChild(li);
+        });
+        bdWrap.classList.remove("hidden");
+      } else {
+        bdWrap.classList.add("hidden");
+      }
     }
 
     window.resetAll = function() {
       clearSessionAndReload();
     };
 
-    // KHỞI ĐỘNG ỨNG DỤNG: NẠP TẤT CẢ VỤ ÁN ĐÃ CÓ RỒI MỚI HIỂN THỊ
-    loadExternalCases().then(() => {
-      populateCaseSelectors();
+    // ==================== 12. KHỞI ĐỘNG ====================
+    loadExternalCases().then((results) => {
+      populateCaseSelectors(results);
       checkSavedSession();
     });
   </script>
