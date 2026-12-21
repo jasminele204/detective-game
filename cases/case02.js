@@ -3,183 +3,181 @@ window.CASE_BANK = window.CASE_BANK || {};
 window.CASE_BANK["case02"] = {
   id: "case02",
   order: 2,
-  menuTitle: "Vụ 02: Căn Hộ 404 Mùi Hoa Huệ (Phòng kín khu tập thể)",
-  build: function(variant, code1) {
-    const p12 = code1.slice(0, 2);
-    const p3 = code1.slice(2, 3);
-    const p4 = code1.slice(3, 4);
-
+  noLocks: true,
+  menuTitle: "Vụ 02: Căn Hộ 404 Mùi Hoa Huệ (Conan Hardcore)",
+  build: function(variant, _legacyCode) {
     const base = {
-      tag: "HỒ SƠ #02 • KHU TẬP THỂ CŨ TẦNG 4",
+      noLocks: true,
+      tag: "HỒ SƠ #02 • KHU TẬP THỂ CŨ TẦNG 4 • CONAN MODE",
       title: "CĂN HỘ 404 MÙI HOA HUỆ TRẮNG",
-      intro: "Đêm mưa phùn lạnh cắt da, dãy hành lang khu tập thể xây từ thập niên 80 đặc quánh mùi ẩm mốc. Đúng 23:40, người thuê phòng 403 hoảng hốt khi thấy nước lạnh rỉ tràn qua khe cửa sắt phòng 404 cùng mùi hoa huệ trắng nồng nặc đến buồn nôn. Khi công an khu vực phá khóa xông vào căn phòng đóng kín cửa sổ chuồng cọp, chủ nhà là bà Hòa (58 tuổi, khét tiếng cay nghiệt và nắm thóp nợ nần của cả tầng) đang ngồi cứng đờ trên chiếc ghế mây giữa phòng, cổ ngoẹo sang một bên, hai mắt mở trừng trừng nhìn thẳng ra cửa. Trên bàn trà có bình hoa huệ cắm dày đặc, một cốc trà gừng uống dở và lọ thuốc ngủ đổ lăn lóc.",
+      intro: "Đêm mưa phùn lạnh buốt, hành lang khu tập thể xây từ thập niên 80 đặc quánh mùi ẩm mốc. Đúng 23:40, người thuê phòng 403 hoảng hốt khi thấy nước lạnh rỉ tràn qua khe cửa sắt phòng 404 kèm mùi hoa huệ trắng nồng nặc đến choáng váng. Khi công an khu vực phá khóa xông vào căn phòng đóng kín cửa sổ chuồng cọp, chủ nhà là bà Hòa (58 tuổi, khét tiếng cay nghiệt và nắm thóp nợ nần lẫn bí mật của cả tầng) đã ngồi cứng đờ trên ghế mây giữa phòng, cổ hơi ngoẹo sang một bên. Trên bàn trà đặt một bình hoa huệ trắng cắm dày đặc, một cốc trà gừng còn phân nửa, lọ thuốc ngủ đổ lăn lóc (thiếu 4/10 viên) và một lọ thuốc huyết áp mới bóc dở.",
       timeline: [
-        "19:30 — Thảo (cháu gái) xách túi hoa quả và một lọ thuốc huyết áp mới sang thăm bà Hòa; hàng xóm nghe hai dì cháu cãi vã dữ dội chuyện sang tên căn tập thể.",
-        "20:55 — Thảo bước ra khỏi phòng 404 với gương mặt đỏ bừng giận dữ, đóng sầm cửa rồi bỏ xuống cầu thang.",
-        "21:15 — Bà Hòa nhắn tin cho tổ trưởng dân phố báo đã uống một viên thuốc ngủ nghỉ sớm, nhưng dặn 07:00 sáng mai sẽ nộp đơn tố cáo giải quyết dứt điểm chuyện tầng 4.",
-        "22:10 — Bóng đèn hành lang tầng 4 đột ngột chập điện tắt phụt suốt 25 phút, cả tầng chìm trong bóng tối đặc quánh.",
-        "22:35 — Hiếu (kỹ sư điện phòng 304) bước từ cầu thang lên hộp cầu dao tầng 4 bật lại đèn hành lang.",
+        "19:30 — Thảo (cháu gái) xách túi hoa quả và một lọ thuốc huyết áp mới sang thăm bà Hòa; hàng xóm nghe hai dì cháu cãi vã dữ dội chuyện di chúc căn tập thể.",
+        "20:55 — Thảo bước ra khỏi phòng 404 với gương mặt căng thẳng, đóng mạnh cửa đi xuống cầu thang.",
+        "21:15 — Bà Hòa nhắn tin cho tổ trưởng dân phố báo đã uống một viên thuốc ngủ nghỉ sớm, nhưng dặn đúng 07:00 sáng mai sẽ giải quyết dứt điểm chuyện tầng 4.",
+        "22:10 — Bóng đèn hành lang tầng 4 đột ngột chập điện tắt tối om suốt 25 phút.",
+        "22:35 — Hiếu (kỹ sư điện phòng 304) bước lên hộp cầu dao tầng 4 bật lại đèn hành lang.",
         "23:40 — Nước từ nhà tắm phòng 404 rỉ tràn ra ngoài hành lang; phá cửa xông vào phát hiện bà Hòa đã tử vong."
       ],
       suspects: [
-        { id: "Hieu", name: "Hiếu (Kỹ sư điện phòng 304)", desc: "Nợ 4 tháng tiền nhà, mới bị bà Hòa dọa cắt điện và ném đồ ra đường sáng nay. Có dấu vân tay mới trên hộp cầu dao hành lang tầng 4." },
-        { id: "Mai", name: "Mai (Y tá phòng 402)", desc: "Sống khép kín ngay sát vách phòng 404, thường trực ca đêm tại phòng khám tư. Từng bị bà Hòa soi mói chuyện mang hộp thuốc lạ về phòng lúc khuya." },
-        { id: "Sang", name: "Ông Sáng (Thợ sửa khóa phòng 401)", desc: "Từng sửa ổ khóa cho cả tầng 4. Đúng hôm nay là ngày giỗ lần thứ 4 của con gái ông — người đã chết bệnh trong trại giam sau khi bị bà Hòa tố cáo trộm vàng." },
-        { id: "Thao", name: "Thảo (Cháu gái ruột bà Hòa)", desc: "Người duy nhất đứng tên di chúc cũ của bà Hòa, đang gánh nợ bên ngoài. Vừa cãi nhau to với dì và để lại một lọ thuốc mới ngay trên bàn phòng 404." }
+        { id: "Hieu", name: "Hiếu (Kỹ sư điện phòng 304)", desc: "Nợ 4 tháng tiền nhà, sáng nay vừa bị bà Hòa dọa cắt điện và ném đồ ra đường. Có dấu vân tay mới trên hộp cầu dao hành lang tầng 4." },
+        { id: "Mai", name: "Mai (Y tá phòng 402)", desc: "Sống khép kín ngay sát vách phòng 404, thường trực tối tại phòng khám tư và hay mang túi đồ y tế về khuya. Từng bị bà Hòa soi mói chuyện mang hộp thuốc lạ về phòng." },
+        { id: "Sang", name: "Ông Sáng (Thợ sửa khóa phòng 401)", desc: "Rành mọi loại ổ khóa của cả khu tập thể. Đúng hôm nay là ngày giỗ lần thứ 4 của con gái ông — người đã chết bệnh trong trại giam sau khi bị bà Hòa tố cáo trộm vàng." },
+        { id: "Thao", name: "Thảo (Cháu gái ruột bà Hòa)", desc: "Người đứng tên di chúc cũ của bà Hòa, đang gánh khoản nợ nóng bên ngoài. Vừa cãi nhau dữ dội với dì và tự tay để lại lọ thuốc huyết áp mới trên bàn phòng 404." }
       ],
       methods: [
-        { id: "Inject", label: "Tiêm thuốc giãn cơ vào điểm khuất rồi luồn dây kéo chốt trong qua ô thông gió" },
-        { id: "Suffocate", label: "Lợi dụng nạn nhân ngấm thuốc ngủ, ép khăn ướt làm ngạt rồi khóa trái bằng chìa lậu" },
-        { id: "Overdose", label: "Tráo thuốc huyết áp và ép uống quá liều thuốc ngủ gây đột tử trong phòng kín" }
+        { id: "Inject", label: "Tiêm thuốc giãn cơ vào điểm khuất rồi luồn sợi chỉ mảnh kéo sập chốt gạt trong qua ô thông gió" },
+        { id: "Suffocate", label: "Ép khăn ướt bịt mũi miệng khi nạn nhân lơ mơ thuốc ngủ rồi khóa trái cửa từ ngoài bằng chìa lậu" },
+        { id: "Overdose", label: "Tráo thuốc huyết áp hoặc pha quá liều thuốc ngủ vào cốc trà gừng gây đột tử trong phòng kín" }
       ],
       motives: [
-        { id: "Blackmail", label: "Bị bà Hòa giữ ảnh bằng chứng tuồn thuốc cấm, dọa nộp công an sáng mai" },
-        { id: "Revenge", label: "Trả thù việc bà Hòa vu oan trộm vàng khiến con gái mất mạng 4 năm trước" },
-        { id: "Money", label: "Chiếm đoạt quyền thừa kế căn tập thể hoặc xóa món nợ tiền nhà bị dọa đuổi" }
+        { id: "Blackmail", label: "Bịt miệng nạn nhân trước khi đơn tố giác hành vi tuồn hàng cấm / phạm pháp được gửi đi sáng mai" },
+        { id: "Revenge", label: "Trả thù việc bà Hòa từng vu oan trộm vàng khiến con gái mất mạng 4 năm trước" },
+        { id: "Money", label: "Giữ quyền thừa kế căn tập thể hoặc xóa món nợ tiền nhà trước khi bị tước quyền" }
       ],
       locations: [
         { id: "loc1", name: "1. Chiếc ghế mây, thi thể nạn nhân & nhà tắm rò nước" },
         { id: "loc2", name: "2. Cửa sắt khóa kín, ô thông gió & hộp cầu dao tầng 4" },
         { id: "loc3", name: "3. Bàn uống trà, bình hoa huệ & các lọ thuốc" },
-        { id: "loc4", name: "4. Hộc rác hành lang tầng 4 & đồ đạc trước phòng 401–402" },
-        { id: "loc5", name: "5. Bàn làm việc, sổ thu chi & khu vực sân chung tầng 1" }
-      ],
-      lock1Title: "Hộp thiếc giấu dưới gầm giường phòng 404 (Khóa 4 chữ số)",
-      lock1Prompt: "Ghép 4 chữ số mật mã nằm rải rác trong hồ sơ các thành viên (tránh nhầm với số phòng 404 gây nhiễu):"
+        { id: "loc4", name: "4. Hộc rác hành lang tầng 4 & hiên phòng 401–402" },
+        { id: "loc5", name: "5. Bàn làm việc, giấy tờ sổ sách & khu vực sân chung tầng 1" }
+      ]
     };
 
     if (variant === "A") {
       return {
         ...base,
-        code1,
-        code2: "2225",
         solution: { suspect: "Mai", method: "Inject", motive: "Blackmail" },
-        twistText: "Một tiếng rít lạnh gáy vang lên khi quạt thông gió cũ tầng 4 tự bật: tổ trưởng dân phố vừa tìm thấy bản nháp cuộc gọi nhỡ lúc 22:23 từ máy bàn phòng 404 — trong 3 giây ghi âm ngắn ngủi chỉ có tiếng thở hổn hển bị ngắt ngang bởi tiếng gót dép nhựa lướt rất khẽ trên nền gạch! Cả đội được cộng thêm +1 lượt khám nghiệm.",
-        lock1Unlocked: `Mở được hộp thiếc (mã ${code1})! Bên trong có 2 tập giấy khiến cả nhóm giật mình: (1) Bản di chúc cũ gạch xóa tên Thảo chưa kịp công chứng; (2) Xấp ảnh chụp lén <strong>Mai</strong> giao nhận các hộp thuốc hướng thần và thuốc giãn cơ bị tuồn lậu sau cổng phòng khám tư, kẹp cùng lá đơn tố giác bà Hòa đã ký tên hẹn nộp công an lúc 07:00 sáng mai. Dưới đáy hộp là <strong>máy ghi âm nhỏ khóa mật khẩu 4 số</strong> dán giấy: <em>"Mật khẩu = Giờ:Phút (HHMM) chính xác lúc bà Hòa ngừng thở."</em>`,
-        lock2Title: "Máy ghi âm giấu dưới đáy hộp thiếc (HHMM)",
-        lock2Prompt: "Suy luận đúng mốc giờ:phút (4 chữ số liền nhau) nạn nhân tử vong từ mốc đèn hành lang sáng lại (22:35) và kết quả pháp y:",
-        lock2Unlocked: "Giải mã băng ghi âm (22:25)! Nghe rõ tiếng gõ cửa nhẹ lúc hành lang mất điện, giọng <strong>Mai</strong> dịu mỏng: <em>'Cô Hòa ơi, cháu mang cốc trà gừng nóng sang xin cô rút đơn...'</em>, rồi tiếng rên nghẹn đứt quãng, tiếng rút ống tiêm, tiếng vòi nước xả vội trong nhà tắm và âm thanh sợi chỉ mảnh rít qua khe gỗ ô thông gió khi chốt cửa sắt bị kéo sập từ bên ngoài!",
-        fullTruth: "<strong>Mai (Y tá phòng 402)</strong> là hung thủ. Bị bà Hòa nắm bằng chứng tuồn thuốc cấm và dọa nộp công an sáng mai, Mai lợi dụng đúng ngày giỗ con gái ông Sáng mua bó hoa huệ trắng từ 18:30 nhằm vừa át mùi cồn sát trùng vừa hướng nghi ngờ sang ông Sáng. Khi Hiếu nổi nóng ngắt cầu dao hành lang lúc 22:10, Mai chớp cơ hội sang gõ cửa phòng 404 lúc 22:18 mang trà gừng xin tha. Thấy bà Hòa đang lơ mơ vì viên thuốc ngủ uống lúc 21:15, lúc <strong>22:25</strong> Mai bất ngờ tiêm thuốc giãn cơ liều cao vào kẽ chân tóc sau gáy khiến nạn nhân ngưng thở êm ái, rải lọ thuốc ngủ giả đột tử, rửa vội tay khiến vòi nước cũ rò rỉ ra hành lang rồi dùng chỉ khâu y tế luồn qua ô thông gió kéo sập chốt gạt trong từ bên ngoài.",
+        fullTruth: "<strong>Mai (Y tá phòng 402)</strong> là hung thủ — nhân lúc hành lang tối om lúc <strong>22:18–22:25</strong>, cô mang cốc trà gừng sang xin rút đơn rồi <strong>tiêm thuốc giãn cơ liều cao vào kẽ chân tóc sau gáy</strong> khiến bà Hòa ngưng thở êm ái, sau đó <strong>luồn sợi chỉ nylon y tế qua ô thông gió kéo sập chốt gạt trong</strong> để tạo phòng kín; động cơ thật là <strong>bịt miệng đơn tố cáo tuồn thuốc hướng thần/giãn cơ</strong> hẹn nộp lúc 07:00 sáng mai.",
+        deductionSteps: [
+          "Loại trừ ngạt thở cơ học (Suffocate): Kết mạc mắt sạch không chấm xuất huyết, mặt trong môi không bầm ép; ổ khóa chết hai mặt chìa không hề xoay khóa và không có mạt đồng mới — bác bỏ giả thuyết khóa từ ngoài bằng chìa lậu.",
+          "Loại trừ quá liều thuốc (Overdose) &amp; Thảo (nghi phạm thế thân #1): Lọ thuốc huyết áp và cốc trà gừng đều sạch, dạ dày chỉ có đúng 1 viên thuốc ngủ liều thường uống lúc 21:15 (3 viên thiếu kia bà Hòa đã dùng các tối trước). Thảo ban đầu giấu chuyện nán lại nghe lén ngoài cầu thang lúc 21:05, nhưng hóa đơn/camera cửa hàng tiện lợi cách đó 3 km lúc 22:24 minh oan cho cô đúng thời điểm án mạng.",
+          "Loại trừ Hiếu (nghi phạm thế thân #2): Hiếu thừa nhận lén kéo cầu dao tắt đèn tầng 4 lúc 22:10 vì tức giận chuyện nợ tiền phòng — nhưng ngay từ 22:14 đến 22:31 anh ta gọi video cãi nhau với chủ nợ trong phòng 304 (phòng 303 nghe rõ + khớp nhật ký cuộc gọi), và tờ nhắc nợ trên bàn còn ghi nháp gia hạn thêm 2 tuần.",
+          "Loại trừ ông Sáng (nghi phạm thế thân #3): Ông Sáng nói dối mốc xuống sân (thực tế 22:11 ông lén lên hành lang tối nhét ảnh con gái qua khe cửa 404 để dằn mặt, làm rớt tẹo tro vàng mã) — nhưng chính lời xác nhận của bác bảo vệ và camera cổng cho thấy ông đứng đốt vàng mã dưới sân liên tục từ 22:16 đến 22:34, hoàn toàn trùng khung giờ tử vong 22:25!",
+          "Bắt lỗi Mai (chuỗi 4 chi tiết nhỏ giao nhau): (1) Mép gỗ ô thông gió có vết xước chéo mới kèm mẩu chỉ nylon siêu mảnh + vết kim sau gáy + thuốc giãn cơ trong ống thủy tinh không nhãn ở hộc rác + vết hằn kéo chỉ mảnh trên đầu ngón tay phải của Mai; (2) Mai khai ngủ say từ 21:30 và đổ bóng gió bó hoa huệ sang ông Sáng, nhưng người bán hoa nhớ rõ người mua bó huệ lớn nhất lúc 18:35 mặc áo mưa xanh nhạt và thoảng mùi sát trùng — trùng đúng chiếc áo mưa ẩm treo trước phòng 402; (3) Bà cụ 403 nghe tiếng dép nhựa từ phía 402 sang gõ cửa lúc 22:18 xin đưa trà gừng, còn Wi-Fi 402 ghi điện thoại Mai sáng màn hình lúc 22:08 và 22:29.",
+          "Chốt động cơ thật: Bản nháp đơn tố cáo hẹn nộp 07:00 sáng mai trên bàn làm việc (và bản sao ảnh lưu máy nạn nhân) ghi rõ hành vi tuồn thuốc hướng thần, thuốc giãn cơ từ phòng khám tư về phòng kế bên vào ban đêm — biến động cơ thành 'Bịt miệng trước khi đơn tố giác được gửi đi'."
+        ],
         roles: {
           detective: {
             badge: "ĐIỀU TRA VIÊN HIỆN TRƯỜNG",
             title: "Khám nghiệm dấu vết & cơ chế phòng kín",
-            brief: "Bạn phụ trách kiểm tra ổ khóa, chốt gạt, hộp cầu dao, ô thông gió và tang vật bị phi tang.",
-            secret: "Tuần trước bạn từng nhờ Hiếu sửa miễn phí bảng điện nhà riêng và thấy cậu ta khá nóng nảy — hãy kiểm tra kỹ xem việc Hiếu ngắt cầu dao có phải đồng lõa hay chỉ là trùng hợp!",
+            brief: "Bạn phụ trách kiểm tra ổ khóa, chốt gạt, ô thông gió, hộp cầu dao và vật chứng tại hiện trường.",
+            secret: "Đừng vội tin vào vật chứng lộ liễu như bó hoa huệ hay hộp cầu dao — trong án phòng kín, chính cánh cửa và khe thông gió mới là nơi hung thủ bắt buộc phải để lại dấu vết.",
             clues: {
-              loc1: "Vòi nước trong nhà tắm cũ bị rỉ sét, khóa chưa hết vòng nên nhỏ giọt liên tục từ hơn một tiếng trước mới đủ tràn ra cửa sắt. Soi khung ảnh cũ đặt cạnh ghế thấy mặt sau bà Hòa ghi bút chì mờ: '2 số đầu mật mã hộp thiếc là mã sổ tiết kiệm cũ: " + p12 + "' (đừng nhầm số 404).",
-              loc2: "Chi tiết sống còn của phòng kín: Ổ khóa chết hai mặt chìa trên cửa sắt KHÔNG hề có mạt kim loại mới, hoàn toàn chưa bị khóa từ ngoài — thứ chặn cửa chính là CHỐT GẠT NGANG BÊN TRONG! Soi đèn lên mép gỗ ô thông gió sát trần, bạn thấy một vết xước mảnh hướng chéo lên ngoài hành lang và một đoạn chỉ khâu y tế bằng nylon trong suốt bị đứt vướng lại! Trên hộp cầu dao hành lang có dấu vân tay của Hiếu.",
-              loc3: "Khăn trải bàn phẳng phiu, không có dấu hiệu giằng co mạnh. Dưới những cánh hoa huệ trắng rụng sát chân bình gốm, bạn nhặt được một mẩu rách rất nhỏ của bao gói găng tay cao su vô trùng.",
-              loc4: "Bới sâu dưới hộc rác cuối hành lang tầng 4, bạn lôi ra một ống tiêm loại kim siêu mảnh và vỏ ống thủy tinh đập vỡ gói chặt trong giấy ăn in logo phòng khám tư nơi Mai trực tối. Mở thùng đồ nghề trước phòng 401 của ông Sáng thấy khô ráo hoàn toàn, chỉ có vài bó hương và vàng mã chưa đốt hết.",
-              loc5: "Trên bàn làm việc có lá giấy nhắc nợ tiền phòng của Hiếu bị xé đôi và mảnh giấy Thảo viết vội lúc 20:50: 'Dì cứ giữ hết căn nhà này đi, cháu không cần nữa!'"
+              loc1: "Chiếc ghế mây đứng ngay ngắn, nền gạch quanh chân ghế không có vết cào giằng co. Vòi nước nhà tắm cũ bị rỉ sét, khóa chưa hết vòng nên nhỏ giọt liên tục hơn một tiếng trước mới kịp tràn ra ngoài khe cửa sắt. Mép dưới cửa sắt phía hành lang có vài hạt tro giấy mỏng vừa bị gió lùa vào.",
+              loc2: "Cơ chế phòng kín rất rõ ràng: ổ khóa chết hai mặt chìa KHÔNG hề bị khóa và khe khóa hoàn toàn sạch bóng mạt kim loại mới — thứ chặn cửa chính là CHỐT GẠT NGANG BÊN TRONG! Soi đèn sát mép gỗ ô thông gió trên cao thấy một vết xước mảnh mới tinh hướng chéo ra ngoài hành lang, vướng lại một đoạn sợi nylon trong suốt dài chưa đầy 2 cm. Trên hộp cầu dao tầng 4 có dấu vân tay mới của Hiếu.",
+              loc3: "Khăn trải bàn phẳng phiu, bình hoa huệ trắng cắm dày che gần kín mùi xung quanh. Kẹt dưới mấy cánh hoa rụng sát chân bình gốm có một mẩu rách li ti của bao gói găng tay cao su vô trùng. Cạnh cốc trà gừng có lọ thuốc ngủ 10 viên còn 6 viên (vỏ hộp ghi ngày mua cách đây 5 ngày).",
+              loc4: "Bới sâu trong hộc rác hành lang tầng 4 có một ống tiêm kim siêu mảnh và vỏ ống thủy tinh không nhãn bị đập vỡ, gói kín trong giấy ăn trắng trơn. Trước hiên phòng 401 thùng đồ nghề của ông Sáng khô ráo, chỉ có ít hương và vàng mã; còn trên móc phơi trước phòng 402 treo một chiếc áo mưa mỏng màu xanh nhạt vẫn còn ẩm nước mưa.",
+              loc5: "Trên bàn làm việc tầng 4 có 3 giấy tờ đáng chú ý: (1) Giấy nhắc nợ tiền phòng của Hiếu có dòng bút chì ghi thêm bên lề 'cho khất thêm 2 tuần nếu đi lại dây điện hành lang'; (2) Bản di chúc cũ tên Thảo vẫn nguyên vẹn chưa hề gạch xóa; (3) Bản nháp đơn tố cáo hẹn nộp 07:00 sáng mai gửi Thanh tra Y tế về việc 'phòng kế bên thường xuyên tuồn hộp thuốc hướng thần và thuốc giãn cơ từ phòng khám tư về lúc nửa đêm'."
             }
           },
           forensic: {
             badge: "BÁC SĨ PHÁP Y",
             title: "Giám định tử thi & độc chất học",
-            brief: "Bạn phụ trách phân biệt nguyên nhân chết (tiêm giãn cơ, ngạt cơ học hay quá liều thuốc) và tính chính xác giờ chết.",
-            secret: "Kho thuốc bệnh viện tuyến quận nơi bạn cộng tác vừa báo mất một lô thuốc giãn cơ giống hệt loại phòng khám tư hay nhập — hãy bám sát bằng chứng tử thi trước khi suy đoán!",
+            brief: "Bạn phụ trách phân biệt nguyên nhân tử vong (tiêm giãn cơ, ngạt cơ học hay quá liều thuốc) và xác định khung giờ chết.",
+            secret: "Mùi hoa huệ nồng nặc và lọ thuốc ngủ đổ lăn lóc rất dễ đánh lừa cảm giác ban đầu — hãy bám chặt vào kết quả khám niêm mạc, dạ dày và mẫu cặn thực tế.",
             clues: {
-              loc1: "Phát hiện quyết định: Kết mạc mắt nạn nhân hoàn toàn trong, KHÔNG có chấm xuất huyết và niêm mạc môi không có vết trầy ép — bác bỏ giả thuyết bị ép khăn làm ngạt! Tuy nhiên, vén kỹ kẽ chân tóc sau gáy bên trái lộ ra một chấm kim siêu nhỏ còn rỉ tẹo máu bầm. Dựa vào thân nhiệt và độ cứng hàm, nạn nhân đã ngừng thở TRƯỚC lúc đèn hành lang sáng lại (22:35) đúng 10 phút!",
-              loc2: "Xét nghiệm nhanh dịch dạ dày: nạn nhân chỉ uống đúng 1 viên thuốc ngủ liều bình thường từ khoảng 21:15, hoàn toàn KHÔNG bị quá liều thuốc ngủ hay sốc thuốc huyết áp.",
-              loc3: "Mùi hoa huệ trắng nồng nặc đến choáng váng, nhưng ghé sát cổ áo nạn nhân và miệng cốc trà gừng vẫn thoang thoảng mùi cồn sát trùng 70 độ! Lọ thuốc huyết áp Thảo mang sang còn nguyên thành phần thật, không hề bị tráo độc. Lật đáy chiếc bình gốm cũ của bà Hòa thấy dán mẩu băng keo cũ ghi: 'Chữ số thứ 3 hộp thiếc: " + p3 + "'.",
-              loc4: "Kiểm tra nhanh phần cặn còn bám trong mảnh ống thủy tinh vỡ tìm thấy ở hộc rác: dương tính với Rocuronium — thuốc giãn cơ cực mạnh gây liệt hô hấp chỉ sau 90 giây tiêm!",
-              loc5: "Khám nhanh bàn tay 4 nghi phạm: đầu ngón cái tay phải của Mai có vết đỏ nhẹ dạng hằn sợi chỉ mỏng kéo căng; tay ông Sáng chỉ dính tro vàng mã."
+              loc1: "Kết mạc mắt nạn nhân hoàn toàn trong, không có chấm xuất huyết nhỏ và mặt trong môi trên không có vết bầm ép — bác bỏ hoàn toàn khả năng bị ép khăn làm ngạt! Tuy nhiên, vén thật kỹ kẽ chân tóc sau gáy bên trái lộ ra một chấm kim siêu mảnh còn rỉ chấm máu bầm rất nhỏ. Dựa theo thân nhiệt và độ cứng hàm, nạn nhân ngừng thở trong khoảng 22:22–22:28 (khoảng 10 phút trước khi đèn hành lang sáng lại lúc 22:35).",
+              loc2: "Xét nghiệm nhanh dịch dạ dày và cốc trà gừng còn phân nửa: nạn nhân chỉ uống đúng 1 viên thuốc ngủ liều bình thường từ khoảng 21:15, hoàn toàn không có dấu hiệu quá liều thuốc ngủ hay sốc thuốc huyết áp.",
+              loc3: "Lọ thuốc huyết áp Thảo mang tới còn nguyên thành phần chuẩn, không hề bị tráo độc. Dù mùi hoa huệ trắng nồng đến choáng váng, ghé sát cổ áo nạn nhân và khu vực lavabo nhà tắm vẫn thoảng nhẹ mùi cồn sát trùng 70 độ bay hơi chưa hết.",
+              loc4: "Kiểm tra phần cặn còn bám trong mảnh ống thủy tinh không nhãn ở hộc rác: dương tính với chất giãn cơ nhóm Rocuronium — chỉ cần tiêm một liều nhỏ sẽ gây liệt cơ hô hấp và ngừng thở êm ái sau 60–90 giây.",
+              loc5: "Quan sát nhanh bàn tay 4 nghi phạm dưới ánh đèn: tay Hiếu dính vết băng keo đen; kẽ móng tay ông Sáng bám chút tro vàng mã khô; tay Thảo dính vệt mực bi; riêng đầu ngón cái và ngón trỏ tay phải của Mai có một đường hằn đỏ mảnh ngang thịt như vừa kéo căng sợi dây rất nhỏ, kèm mùi kem dưỡng đậm bất thường."
             }
           },
           profiler: {
             badge: "CÁN BỘ THẨM VẤN",
             title: "Thẩm vấn lời khai & đối chiếu ngoại phạm",
-            brief: "Bạn phụ trách khai thác mâu thuẫn lời khai, kiểm chứng ngoại phạm từng người và đào sâu động cơ.",
-            secret: "Sếp cấp trên dặn riêng bạn: vụ án 4 năm trước của con gái ông Sáng từng có nhiều khuất tất, nhưng đừng để lòng thương hại hay định kiến làm lệch hướng điều tra!",
+            brief: "Bạn phụ trách khai thác mâu thuẫn trong lời kể của 4 người — ai ở tầng 4 đêm nay cũng đang giấu một điều gì đó.",
+            secret: "Đừng vội kết tội ngay người đầu tiên bạn bắt gặp nói dối! Hãy đối chiếu xem lời nói dối của họ rơi vào phút nào so với khung giờ nạn nhân ngừng thở.",
             clues: {
-              loc1: "Bà cụ phòng 403 khó ngủ kể rõ: lúc hành lang tắt điện khoảng 22:18, bà nghe tiếng dép nhựa nhẹ lướt từ phía cửa phòng 402 sang gõ khẽ cửa phòng 404, rồi giọng nữ nhỏ nhẹ xin vào đưa cốc trà gừng.",
-              loc2: "Hiếu cúi đầu thừa nhận lúc 22:10 vì tức giận chuyện bị dọa đuổi nên đã lén lên kéo cầu dao tắt đèn hành lang tầng 4 trả đũa rồi chạy ngay về phòng 304; đến 22:35 thấy bất an mới lên bật lại. Anh hàng xóm phòng 303 xác nhận nghe rõ Hiếu gọi video cãi nhau với chủ nợ trong phòng 304 suốt từ 22:15 đến 22:31!",
-              loc3: "Khi hỏi về bó hoa huệ trắng, Mai lập tức khẳng định cả tối mình ngủ say trong phòng 402 từ 21:30 và nói bóng gió 'hôm nay là ngày giỗ con gái ông Sáng, chỉ ông ấy mới cắm hoa huệ'. Thế nhưng chị bán hoa đầu ngõ xác nhận chính Mai đã tới mua bó hoa huệ trắng lớn nhất sạp lúc 18:30!",
-              loc4: "Bà hàng xóm phòng 403 nhắc lại thói quen của bà Hòa: 'Bà ấy hay lẩm bẩm chữ số cuối mật mã hộp thiếc luôn là số năm chồng bà ấy mất — đúng " + p4 + " năm rồi'. Ngoài ra bác bảo vệ sân chung khẳng định ông Sáng ngồi đốt vàng mã cho con gái dưới lò hóa vàng suốt từ 22:15 tới 22:32.",
-              loc5: "Thảo khóc nức nở thú nhận có cãi nhau chuyện di chúc và bỏ đi lúc 20:55, sau đó ra siêu thị mini cách khu tập thể 3 km mua đồ rồi về nhà bạn. Quyển sổ nháp của bà Hòa bị xé trang cuối nhưng soi nghiêng vẫn hằn nét chữ: 'Con Mai 402 tuồn thuốc cấm của phòng khám ra ngoài, sáng mai nộp đơn công an.'"
+              loc1: "Bà cụ phòng 403 khó ngủ kể rõ: trong lúc hành lang tối om khoảng 22:18, bà nghe tiếng dép nhựa mềm lướt rất khẽ từ phía phòng 402 sang gõ nhẹ cửa 404, kèm giọng nữ nhỏ nhẹ xin vào mang cốc trà gừng nóng nói chuyện. Khoảng 7–8 phút sau, bà nghe tiếng vòi nước trong 404 xả rất ngắn rồi im bặt.",
+              loc2: "Hiếu ban đầu chối đây đẩy chuyện mất điện, nhưng khi bị gặng hỏi dấu vân tay mới trên tủ điện cậu mới cúi đầu thú nhận: vì quá tức vụ bị dọa cắt điện nên lúc 22:10 cậu lén lên kéo cầu dao tắt đèn hành lang trả đũa rồi chạy vội về phòng 304, tới 22:35 thấy bất an mới lên bật lại. Anh hàng xóm phòng 303 xác nhận nghe rõ Hiếu gọi video cãi nhau ầm ĩ với chủ nợ trong phòng 304 suốt từ 22:14 đến 22:31.",
+              loc3: "Mai khẳng định cả tối mình tan ca sớm lúc 20:00, về phòng 402 uống thuốc cảm rồi ngủ say một mạch từ 21:30, đồng thời nói bóng gió 'hôm nay giỗ con gái ông Sáng, chỉ ông ấy mới mua hoa huệ trắng'. Thế nhưng chị bán hoa đầu ngõ nhớ rất rõ: ông Sáng chỉ mua 1 bó nhỏ 5 cành, còn bó hoa huệ lớn nhất sạp lại được một phụ nữ đeo khẩu trang kín, mặc áo mưa mỏng màu xanh nhạt và thoảng mùi cồn sát trùng trả tiền mặt mua lúc 18:35.",
+              loc4: "Ông Sáng ban đầu khai mình xuống sân đốt vàng mã từ 22:05, nhưng khi đối chất với bác bảo vệ ông mới nghẹn giọng thú nhận: lúc 22:11 thấy hành lang tắt điện, ông bực tức lên nhét tấm ảnh con gái qua khe cửa 404 để dằn mặt bà Hòa rồi quay xuống ngay. Bác bảo vệ sân chung xác nhận từ đúng 22:16 đến 22:34 ông Sáng ngồi bất động bên lò hóa vàng dưới sân không rời nửa bước.",
+              loc5: "Thảo ban đầu giấu chuyện mình quay lại cầu thang lúc 21:05 để nghe lỏm xem dì có gọi luật sư hủy di chúc không, sợ bị nghi nên tắt máy đi lang thang. Sau khi bị gặng hỏi, cô móc từ túi áo khoác ra hóa đơn mua đồ ăn đêm tại cửa hàng tiện lợi cách khu tập thể 3 km in đúng mốc 22:24."
             }
           },
           cyber: {
             badge: "KỸ THUẬT VIÊN PHÁP CHỨNG SỐ",
             title: "Dữ liệu thiết bị & camera khu tập thể",
-            brief: "Bạn phụ trách trích xuất vòng đeo tay sức khỏe, camera cổng, lịch sử giao dịch và bản sao lưu điện thoại.",
-            secret: "Hồi tháng trước bạn từng mua nhờ Mai một hộp thuốc giảm đau không kê đơn — tuyệt đối giữ kín chuyện cá nhân này để không bị loại khỏi tổ điều tra!",
+            brief: "Bạn phụ trách đối chiếu vòng đeo tay sức khỏe, camera cổng sân, bộ phát Wi-Fi và nhật ký cuộc gọi.",
+            secret: "Các mốc phút lạnh tanh trên thiết bị sẽ lọc sạch mọi lời khai gian — hãy đặt mốc tử vong của bạn cạnh mốc hoạt động Wi-Fi và camera cổng.",
             clues: {
-              loc1: "Vòng đeo tay đo nhịp tim trên cổ tay trái bà Hòa ghi nhận nhịp tim tụt đột ngột do ngưng thở và mất tín hiệu vĩnh viễn vào đúng 22:25 (trước lúc đèn hành lang sáng lại 22:35 đúng 10 phút).",
-              loc2: "Nhật ký cuộc gọi trên máy Hiếu khớp hoàn toàn với lời khai nhân chứng 303: cuộc gọi video kéo dài liên tục từ 22:14 đến 22:31, âm thanh nền yên tĩnh trong phòng kín tầng 3.",
-              loc3: "Camera siêu thị mini và lịch sử thanh toán ví điện tử của Thảo xác nhận cô đứng tính tiền cách khu tập thể 3 km vào đúng 22:23 — ngoại phạm hoàn toàn tại thời điểm án mạng!",
-              loc4: "Camera cổng sân chung tầng 1 ghi hình rõ nét ông Sáng ngồi bên lò hóa vàng đốt vàng mã cho con gái liên tục từ 22:15 đến 22:32. Trong khi đó, dữ liệu bộ phát Wi-Fi phòng 402 cho thấy điện thoại Mai mở khóa màn hình và tìm kiếm từ khóa 'cách buộc nút thòng lọng rút trơn bằng chỉ cước' lúc 21:40!",
-              loc5: "Ghi chú khóa vân tay trên điện thoại bà Hòa lưu công thức mở hộp thiếc: '2 số mặt sau khung ảnh + số dán đáy bình gốm + số năm giỗ ông nhà'."
+              loc1: "Vòng đeo tay đo sức khỏe trên cổ tay trái bà Hòa ghi nhận nhịp tim ổn định tới 22:23, đột ngột tụt mạnh kèm ngưng thở lúc 22:24 và mất nhịp hoàn toàn vào đúng 22:25.",
+              loc2: "Nhật ký cuộc gọi trên điện thoại Hiếu khớp tuyệt đối với nhân chứng 303: cuộc gọi video kéo dài liên tục trong phòng 304 từ 22:14 đến 22:31. Trong khi đó, camera cửa hàng tiện lợi cách khu tập thể 3 km ghi rõ hình Thảo đứng chờ tính tiền lúc 22:24.",
+              loc3: "Lịch sử định vị và camera cổng sân chung xác nhận từ 20:55 đến 23:30 Thảo không hề quay lại tòa nhà sau khi đi bộ ra ngõ lúc 21:18.",
+              loc4: "Camera cổng sân chung tầng 1 ghi rõ ông Sáng bước xuống sân cầm xô hóa vàng lúc 22:16 và ngồi liên tục cạnh lò đốt vàng mã tới 22:34. Ngược lại, nhật ký bộ phát Wi-Fi phòng 402 cho thấy điện thoại Mai KHÔNG hề ngủ yên từ 21:30: thiết bị mở sáng màn hình truy cập mạng lúc 22:08 và vừa mở lại lúc 22:29 (chỉ 4 phút sau thời điểm nạn nhân ngừng thở).",
+              loc5: "Bản sao lưu đám mây điện thoại bà Hòa lưu 4 bức ảnh chụp lén qua lỗ nhòm cửa vào 01:00 sáng các đêm trước: một bóng người mảnh khảnh xách hộp giữ lạnh thuốc y tế không nhãn bước vào phòng 402, đính kèm thư nháp hẹn gửi Thanh tra Y tế lúc 07:00 sáng mai."
             }
           }
         }
       };
     }
 
-    // NHÁNH B: ÔNG SÁNG (THỢ SỬA KHÓA 401) — ÉP KHĂN ƯỚT LÀM NGẠT + CHÌA ĐÁNH LẬU
+    // NHÁNH B: ÔNG SÁNG (THỢ SỬA KHÓA 401) — ÉP KHĂN ƯỚT LÀM NGẠT + KHÓA BẰNG CHÌA LẬU — TRẢ THÙ
     return {
       ...base,
-      code1,
-      code2: "2215",
       solution: { suspect: "Sang", method: "Suffocate", motive: "Revenge" },
-      twistText: "Một mảnh giấy cũ rơi ra từ khe hở tủ điện hành lang tầng 4: đó là biên nhận tiệm cầm đồ cách đây 4 năm đứng tên chính bà Hòa cho chiếc nhẫn vàng mà bà từng vu oan con gái ông Sáng ăn cắp! Cùng lúc, công an phường báo có mùi khói hương mới đốt bốc lên từ chiếc thùng sắt dưới sân muộn hơn lời khai ban đầu. Cả đội được cộng thêm +1 lượt khám nghiệm.",
-      lock1Unlocked: `Mở được hộp thiếc (mã ${code1})! Bên trong có 2 tài liệu rùng mình: (1) Đơn tố cáo Hiếu nợ tiền phòng và ghi chú nghi Mai mang thuốc lạ; (2) Lá thư sám hối viết dở chưa từng gửi của bà Hòa thừa nhận 4 năm trước bà đã tự giấu chiếc nhẫn vàng mang đi cầm cố rồi vu oan cho con gái <strong>ông Sáng</strong> để quỵt tiền đặt cọc, đẩy cô bé vào tù rồi chết bệnh. Kèm theo là <strong>máy ghi âm nhỏ khóa mật khẩu 4 số</strong>: <em>"Mật khẩu = Giờ:Phút (HHMM) chính xác lúc bà Hòa ngừng thở."</em>`,
-      lock2Title: "Máy ghi âm giấu dưới đáy hộp thiếc (HHMM)",
-      lock2Prompt: "Suy luận đúng mốc giờ:phút (4 chữ số liền nhau) nạn nhân tử vong từ mốc đèn hành lang tắt (22:10) và kết quả pháp y:",
-      lock2Unlocked: "Giải mã băng ghi âm (22:15)! Giữa tiếng mưa lộp bộp ngoài ban công vang lên tiếng chìa khóa xoay ổ sắt khô khốc, rồi giọng khàn đặc đến lạnh xương sống của <strong>ông Sáng</strong>: <em>'Đêm nay tròn 4 năm con bé chết tức tưởi trong trại... tôi cắm hoa huệ trắng cho bà nhìn mặt nó lần cuối!'</em> — tiếp theo là tiếng giằng co bị bịt chặt miệng mũi nghẹn ứ và tiếng ghế gỗ cào mạnh xuống sàn gạch lúc 22:15!",
-      fullTruth: "<strong>Ông Sáng (Thợ sửa khóa phòng 401)</strong> là hung thủ. 4 năm trước, bà Hòa tự giấu nhẫn vàng rồi vu oan con gái ông trộm cắp khiến cô bé uất ức chết bệnh trong tù. Đúng ngày giỗ lần thứ 4 của con gái, biết bà Hòa luôn uống thuốc ngủ lúc 21:15 và chỉ khóa ổ khóa chết hai mặt chìa (không cài chốt gạt ngang), lúc 22:10 ông Sáng đeo găng tay kéo sập cầu dao hành lang tầng 4 để tạo bóng tối (khiến Hiếu bị nghi khi lên sửa lúc 22:35). Lúc 22:12, ông dùng chìa khóa đánh lậu mở cửa phòng 404, đặt hoa huệ loài con gái thích, rồi lúc <strong>22:15</strong> ép chiếc khăn tắm ướt chặt lên mũi miệng nạn nhân đang lơ mơ thuốc ngủ cho tới khi ngạt thở. Xong việc, ông rải lọ thuốc ngủ giả đột tử, xả vội khăn trong nhà tắm làm rò nước, khóa trái cửa từ ngoài bằng chìa lậu rồi mới xuống sân đốt vàng mã lúc 22:22 để tạo ngoại phạm.",
+      fullTruth: "<strong>Ông Sáng (Thợ sửa khóa phòng 401)</strong> là hung thủ — đúng ngày giỗ lần thứ 4 của con gái, ông gạt cầu dao tắt đèn tầng 4 lúc 22:10, dùng <strong>chìa khóa đánh lậu</strong> mở cửa phòng 404, <strong>ép khăn bông ướt bịt mũi miệng</strong> bà Hòa lúc <strong>22:15</strong> khi nạn nhân lơ mơ thuốc ngủ rồi khóa trái cửa từ bên ngoài; động cơ là <strong>trả thù chuyện bà Hòa tự giấu nhẫn vàng vu oan khiến con gái ông chết bệnh trong tù</strong>.",
+      deductionSteps: [
+        "Loại trừ tiêm giãn cơ (Inject) &amp; Mai (nghi phạm thế thân #1): Toàn thân nạn nhân (kể cả kẽ chân tóc sau gáy) không hề có vết kim tiêm; chốt gạt ngang bên trong đang mở và ô thông gió phủ bụi dày nguyên vẹn — bác bỏ giả thuyết kéo chốt bằng chỉ. Vỏ ống thủy tinh trong hộc rác là bẫy nhiễu (chỉ là Vitamin B12 vô hại mà Mai lén ném lúc 22:24 vì sợ bị soi), đồng thời Mai mới tan ca phòng khám lúc 21:55 và còn dừng ăn đêm lúc 22:14 — chưa kịp về tới tầng 4 vào lúc án mạng xảy ra!",
+        "Loại trừ quá liều thuốc (Overdose) &amp; Thảo (nghi phạm thế thân #2): Lọ thuốc huyết áp sạch, dạ dày chỉ có 1 viên thuốc ngủ uống từ 21:15; hóa đơn/camera cửa hàng cách đó 3 km lúc 22:14 minh oan cho Thảo.",
+        "Loại trừ Hiếu (nghi phạm thế thân #3): Hiếu ban đầu giấu chuyện thấy hành lang tắt điện từ 22:20 nhưng cố tình lờ đi 15 phút vì hậm hực — song từ 22:02 đến 22:30 anh ta gọi video cãi nhau liên tục trong phòng 304 (phòng 303 làm chứng + khớp nhật ký cuộc gọi), và vệt mạt đồng vàng trên cầu dao không khớp bàn tay dính băng keo đen của Hiếu.",
+        "Khẳng định thủ pháp (Suffocate + chìa lậu): Kết mạc hai mắt dày đặc chấm xuất huyết Tardieu + mặt trong môi trên bầm ép vào răng + hai vệt cào chân ghế trên sàn + sợi bông thô màu xám sẫm mắc kẽ móng tay và cánh mũi nạn nhân. Cửa sắt bị khóa 2 vòng từ ngoài bằng ổ khóa chết hai mặt chìa với nhiều hạt mạt đồng vàng mới toanh rơi xuống bậc cửa!",
+        "Bắt lỗi ông Sáng (chuỗi 4 chi tiết nhỏ giao nhau): (1) Ông Sáng khai xuống sân đốt vàng mã từ 22:05 đến 22:30 — nhưng bác bảo vệ và camera cổng đều xác nhận mãi tới 22:22 ông mới xách xô từ cầu thang xuống, tức ông hoàn toàn trống ngoại phạm đúng mốc 22:10–22:17; (2) Trong thùng đồ nghề phòng 401 có cây dũa khóa dính đầy mạt đồng vàng mới trùng khớp hạt mạt ở ổ khóa 404 và lẫy cầu dao; (3) Trên dây phơi ban công 401 có chiếc khăn bông thô màu xám sẫm mới vắt còn nhỏ nước trùng sợi bông ở móng tay nạn nhân; (4) Mu bàn tay trái ông có vết móng tay cào nông mới chưa đầy 2 tiếng giấu dưới băng dán cá nhân.",
+        "Chốt động cơ thật: Biên nhận tiệm cầm đồ 4 năm trước đứng tên chính bà Hòa cho chiếc nhẫn vàng cùng lá thư sám hối viết dở trong ngăn bàn xác nhận bà từng tự giấu vàng vu oan cho con gái ông Sáng — trùng đúng ngày giỗ lần thứ 4 và loài hoa huệ trắng con gái ông thích."
+      ],
       roles: {
         detective: {
           badge: "ĐIỀU TRA VIÊN HIỆN TRƯỜNG",
           title: "Khám nghiệm dấu vết & cơ chế phòng kín",
-          brief: "Bạn phụ trách kiểm tra ổ khóa, chốt gạt, ô thông gió, hộp cầu dao và vật chứng tại các phòng tầng 4.",
-          secret: "Tháng trước ông Sáng từng nhiệt tình sửa miễn phí ổ khóa kẹt cho văn phòng bạn — đừng để vẻ ngoài trầm lặng hiền lành của ông ấy khiến bạn bỏ qua dấu vết cơ khí!",
+          brief: "Bạn phụ trách kiểm tra ổ khóa, chốt gạt, ô thông gió, hộp cầu dao và vật chứng quanh tầng 4.",
+          secret: "Trong khu tập thể cũ này có rất nhiều bẫy nhiễu (ống thuốc ở hộc rác, lọ thuốc trên bàn, vân tay trên tủ điện) — hãy nhìn thẳng vào cơ chế khóa cửa trước tiên.",
           clues: {
-            loc1: "Chân ghế mây để lại hai vệt cào ngắn mới tinh trên nền gạch như nạn nhân từng giãy nhẹ hai chân. Vòi nước nhà tắm cũ bị rỉ sét chưa vặn chặt hết cỡ nên nước nhỏ giọt hơn một tiếng rồi tràn ra cửa. Mặt sau khung ảnh cạnh ghế có dòng bút chì mờ của bà Hòa: '2 số đầu mật mã hộp thiếc là mã sổ tiết kiệm cũ: " + p12 + "' (tránh nhầm 404).",
-            loc2: "Chi tiết lật tẩy phòng kín: CHỐT GẠT NGANG BÊN TRONG hoàn toàn đang mở, và mép gỗ ô thông gió sát trần phủ lớp bụi dày nguyên vẹn — tuyệt đối không có chuyện luồn dây kéo chốt! Thứ khóa chặt cửa sắt là ổ khóa chết hai mặt chìa xoay đủ hai vòng: soi đèn pin vào khe khóa thấy nhiều hạt mạt đồng vàng óng mới toanh rơi xuống bậc cửa — dấu hiệu chắc chắn vừa có người dùng chìa mới đánh lậu để mở và khóa từ bên ngoài! Trên hộp cầu dao tầng 4 có vân tay của Hiếu lẫn một vệt bụi mạt đồng rất mảnh.",
-            loc3: "Trên mặt bàn gỗ quanh bình hoa huệ có vệt nước ẩm thấm rộng bất thường và vài sợi bông xơ màu xám mắc ở mép tựa lưng chiếc ghế mây.",
-            loc4: "Trong hộc rác tầng 4 có một ống thủy tinh vitamin B12 vỡ của Mai từ hôm trước. Tuy nhiên, mở thùng đồ nghề đặt ở hiên phòng 401 của ông Sáng, bạn rợn người thấy một chiếc khăn tắm bông màu xám vẫn còn ẩm ướt nặng trĩu và một cây dũa chìa khóa dính đầy mạt đồng vàng mới!",
-            loc5: "Trên bàn làm việc có lá giấy nhắc nợ của Hiếu và lời nhắn giận dữ của Thảo để lại lúc 20:50 trước khi bỏ về."
+            loc1: "Hai chân trước chiếc ghế mây để lại vệt cào ngắn mới tinh dài khoảng 4 cm trên nền gạch như nạn nhân từng giãy mạnh. Vòi nước nhà tắm cũ bị rỉ sét, khóa chưa hết vòng nên nước rỉ liên tục hơn một tiếng trước rồi tràn ra khe cửa sắt.",
+            loc2: "Chi tiết lật tẩy phòng kín: CHỐT GẠT NGANG BÊN TRONG hoàn toàn đang mở, và lớp bụi dày trên mép gỗ ô thông gió sát trần còn nguyên vẹn 100% — không hề có chuyện luồn dây kéo chốt! Thứ khóa chặt cửa sắt là ổ khóa chết hai mặt chìa xoay đủ 2 vòng: soi đèn pin vào khe khóa và bậc cửa thấy nhiều hạt mạt đồng vàng óng rất mới (dấu hiệu vừa có chìa mới dũa mở và khóa từ bên ngoài). Trên lẫy hộp cầu dao tầng 4 ngoài vân tay của Hiếu còn dính một vệt bụi mạt đồng vàng cực mảnh.",
+            loc3: "Mặt bàn quanh bình hoa huệ trắng có một vệt nước ẩm thấm rộng bất thường. Mắc vào thanh mây sau lưng ghế là vài sợi bông thô màu xám sẫm. Lọ thuốc ngủ 10 viên còn 6 viên (vỏ hộp mua từ 5 ngày trước).",
+            loc4: "Trong hộc rác hành lang tầng 4 có một vỏ ống thủy tinh y tế vỡ gói trong giấy ăn và 1 mẩu rách bao găng tay. Mở thùng đồ nghề đặt ở hiên phòng 401 thấy một cây dũa chìa khóa còn bám đầy hạt mạt đồng vàng rất mới; ngước nhìn dây phơi ngoài ban công phòng 401 thấy một chiếc khăn bông thô màu xám sẫm mới vắt còn nhỏ nước tong tỏng giữa đêm mưa lạnh.",
+            loc5: "Trong ngăn bàn làm việc tầng 4, kẹp sau sổ thu tiền nhà là một tờ biên nhận tiệm cầm đồ đã ố vàng cách đây đúng 4 năm mang tên bà Hòa cho một chiếc nhẫn vàng 2 chỉ, kèm trang giấy viết dở chưa gửi: 'Nếu mai đi chùa giải hạn, có lẽ tôi phải thú thật chuyện chiếc nhẫn năm xưa...'. Giấy nhắc nợ của Hiếu chỉ là khoản nhỏ chưa đến hạn đuổi."
           }
         },
         forensic: {
           badge: "BÁC SĨ PHÁP Y",
           title: "Giám định tử thi & độc chất học",
-          brief: "Bạn phụ trách xác định nguyên nhân tử vong thật sự, dấu vết sinh học và tính chính xác thời điểm ngừng thở.",
-          secret: "CẢNH BÁO: Hộc rác tầng 4 có ống thủy tinh y tế rất dễ đánh lừa sang án đầu độc tiêm chích — hãy chỉ tin vào kết quả khám trực tiếp trên tử thi!",
+          brief: "Bạn phụ trách xác định nguyên nhân tử vong thật sự, dấu vết sinh học và khung giờ ngừng thở.",
+          secret: "Đừng để vỏ ống thủy tinh trong hộc rác dẫn hướng sang án tiêm độc — cơ thể nạn nhân mới là bằng chứng không bao giờ nói dối.",
           clues: {
-            loc1: "Kết luận đanh thép: Toàn thân nạn nhân (kể cả kẽ chân tóc sau gáy) HOÀN TOÀN KHÔNG có vết kim tiêm hay thương tích đánh đập! Ngược lại, kết mạc hai mắt dày đặc các chấm xuất huyết đỏ li ti (dấu hiệu Tardieu), mặt trong môi trên có vết bầm ép chặt vào hàm răng — bằng chứng kinh điển của tử vong do NGẠT THỞ CƠ HỌC (bị ép vật mềm bịt kín mũi miệng)! Dựa vào thân nhiệt và độ cứng cơ, nạn nhân ngừng thở SAU lúc đèn hành lang tắt (22:10) đúng 5 phút!",
-            loc2: "Dịch dạ dày chỉ ghi nhận đúng 1 viên thuốc ngủ liều nhẹ uống từ khoảng 21:15 khiến nạn nhân rơi vào trạng thái lơ mơ mất sức chống cự — hoàn toàn không bị quá liều thuốc ngủ hay trúng độc.",
-            loc3: "Không hề ngửi thấy mùi cồn sát trùng quanh nạn nhân hay cốc trà. Trong kẽ móng tay phải và lỗ mũi bà Hòa mắc lại vài sợi bông màu xám trùng chất liệu khăn tắm rẻ tiền. Lọ thuốc huyết áp Thảo mang tới hoàn toàn sạch. Lật đáy bình gốm cũ của bà Hòa thấy băng keo ghi: 'Chữ số thứ 3 hộp thiếc: " + p3 + "'.",
-            loc4: "Chiếc khăn tắm xám ẩm ướt trong thùng đồ nghề phòng 401 ám mùi dầu gội bồ kết y hệt mùi tóc bà Hòa và dính một sợi tóc bạc dài gần 20cm! Còn vỏ ống thủy tinh vỡ ở hộc rác chỉ là vitamin B12 vô hại.",
-            loc5: "Kiểm tra mu bàn tay ông Sáng phát hiện một vết móng tay cào nông dài 1,5 cm mới rỉ máu, được ông che vội bằng miếng băng dán cá nhân."
+            loc1: "Toàn thân nạn nhân (kể cả kẽ chân tóc sau gáy) HOÀN TOÀN KHÔNG có vết kim tiêm hay thương tích đánh đập. Ngược lại, kết mạc hai mắt dày đặc chấm xuất huyết đỏ li ti (dấu hiệu Tardieu), mặt trong môi trên có vết bầm ép chặt vào hàm răng — bằng chứng kinh điển của tử vong do NGẠT THỞ CƠ HỌC bằng vật mềm ép kín mũi miệng! Dựa vào thân nhiệt và độ cứng cơ, nạn nhân ngừng thở trong khoảng 22:13–22:17 (chỉ khoảng 5 phút sau khi đèn hành lang tắt lúc 22:10).",
+            loc2: "Xét nghiệm nhanh dịch dạ dày và cốc trà gừng: nạn nhân chỉ uống đúng 1 viên thuốc ngủ liều thường lúc 21:15 khiến cơ thể lơ mơ mất sức chống cự — hoàn toàn không bị quá liều thuốc ngủ hay trúng độc.",
+            loc3: "Lọ thuốc huyết áp Thảo mang tới hoàn toàn sạch, không có mùi cồn sát trùng quanh nạn nhân hay nhà tắm. Soi kính lúp kẽ móng tay phải và mép lỗ mũi bà Hòa phát hiện vài sợi bông thô màu xám sẫm lẫn độ ẩm nhẹ.",
+            loc4: "Kiểm tra nhanh phần cặn trong vỏ ống thủy tinh vỡ tìm thấy ở hộc rác hành lang: chỉ là dung dịch Vitamin B12 thông thường (dùng bổ trợ đau thần kinh tọa), hoàn toàn không có độc chất hay thuốc giãn cơ.",
+            loc5: "Quan sát nhanh bàn tay 4 nghi phạm: tay Hiếu dính vết băng keo đen sạch hoàn toàn mạt đồng; tay Mai và Thảo không có vết trầy; riêng mu bàn tay trái ông Sáng dán một miếng băng cá nhân mới — bóc nhẹ mép băng thấy vết móng tay cào nông dài 1,5 cm có vảy máu mới đông chưa quá 2 tiếng."
           }
         },
         profiler: {
           badge: "CÁN BỘ THẨM VẤN",
           title: "Thẩm vấn lời khai & đối chiếu ngoại phạm",
-          brief: "Bạn phụ trách khai thác mâu thuẫn lời khai, kiểm chứng ngoại phạm từng phút và lật mở động cơ.",
-          secret: "Phòng khám tư của Mai đang bị thanh tra nên cô ta trả lời rất ấp úng — đừng nhầm sự giấu giếm chuyện nghề nghiệp với tội giết người!",
+          brief: "Bạn phụ trách khai thác mâu thuẫn lời khai, kiểm chứng từng mốc phút và đào sâu động cơ thực sự.",
+          secret: "Nhiều người ở tầng 4 sẽ trả lời rất ấp úng vì những rắc rối riêng không liên quan đến án mạng — hãy kiểm tra thật kỹ ai là người nói dối về đúng khung giờ 22:10–22:20!",
           clues: {
-            loc1: "Bà cụ phòng 403 khai trong bóng tối sau khi đèn hành lang tắt vài phút (khoảng 22:15), bà nghe tiếng ghế gỗ cào nặng xuống sàn phòng 404 rồi im bặt — sau đó khoảng 2 phút có tiếng chìa khóa xoay lạch cạch rất nhanh ở cửa sắt.",
-            loc2: "Hiếu khẳng định mình không hề tắt đèn hành lang: từ 22:00 đến 22:30 cậu ta đang gọi video cãi nhau với chị gái trong phòng 304 (hàng xóm 303 làm chứng nghe rất rõ), tới 22:35 đi đổ rác thấy tầng 4 tối om mới tiện tay lên bật lại cầu dao.",
-            loc3: "Mai có chứng cứ ngoại phạm vững chắc: bác sĩ trưởng trực đêm tại phòng khám tư xác nhận Mai phải ở lại trực ca cấp cứu đột xuất từ 19:00 đến tận 23:05, tới 23:20 cô mới về tới phòng 402! Thảo cũng rời khu nhà từ 20:55 và có hóa đơn mua đồ cách đó 3 km lúc 22:14.",
-            loc4: "Bà hàng xóm 403 kể lại câu bà Hòa hay lẩm bẩm: 'Chữ số cuối mật mã hộp thiếc luôn là số năm chồng tôi đã mất — đúng " + p4 + " năm'. Đáng ngờ nhất là lời khai của ông Sáng: ông khẳng định xuống sân đốt vàng mã từ 22:05 đến 22:30, nhưng bác bảo vệ dưới sân lại nhớ rõ mãi tới sau 22:20 mới thấy ông Sáng lật đật xách xô xuống châm lửa!",
-            loc5: "Khi được hỏi về bó hoa huệ trắng trong phòng 404, bàn tay ông Sáng khẽ run lên; bà hàng xóm xác nhận loài hoa duy nhất con gái ông yêu thích lúc còn sống chính là hoa huệ trắng — và hôm nay đúng ngày giỗ lần thứ 4 của cô bé."
+            loc1: "Bà cụ phòng 403 kể rõ: chỉ khoảng 5 phút sau khi đèn hành lang vụt tắt (tầm 22:15), bà nghe tiếng ghế gỗ cào nặng xuống nền gạch phòng 404 rồi im bặt — khoảng 2 phút sau có tiếng chìa khóa sắt xoay hai vòng khô khốc ngay phía ngoài cửa.",
+            loc2: "Hiếu ban đầu lúng túng thừa nhận có nói dối một chi tiết: thực ra cậu đã thấy hành lang tầng 4 tối om từ lúc 22:20 qua ô thoáng cầu thang, nhưng vì còn hậm hực nên cố tình lờ đi 15 phút tới 22:35 mới lên bật lại. Anh hàng xóm 303 xác nhận nghe rõ Hiếu gọi video cãi nhau liên tục trong phòng 304 từ 22:02 đến 22:30.",
+            loc3: "Mai tỏ ra rất lúng túng khi bị hỏi về vỏ ống thủy tinh ở hộc rác, cuối cùng cô thú nhận mình có ra hành lang ném vỏ ống Vitamin B12 lúc 22:24 (sợ bà Hòa bắt bẻ chuyện tự tiêm vitamin ở nhà). Tuy nhiên bác sĩ trưởng ca trực xác nhận Mai mới tan ca phòng khám lúc 21:55, và chị chủ quán phở đầu phố nhớ rõ Mai còn ngồi ăn vội tới tận 22:16 mới về khu nhà. Thảo cũng có hóa đơn cửa hàng tiện lợi cách đó 3 km in lúc 22:14.",
+            loc4: "Điểm mâu thuẫn chí mạng thuộc về ông Sáng: ông khẳng định chắc nịch mình đã xuống sân chung đốt vàng mã từ 22:05 (trước khi mất điện) và ngồi đó tới 22:30. Thế nhưng bác bảo vệ dưới sân nhớ rất rõ: lúc 22:10–22:20 sân chung hoàn toàn vắng bóng người, mãi tới 22:22 mới thấy ông Sáng lật đật xách xô sắt từ cầu thang bước xuống châm lửa!",
+            loc5: "Khi giải thích vết cào trên mu bàn tay trái, ông Sáng bảo bị ổ khóa gỉ cào từ đầu giờ chiều. Lúc nghe nhắc tới bó hoa huệ trắng trong phòng 404, ánh mắt ông thoáng cứng đờ — bà hàng xóm 403 thì thầm hoa huệ trắng chính là loài hoa duy nhất con gái ông yêu thích lúc còn sống, và hôm nay đúng ngày giỗ lần thứ 4 của cô bé."
           }
         },
         cyber: {
           badge: "KỸ THUẬT VIÊN PHÁP CHỨNG SỐ",
           title: "Dữ liệu thiết bị & camera khu tập thể",
-          brief: "Bạn phụ trách đối chiếu vòng đeo tay sức khỏe, camera cổng, máy chấm công và lịch sử ví điện tử.",
-          secret: "Bạn lỡ làm mờ 30 giây đầu đoạn trích xuất camera cầu thang — hãy tận dụng triệt để camera cổng sân và vòng đeo tay để khóa chặt mốc thời gian!",
+          brief: "Bạn phụ trách đối chiếu vòng đeo tay sức khỏe, camera cổng, máy chấm công và lịch sử giao dịch.",
+          secret: "Đừng tin lời khai miệng về giờ giấc — hãy ghép thời điểm ngừng thở trên vòng tay sức khỏe với khung hình camera cổng sân chung.",
           clues: {
-            loc1: "Vòng đeo tay đo nhịp tim trên cổ tay trái bà Hòa ghi nhận nhịp tim loạn đột ngột kèm chỉ số oxy tụt sâu lúc 22:13 rồi ngừng đập vĩnh viễn vào đúng 22:15 (sau lúc đèn hành lang tắt 22:10 đúng 5 phút).",
-            loc2: "Dữ liệu chấm công vân tay tại phòng khám tư xác nhận Mai tan ca lúc 23:05; định vị GPS và camera siêu thị mini xác nhận Thảo ở cách khu tập thể 3 km vào đúng 22:14; nhật ký cuộc gọi video trên máy Hiếu chạy liên tục tại tầng 3 từ 22:00 đến 22:30.",
-            loc3: "Lịch sử giao dịch ví điện tử của ông Sáng có một khoản thanh toán tại sạp hoa đầu ngõ lúc 17:45 chiều nay: mua đúng 2 bó hoa huệ trắng (1 bó đặt bàn thờ phòng 401, 1 bó mang sang 404).",
-            loc4: "Camera cổng sân chung tầng 1 vạch trần hoàn toàn lời khai gian của ông Sáng: ông ta KHÔNG hề có mặt dưới sân lúc 22:15 — khung hình ghi rõ ông mới bước từ cầu thang xuống sân cầm xô hóa vàng vào lúc 22:22, vẻ mặt căng thẳng liên tục ngoái nhìn lên tầng 4!",
-            loc5: "Ghi chú khóa vân tay trên điện thoại bà Hòa lưu công thức mở hộp thiếc: '2 số mặt sau khung ảnh + số dán đáy bình gốm + số năm giỗ ông nhà'."
+            loc1: "Vòng đeo tay đo sức khỏe trên cổ tay trái bà Hòa ghi nhận nhịp tim loạn mạnh kèm chỉ số oxy tụt sâu từ 22:13 rồi ngừng đập vĩnh viễn vào đúng 22:15 (chỉ 5 phút sau khi đèn hành lang tắt lúc 22:10).",
+            loc2: "Dữ liệu chấm công phòng khám xác nhận Mai tan ca lúc 21:55 và lịch sử thanh toán quán phở cách khu tập thể 2 km ghi đúng 22:14; camera cửa hàng tiện lợi xác nhận Thảo cách hiện trường 3 km lúc 22:14; nhật ký cuộc gọi video của Hiếu chạy liên tục tại phòng 304 từ 22:02 đến 22:30.",
+            loc3: "Camera góc ngã tư gần sạp hoa đầu ngõ ghi hình lúc 17:45 chiều nay một người đàn ông lớn tuổi mặc áo khoác tối màu (dáng người khớp phòng 401) mua liền 2 bó hoa huệ trắng lớn mang về hướng khu tập thể.",
+            loc4: "Camera cổng sân chung tầng 1 vạch trần hoàn toàn lời khai của ông Sáng: suốt khung 22:05–22:21 không hề có ai đứng cạnh lò hóa vàng; mãi tới đúng 22:22 ông Sáng mới bước nhanh từ chân cầu thang ra sân cầm xô sắt, liên tục ngoái đầu nhìn lên phía tầng 4.",
+            loc5: "Trong mục ghi chú điện thoại bà Hòa có một đoạn tin nháp viết dang dở gửi tổ trưởng dân phố: 'Chuyện chiếc nhẫn vàng 4 năm trước tôi đã tìm lại được biên nhận cũ, định sáng mai gặp mặt nói chuyện rõ ràng một lần cho nhẹ lòng'."
           }
         }
       }
