@@ -123,4 +123,63 @@ window.CASE_BANK["case05"] = {
         "Loại trừ điện giật &amp; siết cổ: Tử thi không có chấm cháy điện, dây tiếp địa và cầu dao chống giật nguyên vẹn, máy đo điện không có cú chập nào lúc 23:10 hay 23:20. Cổ nạn nhân sạch bóng (loại siết cổ).",
         "Chốt hung khí miếng dán độc &amp; mốc chết (23:10): Đồng tử co nhỏ như đầu kim, môi tím ngắt, da sau gáy đỏ rộp bóng dầu nóng lẫn lớp gel lạ; dạ dày chỉ có nước lọc. Lõi miếng cao giấu 2 miếng dán thuốc phiện giảm đau cực mạnh bị rạch rìa. Đồng hồ sức khỏe dừng nhịp tim đúng <strong>23:10</strong> — sớm hơn 15 phút so với cú chớp đèn 23:25!",
         "Giải oan cho bà Lan (cái bẫy dược sĩ cực nặng): Dù bà Lan có bằng dược, giữ hộp thuốc dán thiếu 2 miếng và đứng ngoài cửa lúc 23:05, cảm biến cửa chứng minh phòng thu KHÔNG mở lúc 23:05; hơn nữa thuốc dán cần ít nhất 20–30 phút mới làm ngừng thở, còn lúc 23:05 giọng ông Sơn đã lè nhè đứt hơi (tim yếu dần từ 23:00). Quan trọng nhất: bà Lan đã lên taxi về lúc <strong>23:08</strong> nên không thể quay lại dàn dựng hiện trường lúc 23:22–23:25!",
-        "Loại trừ Minh &amp; Quang khỏi khung dàn dựng (23:22:30 → 23:25): Minh rời hầm từ 22:46 và ngồi cửa hàng tiện lợi suốt 22:52–23:35 (ông Sơn cũng đã ký chia 40% bản quyền cho Minh). Quang đúng là lẻn khỏi quầy bar lúc 23:19–23:2
+        "Loại trừ Minh &amp; Quang khỏi khung dàn dựng (23:22:30 → 23:25): Minh rời hầm từ 22:46 và ngồi cửa hàng tiện lợi suốt 22:52–23:35 (ông Sơn cũng đã ký chia 40% bản quyền cho Minh). Quang đúng là lẻn khỏi quầy bar lúc 23:19–23:22 để sửa sổ biển thủ, nhưng camera quầy bar ghi rõ anh đã quay lại đứng rót đồ lúc <strong>23:22:10</strong> — sớm hơn 20 giây trước khi cửa phòng thu bị mở lén lúc 23:22:30!",
+        "Khóa chết Hà bằng chuỗi 4 mảnh ghép chéo: (1) Sợi chỉ đỏ rượu trên cần gạt cầu dao 23:25 trùng váy của Hà (vì khăn đỏ rượu của bà Lan đã rời quán từ 23:08); (2) Cô khai vào nhà vệ sinh từ 23:21–23:27 nhưng cảm biến cửa nhà vệ sinh báo 0 lượt mở và điện thoại nằm im trên bàn trang điểm; (3) Chính tay Hà xoa dầu nóng dán cao lúc 22:45, máy sấy ở bàn hóa trang dính vệt keo nóng khớp cách kích độc; (4) Điện thoại có lệnh chuyển 6 triệu cho y tá cùng quê hôm qua, cùng USB clip khống chế trong hộp đàn."
+      ],
+      roles: {
+        detective: {
+          badge: "HIỆN TRƯỜNG",
+          title: "Khám nghiệm phòng kín & dấu dàn dựng",
+          brief: "Soi kỹ mạch điện, hướng nước đổ, hậu trường và hộp đàn piano.",
+          secret: "Cú chớp điện lúc 23:25 rất dễ khiến cả đội đuổi theo hướng sai — hãy kiểm tra nước đá đổ từ đâu.",
+          clues: {
+            loc1: "Chân micro và ổ cắm sạch nguyên, không có vết cháy xém; dây cáp bên ghế nằm lỏng. Lạ ở chỗ vũng nước và đá viên bắn văng theo hướng từ cửa phòng vào chân micro như bị ai hất mạnh. Khe cửa kẹp đơn ly hôn đã ký của bà Lan.",
+            loc2: "Tủ điện hành lang hoàn toàn nguyên vẹn: dây tiếp địa bắt chặt, cầu dao chống giật hoạt động bình thường. Riêng trên cần gạt cầu dao phụ (ngắt lúc 23:25) có vệt dầu bóng mờ và một sợi chỉ mảnh màu đỏ rượu.",
+            loc3: "Trong thùng rác chung hành lang hậu trường có vỏ cao dán thảo dược bị rạch mép và một vỉ giấy bạc thuốc dán giảm đau rỗng (đã lau sạch vân tay). Đầu vòi máy sấy trên bàn hóa trang dính một vệt keo trong lạ.",
+            loc4: "Chìa khóa phụ phòng thu treo hơi lệch mặt sau quầy bar (phục vụ có rời quầy khoảng 30 giây quanh 23:22). Sổ thu chi trong văn phòng bị sửa hụt 120 triệu, nét mực đen còn mới.",
+            loc5: "Hộp đàn piano giấu 3 thứ: (1) Hợp đồng ký hôm qua chia 40% bản quyền cho Minh (tối nay chỉ cãi vì chậm ứng); (2) USB đen chứa clip riêng quay lén Hà kèm hợp đồng trói buộc 5 năm; (3) Tờ ghi khoản hụt 120 triệu của Quang."
+          }
+        },
+        forensic: {
+          badge: "PHÁP Y",
+          title: "Khám nghiệm tử thi & độc chất",
+          brief: "Chốt nguyên nhân tử vong thật và kiểm tra tốc độ ngấm của chất độc.",
+          secret: "Coi chừng: kẻ mang sẵn thuốc độc trong người chưa chắc là kẻ đã dán nó lên cổ nạn nhân.",
+          clues: {
+            loc1: "Toàn thân nạn nhân không có vết cháy điện nào. Hai đồng tử co nhỏ như đầu kim, môi tím ngắt, da sau gáy dưới miếng dán đỏ rộp bóng dầu nóng lẫn lớp gel lạ — dấu hiệu ngừng thở vì thuốc giảm đau cực mạnh. Thân nhiệt đặt giờ chết quanh 23:08–23:12.",
+            loc2: "Vùng cổ nạn nhân sạch bóng, không có vết siết dây cáp. Soi tay 4 người: ngón cái Quang dính mực đen; tay Minh chai sần; tay Hà thoảng mùi dầu nóng, sơn móng đỏ rượu; bà Lan tay mộc.",
+            loc3: "Bóc tách miếng dán sau gáy: dưới lớp vải thảo dược giả kẹp 2 miếng dán thuốc phiện cực mạnh đã bị rạch rìa. Ngay cả khi sấy nóng và dán lên da xoa dầu nóng, thuốc vẫn cần 20–30 phút mới làm ngừng thở. Dạ dày chỉ có nước lọc.",
+            loc4: "Trong túi xách bà Lan có thẻ dược sĩ và hộp thuốc dán giảm đau cực mạnh kê cho mẹ bị bệnh nặng cách đây 7 ngày — hộp đã mở và thiếu đúng 2 miếng.",
+            loc5: "Móng tay nạn nhân không có dấu giằng co. Trên tờ bản thảo vò nhàu sát ổ điện có những giọt nước mới văng đè lên nét mực."
+          }
+        },
+        profiler: {
+          badge: "THẨM VẤN",
+          title: "Bắt mâu thuẫn lời khai",
+          brief: "So sánh thời điểm nạn nhân tắt thở với thời điểm hiện trường bị dựng lại.",
+          secret: "Một cái chết im lặng cho phép hung thủ đứng ngay giữa ánh đèn lúc nạn nhân ngừng thở.",
+          clues: {
+            loc1: "Bà Lan thừa nhận đứng ngoài cửa lúc 23:05 để nhét đơn ly hôn qua khe, rồi lên taxi rời quán. Bà nhớ giọng ông Sơn lúc đó rất khàn đục, thều thào đứt hơi 'để... yên...' rồi im bặt — bà tưởng chồng say rượu.",
+            loc2: "Minh tỏ ra cộc cằn và từ chối hợp tác lúc đầu vì bực chuyện bị mắng lúc 22:30. Khi bị ép đối chiếu, hắn mới đưa biên lai cửa hàng tiện lợi lúc 22:52; bạn hắn xác nhận cả hai ngồi đó tới 23:35.",
+            loc3: "Quang thú nhận lén rời quầy bar lúc 23:19–23:22 vào văn phòng sửa sổ biển thủ rồi quay lại quầy ngay. Phục vụ nhớ rõ lúc 22:45 Hà xoa dầu nóng và dán cao lên gáy ông Sơn; nhưng trước đó lúc 22:20 bà Lan cũng từng đi ngang lối hậu trường.",
+            loc4: "Hà mặc váy nhung đỏ rượu, khẳng định suốt giờ nghỉ (23:21–23:27) chỉ vào nhà vệ sinh nữ dặm phấn. Đêm nay bà Lan cũng quàng một chiếc khăn len màu đỏ rượu.",
+            loc5: "Nhân viên bar kể 2 hôm trước từng nghe ông Sơn dọa tung clip nếu Hà sang hãng đĩa khác; cô chỉ hạ giọng lạnh tanh: 'Đừng ép tôi đến đường cùng'."
+          }
+        },
+        cyber: {
+          badge: "KỸ THUẬT SỐ",
+          title: "Nhịp tim, cảm biến & camera",
+          brief: "Lần theo đúng từng giây ở cửa phòng thu, quầy bar và nhà vệ sinh.",
+          secret: "Đừng chỉ hỏi ai giết nạn nhân — hãy hỏi ai đã bước vào căn phòng có cái xác đã lạnh lúc 23:22.",
+          clues: {
+            loc1: "Đồng hồ trên tay ông Sơn báo nhịp tim yếu dần từ 23:00 rồi dừng hẳn đúng 23:10 (trước cú chớp đèn 15 phút). Máy đo điện phòng thu không hề có cú chập hay sụt áp nào — chỉ có 1 lần gạt cầu dao bằng tay lúc 23:25.",
+            loc2: "Wi-Fi tầng hầm và camera cổng xác nhận Minh rời quán từ 22:46, ngồi cửa hàng tiện lợi suốt 22:52–23:35. Camera cổng thấy bà Lan lên taxi rời hẳn khỏi quán lúc 23:08.",
+            loc3: "Cảm biến cửa phòng thu báo 0 lượt mở lúc 23:05, nhưng ghi nhận đúng 1 lần mở lén lúc 23:22:30 → 23:24:55 (ngay trước cú gạt cầu dao 23:25!). Camera quầy bar quay rõ Quang quay lại đứng quầy từ 23:22:10 liên tục tới 23:30.",
+            loc4: "Điện thoại Hà có một cuộc gọi 40 giây hôm qua tới số một y tá cùng quê và lệnh chuyển khoản 6 triệu không ghi nội dung.",
+            loc5: "Cảm biến cửa nhà vệ sinh nữ không ghi nhận bất kỳ lượt ra vào nào từ 23:20 đến 23:28; cùng khoảng giờ đó, cảm biến điện thoại Hà nằm im bất động trên bàn phòng hóa trang."
+          }
+        }
+      }
+    };
+  }
+};
