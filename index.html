@@ -306,7 +306,7 @@
   <!-- MÀN HÌNH 1: SẢNH CHỜ -->
   <div id="screenLobby">
     <div class="card">
-      <span class="badge badge-red mono">TRINH THÁM 3–4 NGƯỜI • BẢN 4.0 CONAN</span>
+      <span class="badge badge-red mono">TRINH THÁM 3–5 NGƯỜI • BẢN 4.0 CONAN</span>
       <h1 style="margin-top:8px;">HỒ SƠ ÁN MẠNG ĐÊM KHUYA</h1>
       <p class="muted">
         Đã <strong>gỡ bỏ toàn bộ khóa số &amp; spoil giữa trận</strong>, tự động <strong>xáo trộn thứ tự nghi phạm/hung khí/động cơ</strong> đồng bộ cho cả phòng, cân bằng lượt khám nghiệm để mọi mảnh ghép phải được <strong>ghép từ chi tiết nhỏ</strong> — và tiếp thêm đất diễn thật sự cho <strong>Kẻ Đồng Phạm</strong>!
@@ -341,7 +341,7 @@
 
       <label for="apSelect">Mức độ manh mối (Lượt khám nghiệm / người):</label>
       <select id="apSelect">
-        <option value="auto" selected>Tự cân bằng — 2 lượt (4 người) / 3 lượt (3 người) / 4 lượt (2 người)</option>
+        <option value="auto" selected>Tự cân bằng — 2 lượt (4–5 người) / 3 lượt (3 người) / 4 lượt (2 người)</option>
         <option value="2">Conan Hardcore — 2 lượt / người (Khó, nhiều khoảng mờ)</option>
         <option value="3">Tiêu chuẩn — 3 lượt / người (≈ 60% hồ sơ)</option>
         <option value="4">Mở rộng — 4 lượt / người (≈ 80% hồ sơ, dễ hơn)</option>
@@ -401,12 +401,12 @@
     <div class="card" style="text-align:center;">
       <span class="badge badge-gold mono">MÃ PHÒNG ĐIỀU TRA</span>
       <div id="displayRoomCode" class="mono" style="font-size:46px; font-weight:700; color:var(--gold); margin:6px 0;">----</div>
-      <p class="muted">Đọc mã 4 số này cho 2–3 người bạn nhập trên điện thoại của họ.</p>
+      <p class="muted">Đọc mã 4 số này cho 2–4 người bạn nhập trên điện thoại của họ (tối đa 5 người/phòng).</p>
       <p id="waitingConfigInfo" class="muted" style="color:#c8d2e6; margin-top:6px;"></p>
     </div>
 
     <div class="card">
-      <h3>Nhóm điều tra đã tập hợp (<span id="playerCount">1</span>/4):</h3>
+      <h3>Nhóm điều tra đã tập hợp (<span id="playerCount">1</span>/5):</h3>
       <ul id="playerList" style="font-size:15px;"></ul>
       <button id="btnStartGame" class="green hidden" onclick="startGame()">MỞ HỒ SƠ &amp; XÁO TRỘN NGẪU NHIÊN</button>
       <p id="waitingHint" class="muted" style="margin-top:8px;">Đang chờ Chủ phòng mở hồ sơ vụ án...</p>
@@ -441,7 +441,7 @@
     <!-- CẢNH BÁO ĐỒNG PHẠM HOẶC NỘI BỘ -->
     <div id="accompliceBanner" class="accomplice-box hidden"></div>
     <div id="innocentBanner" class="innocent-alert hidden">
-      <strong>CẢNH BÁO NỘI BỘ:</strong> Có <strong>1 Kẻ Đồng Phạm</strong> của hung thủ đang trà trộn trong nhóm! Người đó biết trước chân tướng, có thể ỉm đi chi tiết nhỏ hoặc lợi dụng bằng chứng nhiễu để dẫn hướng sang nghi phạm khác. Hãy đối chiếu lời kể chéo thật kỹ trước khi bỏ phiếu!
+      <strong>CẢNH BÁO NỘI BỘ:</strong> Có <strong>1 Kẻ Đồng Phạm</strong> của hung thủ đang trà trộn trong nhóm! Người đó biết trước chân tướng và được <strong>tự do lựa chọn cách hành động</strong> (ỉm chi tiết, tung hỏa mù, làm lệch thủ pháp/động cơ hoặc chia rẽ phiếu bầu) miễn sao cứu được hung thủ thoát tội. Hãy đối chiếu lời kể chéo thật kỹ trước khi bỏ phiếu!
     </div>
 
     <!-- Tóm tắt vụ án + Dòng thời gian + 3 ngăn phụ không làm giật trang -->
@@ -509,7 +509,7 @@
       <span class="badge badge-red">GIAI ĐOẠN PHÁN QUYẾT</span>
       <h2 style="margin-top:6px;">Bản kết luận điều tra cá nhân</h2>
       <p class="muted">
-        Mỗi người gửi phiếu kín. Nhóm phải đạt <strong>đa số quá bán</strong> (ít nhất 2/3 hoặc 3/4 phiếu đồng thuận). Hòa phiếu đồng nghĩa án treo!
+        Mỗi người gửi phiếu kín. Nhóm phải đạt <strong>đa số quá bán</strong> (2/3, 3/4 hoặc 3/5 phiếu đồng thuận). Hòa phiếu hoặc không đủ quá bán đồng nghĩa hung thủ thoát tội!
       </p>
 
       <label for="voteSuspect">1. Ai là hung thủ thực sự? (Đối chiếu đúng số #1–#4)</label>
@@ -1176,8 +1176,9 @@
       else if (!players.p2) slot = "p2";
       else if (!players.p3) slot = "p3";
       else if (!players.p4) slot = "p4";
+      else if (!players.p5) slot = "p5";
       else {
-        alert("Phòng đã đủ tối đa 4 người chơi!");
+        alert("Phòng đã đủ tối đa 5 người chơi!");
         return;
       }
       state.isSoloMode = false;
@@ -1196,7 +1197,7 @@
       if (!room || !room.players) return;
       const pKeys = Object.keys(room.players);
       if (pKeys.length < 2) {
-        alert("Cần ít nhất 2 người (khuyên dùng 3–4 người) để bắt đầu!");
+        alert("Cần ít nhất 2 người (khuyên dùng 3–5 người) để bắt đầu!");
         return;
       }
 
@@ -1224,10 +1225,15 @@
       const baseRoles = pKeys.length >= 4
         ? ["detective", "forensic", "profiler", "cyber"]
         : ["detective", "forensic", "profiler"];
-      const assigned = shuffle(baseRoles);
+      const rolePool = shuffle(baseRoles);
+      const expandedRoles = [];
+      for (let i = 0; i < pKeys.length; i++) {
+        expandedRoles.push(rolePool[i % rolePool.length]);
+      }
+      const assigned = shuffle(expandedRoles);
       const durationMs = (room.durationMin || 50) * 60 * 1000;
 
-      // Tự cân bằng tổng số manh mối cả đội luôn ở mức 8–9 mảnh dù 2, 3 hay 4 người
+      // Tự cân bằng tổng số manh mối cả đội luôn ở mức 8–10 mảnh dù 2, 3, 4 hay 5 người
       let maxAp = 2;
       if (room.apMode === "auto") {
         if (pKeys.length >= 4) maxAp = 2;
@@ -1258,7 +1264,7 @@
       };
 
       pKeys.forEach((k, idx) => {
-        updates[`players/${k}/role`] = assigned[idx % assigned.length];
+        updates[`players/${k}/role`] = assigned[idx];
         updates[`players/${k}/ap`] = maxAp;
         updates[`players/${k}/unlockedLocs`] = null;
         updates[`players/${k}/accomplicePeek`] = null;
@@ -1292,7 +1298,7 @@
         if (room.status === "waiting") {
           showScreen("screenWaiting");
           document.getElementById("displayRoomCode").textContent = code;
-          const accLabel = room.accompliceMode ? "Có 1 Kẻ Đồng Phạm (khi 3–4 người)" : "Hợp tác thuần túy";
+          const accLabel = room.accompliceMode ? "Có 1 Kẻ Đồng Phạm (khi 3–5 người)" : "Hợp tác thuần túy";
           const apLabel = room.apMode === "auto" ? "Tự cân bằng lượt" : `${room.apMode} lượt/người`;
           document.getElementById("waitingConfigInfo").textContent =
             `${accLabel} • ${apLabel} • ${room.durationMin || 50} phút`;
@@ -1315,8 +1321,10 @@
             document.getElementById("btnStartGame").classList.remove("hidden");
             document.getElementById("waitingHint").textContent =
               keys.length < 3
-                ? "Khuyên đợi đủ 3–4 người để bật chế độ Kẻ Đồng Phạm và chia mảnh ghép cân não nhất."
-                : "Đã đủ người! Bấm nút xanh phía trên để mở hồ sơ & xáo trộn thứ tự nghi phạm.";
+                ? "Khuyên đợi đủ 3–5 người để bật chế độ Kẻ Đồng Phạm và chia mảnh ghép cân não nhất."
+                : keys.length === 5
+                  ? "Đã đủ 5/5 người! Một chuyên môn ngẫu nhiên sẽ có 2 người cùng phụ trách. Bấm nút xanh để mở hồ sơ."
+                  : "Đã đủ người! Bấm nút xanh phía trên để mở hồ sơ & xáo trộn thứ tự nghi phạm.";
           }
           return;
         }
@@ -1489,11 +1497,6 @@
       const trueSuspect = caseData.suspects.find(s => s.id === caseData.solution.suspect);
       const trueMethod = caseData.methods.find(m => m.id === caseData.solution.method);
       const trueMotive = caseData.motives.find(m => m.id === caseData.solution.motive);
-      const decoys = caseData.suspects
-        .filter(s => s.id !== caseData.solution.suspect)
-        .map(s => `#${s.displayNum} ${s.name.split(" (")[0]}`)
-        .join(" • ");
-
       const frag = document.createDocumentFragment();
       const head = document.createElement("div");
       head.style.cssText = "font-weight:700; color:#ff6b78; margin-bottom:4px;";
@@ -1502,11 +1505,10 @@
 
       const info = document.createElement("div");
       info.innerHTML =
-        `• <strong>Bảo vệ hung thủ:</strong> #${trueSuspect ? trueSuspect.displayNum : "?"} ${trueSuspect ? trueSuspect.name : ""}<br/>` +
+        `• <strong>Mục tiêu duy nhất:</strong> Cứu hung thủ <strong>#${trueSuspect ? trueSuspect.displayNum : "?"} ${trueSuspect ? trueSuspect.name : ""}</strong> thoát tội — làm sai hung thủ, sai thủ pháp/động cơ, hoặc gây chia rẽ không đủ đa số quá bán đều tính là cứu thành công.<br/>` +
         `• <strong>Thủ pháp thật:</strong> ${trueMethod ? trueMethod.label : ""}<br/>` +
         `• <strong>Động cơ thật:</strong> ${trueMotive ? trueMotive.label : ""}<br/>` +
-        `• <strong>Mục tiêu đổ tội gợi ý:</strong> ${decoys}<br/>` +
-        `• <strong>Mẹo diễn:</strong> Chia sẻ thật những chi tiết vô hại, chỉ ỉm đi hoặc bẻ nhẹ đúng 1 chi tiết nối đến hung thủ để đẩy nhóm sang 1 nghi phạm có chứng cứ nhiễu khác!`;
+        `• <strong>Tự do lựa chọn:</strong> Không có nhiệm vụ đổ tội bắt buộc. Bạn được tự do quyết định cách hành động — chia sẻ thật phần lớn manh mối, ỉm chi tiết chốt, làm lệch thủ pháp/động cơ, gây tranh cãi hoặc bỏ phiếu chiến thuật (phiếu của bạn cũng tính vào đa số chung)!`;
       frag.appendChild(info);
 
       const togglePeekBtn = document.createElement("button");
@@ -1925,27 +1927,28 @@
 
       let badge = "", title = "", desc = "";
       if (!majSuspect) {
-        badge = "KẾT CỤC 5 / 5 • ÁN TREO";
+        badge = accMode ? "KẾT CỤC 5 / 5 • ĐỒNG PHẠM THẮNG (ÁN TREO)" : "KẾT CỤC 5 / 5 • ÁN TREO";
         title = "NỘI BỘ TAN RÃ TRONG ĐÊM TỐI";
         desc = accMode
-          ? "Sự hoài nghi xé nát đội điều tra khiến phiếu bầu không đạt đa số quá bán! Kẻ Đồng Phạm hoàn thành xuất sắc màn tung hỏa mù để hung thủ thoát tội."
+          ? "Phiếu bầu không đạt đa số quá bán khiến hồ sơ bị treo! Dù dùng cách nào, Kẻ Đồng Phạm đã hoàn thành mục tiêu cứu hung thủ thoát tội."
           : "Không đạt đa số quá bán để ra lệnh bắt giữ. Trong lúc hồ sơ bế tắc, hung thủ thật ung dung tiêu hủy dấu vết và rời khỏi hiện trường.";
       } else if (majSuspect !== sol.suspect) {
         const wrongName = findLabel(caseData.suspects, majSuspect, "name");
-        badge = accMode ? "KẾT CỤC 4 / 5 • ĐỒNG PHẠM ĐẠI THẮNG" : "KẾT CỤC 4 / 5 • OAN ÁN THẢM KHỐC";
+        badge = accMode ? "KẾT CỤC 4 / 5 • ĐỒNG PHẠM THẮNG (BẮT NHẦM)" : "KẾT CỤC 4 / 5 • OAN ÁN THẢM KHỐC";
         title = "BẮT NHẦM NGƯỜI VÔ TỘI";
         desc = `Cả đội đã đóng còng tay ${wrongName} trong tiếng kêu oan tuyệt vọng.` +
           (accMode
-            ? " Phía sau lưng nhóm, Kẻ Đồng Phạm khẽ nhếch môi — màn dẫn dắt nghi phạm giả đã thành công mỹ mãn!"
+            ? " Kẻ Đồng Phạm đã hoàn thành mục tiêu — hung thủ thật hoàn toàn thoát tội!"
             : " Hung thủ thật đứng nhìn từ bóng tối vì mọi lời nói dối phụ của người vô tội đã che mắt hoàn hảo.");
       } else if (majMethod !== sol.method || majMotive !== sol.motive) {
-        badge = "KẾT CỤC 3 / 5 • ĐỔ BỂ TẠI TÒA";
+        badge = accMode ? "KẾT CỤC 3 / 5 • ĐỒNG PHẠM THẮNG (ĐỔ BỂ TẠI TÒA)" : "KẾT CỤC 3 / 5 • ĐỔ BỂ TẠI TÒA";
         title = "ĐÚNG MẶT HUNG THỦ NHƯNG SAI THỦ PHÁP HOẶC ĐỘNG CƠ";
-        desc = "Nhóm đã gọi đúng tên kẻ sát nhân, nhưng cáo trạng bị sai cách thức gây án hoặc động cơ cốt lõi! Ra tòa, luật sư dễ dàng chỉ ra lỗ hổng logic khiến bản án không đứng vững.";
+        desc = "Nhóm đã gọi đúng tên kẻ sát nhân, nhưng cáo trạng bị sai cách thức gây án hoặc động cơ cốt lõi! Ra tòa, luật sư dễ dàng chỉ ra lỗ hổng logic khiến bản án không đứng vững." +
+          (accMode ? " Hung thủ vẫn thoát tội — Kẻ Đồng Phạm đã cứu người thành công!" : "");
       } else if (accMode && list.length >= 3 && !accompliceCaught) {
         badge = "KẾT CỤC 2 / 5 • LỌT NỘI GIÁN";
         title = "PHÁ ÁN XUẤT SẮC — BÓNG TỐI VẪN CÒN SÓT LẠI";
-        desc = "Đỉnh cao suy luận! Nhóm đã ghép trúng toàn bộ mảnh ghép nhỏ để bắt đúng hung thủ, thủ pháp và động cơ. Tuy nhiên Kẻ Đồng Phạm vẫn kịp đánh lạc hướng để thoát thân!";
+        desc = "Đỉnh cao suy luận! Nhóm đã ghép trúng toàn bộ mảnh ghép nhỏ để kết tội đúng hung thủ, thủ pháp và động cơ. Kẻ Đồng Phạm tuy giữ được vỏ bọc nhưng đã không cứu được hung thủ!";
       } else {
         badge = "KẾT CỤC 1 / 5 • TRUE ENDING";
         title = "PHÁ ÁN TUYỆT ĐỐI — VẠCH TRẦN MỌI MẢNH GHÉP";
