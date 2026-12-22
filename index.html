@@ -433,7 +433,7 @@
       <button class="secondary" style="padding:8px; font-size:13px;" onclick="backToLobbyFromSolo()">← Quay lại chọn vụ án / vai khác (Đọc thử)</button>
     </div>
 
-    <!-- Thông báo riêng cho vụ cũ (case02..20 chưa viết lại theo chuẩn V4.0) -->
+    <!-- Thông báo riêng cho vụ cũ (chưa viết lại theo chuẩn V4.0 / Format v1) -->
     <div id="legacyNotice" class="legacy-note hidden">
       Hồ sơ này đang dùng kịch bản đời cũ (đã <strong>tự động ẩn khóa số</strong> và xáo trộn thứ tự nghi phạm). Các câu gợi ý mật mã két/rương cũ đã được lọc bớt để không làm nhiễu suy luận.
     </div>
@@ -567,198 +567,10 @@
   </div>
 
   <!-- =========================================================================
-       KHO HỒ SƠ MẶC ĐỊNH: VỤ 01 (CHUẨN CONAN HARDCORE V4.0)
-       - Không khóa số, không spoil cái kết trước giờ bình chọn
-       - 4 nghi phạm đều có động cơ nặng, đều nói dối ít nhất 1 chi tiết
-       - Không có "bằng chứng bắn hạ" đọc tên hung thủ
-       - Giải được trọn vẹn cho cả nhóm 3 người lẫn 4 người
+       KHO HỒ SƠ TÁCH RỜI: TỰ ĐỘNG NẠP TỪ THƯ MỤC ./cases/case01.js → case20.js
        ========================================================================= -->
   <script>
     window.CASE_BANK = window.CASE_BANK || {};
-
-    window.CASE_BANK["case01"] = {
-      id: "case01",
-      order: 1,
-      noLocks: true,
-      menuTitle: "Vụ 01: Đêm Mưa Nhà Gỗ Rừng Thông (Conan Hardcore)",
-      build: function(variant, _legacyCode) {
-        const base = {
-          noLocks: true,
-          tag: "HỒ SƠ #01 • NHÀ GỖ RỪNG THÔNG • CONAN MODE",
-          title: "ĐÊM MƯA TẠI NHÀ GỖ BỊ CÔ LẬP",
-          intro: "Gió núi rít qua từng kẽ gỗ cũ. Doanh nhân Trần Quân (54 tuổi) mời 4 người dính líu đến vụ tai nạn công trình 3 năm trước lên căn nhà gỗ biệt lập giữa rừng thông để 'chốt dứt điểm mọi món nợ'. Sau bữa tối, đất đá sạt lở chặn kín đường xuống núi và làm mất sóng di động (riêng điện nội bộ, Wi-Fi cục bộ và cảm biến vẫn lưu nhật ký). Đúng 22:00, cả nhóm lên gõ cửa phòng áp mái theo hẹn nhưng im bặt. Khi phá chốt gỗ cài trong xông vào, ông Quân đã gục chết dưới chân cửa sổ đang hé mở chừng 10cm, ly rượu vang đế thấp đổ cạn, cạnh đó là một cốc sứ gừng mật ong còn vương vệt cặn nhạt, mùi cay hăng lạ thoang thoảng trong không khí và lò sưởi than củi đã nguội gần hết.",
-          timeline: [
-            "19:00 — Cả 4 vị khách (Hoàng, Linh, Phát, Trang) ăn tối cùng ông Quân tại tầng trệt.",
-            "20:30 — Sạt lở chắn đường đèo, mất sóng điện thoại. Ông Quân than lạnh và mệt, lên phòng áp mái nghỉ sớm, hẹn đúng 22:00 cả nhóm lên họp.",
-            "20:45 — Phát mang một xô than củi lên nhóm lò sưởi áp mái trước mặt mọi người rồi xuống tầng trệt; khói thoát bình thường.",
-            "21:45 — Cả căn nhà gỗ đột ngột mất điện tối om suốt 6 phút.",
-            "21:51 — Nguồn điện dự phòng sáng trở lại bình thường.",
-            "22:00 — Cả 4 người gõ cửa không thấy đáp, phá chốt khóa trong và phát hiện thi thể."
-          ],
-          suspects: [
-            { id: "Hoang", name: "Hoàng (Đối tác làm ăn cũ)", desc: "Gánh khoản nợ 12 tỷ sau vụ sập công trình 3 năm trước. Cãi vã gay gắt với nạn nhân lúc ăn tối và mang chai rượu vang lên phòng áp mái khoảng 21:05." },
-            { id: "Linh", name: "Linh (Vợ cũ nạn nhân)", desc: "Đang tranh chấp quyền nuôi con sau ly hôn. Bàn tay phải có vết xước nông mới, gọi điện tranh cãi gay gắt chiều nay và mang cốc nước gừng nóng lên lầu khoảng 21:13." },
-            { id: "Phat", name: "Phát (Tài xế cũ vừa ra tù)", desc: "Ngồi tù thay ông Quân 3 năm vụ tai nạn; mẹ anh vừa qua đời vì suy thận thiếu tiền chạy thận. Rành cơ khí, điện, lò sưởi và rời phòng khách ra ngoài trời mưa từ 21:12 đến 21:24." },
-            { id: "Trang", name: "Trang (Nhà báo điều tra)", desc: "Từng bị ông Quân dùng tiền ép tổng biên tập sa thải vì loạt bài điều tra 3 năm trước. Mang thuốc ngủ kê đơn trong balo, hay lén ghi âm và rời phòng khách quanh khung 21:16–21:32." }
-          ],
-          methods: [
-            { id: "PoisonDrink", label: "Đầu độc nhanh qua đồ uống riêng trong phòng áp mái (ngay khi lên gặp nạn nhân)" },
-            { id: "COGas", label: "Chặn đường thoát khói lò sưởi từ bên ngoài khiến khí CO dội ngược vào phòng kín" },
-            { id: "SedativeOverdose", label: "Pha quá liều thuốc an thần liều mạnh kết hợp cồn gây ức chế hô hấp" }
-          ],
-          motives: [
-            { id: "M_Debt", label: "Xóa khoản nợ tài chính lớn / giữ quyền dự án đất ven hồ" },
-            { id: "M_Revenge", label: "Trả thù cho người thân đã khuất hoặc nỗi đau bị hủy hoại cuộc đời" },
-            { id: "M_Silence", label: "Bịt miệng nạn nhân trước khi bằng chứng phạm pháp / hồ sơ giả bị gửi đi" }
-          ],
-          locations: [
-            { id: "loc1", name: "1. Phòng áp mái, lò sưởi & quanh thi thể" },
-            { id: "loc2", name: "2. Phòng khách, cầu thang gỗ & quầy rượu" },
-            { id: "loc3", name: "3. Nhà bếp, tủ đông & túi đồ 4 vị khách" },
-            { id: "loc4", name: "4. Phòng máy phát, tường ngoài & sân sau" },
-            { id: "loc5", name: "5. Phòng làm việc tầng 1 & xe bán tải" }
-          ]
-        };
-
-        if (variant === "A") {
-          return {
-            ...base,
-            solution: { suspect: "Linh", method: "PoisonDrink", motive: "M_Silence" },
-            fullTruth: "<strong>Linh (Vợ cũ)</strong> là hung thủ — hạ độc bằng chất độc thực vật vị cay hắc pha vào <strong>cốc nước gừng mật ong</strong> lúc <strong>21:13–21:18</strong> vì động cơ <strong>bịt miệng đơn tố giác hình sự (làm giả hồ sơ giám hộ &amp; chứng từ tài sản)</strong>, chứ không đơn thuần là nỗi đau tranh con.",
-            deductionSteps: [
-              "Loại trừ khí CO: Ống xả ngang bên hông máy phát khô thoáng, không có dấu vết chặn; xét nghiệm niêm mạc mũi và khí quản tử thi sạch bóng muội than, COHb bình thường (~3%).",
-              "Loại trừ thuốc ngủ &amp; rượu vang: Chai rượu vang và khay đá tủ đông sạch; độc chất tác động tim cực nhanh (4–7 phút) kèm mùi tinh dầu đắng hắc; vỉ thuốc ngủ trong balo Trang là loại nhẹ khớp đúng đơn bác sĩ cấp cách đây 2 ngày.",
-              "Loại trừ Hoàng (nghi phạm thế thân #1): Anh ta nói dối chỉ đứng cửa vì lén chụp trộm hợp đồng lúc 21:10 (để rơi khuy măng-sét). Chính bức ảnh chụp trộm lúc 21:10 lại minh oan cho anh ta: ly rượu còn đầy, chưa hề có cốc sứ gừng và cửa sổ vẫn đóng kín. Ngoài ra, 21:13 điện thoại ông Quân vẫn ghi lưu bản nháp công việc.",
-              "Loại trừ Phát (nghi phạm thế thân #2): Anh ta ra sân lúc 21:12–21:24 để sửa chốt mưa và ném găng tay dầu rách, đồng thời là người ngắt cầu chì lúc 21:45 (sau giờ chết 23 phút!) hòng lẻn vào phòng làm việc tìm giấy cam kết chu cấp.",
-              "Bắt lỗi Linh (chi tiết giao điểm nhỏ nhất): Linh khai chỉ đặt cốc gừng rồi xuống ngay lúc 21:15 khi nạn nhân 'mở cửa sổ kêu nóng, chưa uống ngụm nào'. Nhưng lời khai thực của Trang + nhật ký đèn cảm biến chân cầu thang xác nhận Linh mãi tới 21:18 mới từ lầu 2 bước xuống hướng bếp (nơi giấu lọ thủy tinh mùi cay đắng, sát phút nhịp tim ông Quân rối loạn 21:19, ngừng hẳn 21:22), và mặt trong cốc sứ gừng đã cạn sạch.",
-              "Chốt động cơ thật: Trong phòng làm việc tầng 1, hồ sơ nợ của Hoàng có bản nháp gia hạn; còn phong bì niêm phong ghi gửi sáng mai chứa bằng chứng Linh từng làm giả giấy tờ giám hộ và có thể đối mặt án tù hình sự — biến động cơ thành 'Bịt miệng trước khi bị tố cáo'."
-            ],
-            roles: {
-              detective: {
-                badge: "ĐIỀU TRA VIÊN HIỆN TRƯỜNG",
-                title: "Khám nghiệm vật chứng & dấu vết",
-                brief: "Bạn phụ trách đọc dấu vết vật lý tại hiện trường, ống khói, nhà bếp, sân sau và phòng làm việc.",
-                secret: "Đừng tin vào ấn tượng ban đầu về vẻ ngoài hiền lành hay gay gắt của bất kỳ ai — một chi tiết vật lý nhỏ như độ sạch của rêu hay vị trí cốc nước còn đáng giá hơn mọi lời buộc tội.",
-                clues: {
-                  loc1: "Ống khói lò sưởi thông thoáng, quanh miệng lò không có muội dội ngược. Rêu xanh trên bệ mái hiên dưới cửa sổ hé mở nguyên vẹn 100%, không dấu giày leo trèo. Dưới gầm bàn rơi 1 chiếc khuy măng-sét bạc. Trên mặt bàn còn 2 vòng ẩm tròn: ly rượu vang đổ cạn và 1 cốc sứ nhỏ cạn đáy có vệt gừng mật ong lẫn mùi cay hắc thoang thoảng.",
-                  loc2: "Trên bậc cầu thang gỗ có 2 vệt bùn đỏ rất mờ ở sát mép phải. Chai rượu vang mở dở trên quầy còn hơn nửa chai; tay vịn tầng 2 có vết xước móng nhẹ sát đoạn rẽ vào phòng áp mái.",
-                  loc3: "Tủ đông có khay đá tròn đầy và 1 khay đá vuông thiếu 2 viên, đáy khô ráo. Kẹt dưới mép khăn lau cạnh bồn rửa bát có 1 lọ thủy tinh nhỏ cỡ ngón tay không nhãn đã tráng sạch nhưng thoảng mùi tinh dầu cay đắng rất lạ. Trong balo Trang có vỉ thuốc ngủ thiếu đúng 2 viên kèm hóa đơn hiệu thuốc mua 2 ngày trước.",
-                  loc4: "Miệng thoát ngang của đường khói phụ bên hông phòng máy phát khô ráo, mạng nhện cũ trên mép sắt còn nguyên. Sát vũng bùn gần máy phát có 1 chiếc găng tay lao động rách dính dầu máy cũ. Trong hộp cầu chì có dấu trầy kim loại rất mới ở lẫy ngắt tổng.",
-                  loc5: "Trên bàn làm việc tầng 1 có 3 tập hồ sơ: (1) Giấy vay 12 tỷ của Hoàng kẹp tờ nháp 'chấp nhận gia hạn thêm 6 tháng nếu ký bổ sung'; (2) Sao kê cắt tiền viện phí chạy thận của mẹ Phát suốt năm ngoái; (3) Một phong bì niêm phong dán nhãn 'Gửi sáng mai' đựng giấy xác nhận giám hộ bị khoanh đỏ nghi làm giả chữ ký."
-                }
-              },
-              forensic: {
-                badge: "BÁC SĨ PHÁP Y",
-                title: "Giám định tử thi & độc chất",
-                brief: "Bạn phụ trách phân tích nguyên nhân tử vong, độc chất và khoảng thời gian tử vong tương đối.",
-                secret: "Nhiều độc chất và khí ngạt cho biểu hiện bề ngoài rất giống nhau — chỉ bám vào kết quả mô học và mẫu thử thực tế, đừng tự đoán hung thủ!",
-                clues: {
-                  loc1: "Da mặt nạn nhân hơi sẫm tái, không có muội than trong khoang mũi hay khí quản; chỉ số COHb trong máu ở mức bình thường (~3%). Dấu hiệu suy hô hấp kèm co thắt mạch vành cấp tính cho thấy nạn nhân trúng độc chất tác động nhanh (từ lúc hấp thu tới tử vong chỉ 4–7 phút). Thân nhiệt ước tính tử vong trong khung 21:20–21:26.",
-                  loc2: "Lấy mẫu rượu còn lại trong chai trên quầy tầng trệt và phần rượu vang ngấm trên thảm gần bàn áp mái: không phát hiện cặn độc tố mạnh hay lượng thuốc an thần bất thường. Mùi cay hắc lạ tập trung rõ hơn quanh thành cốc sứ cạn đáy.",
-                  loc3: "Nước đá trong cả 2 khay của tủ đông đều là nước lọc sạch (cặn trắng rất mỏng ở ô vuông thực ra là cặn vôi đun nước máy). Kiểm tra vỉ thuốc ngủ của Trang: loại an thần nhẹ kê đơn liều 1 viên/tối — hai viên thiếu hoàn toàn khớp với ngày mua cách đây 2 ngày.",
-                  loc4: "Chiếc găng tay rách ngoài sân chỉ dính dầu bôi trơn máy phát điện cũ, không có muội than ẩm hay hóa chất hữu cơ. Trên cổ tay nạn nhân không có vết vật lộn hay xước tự vệ.",
-                  loc5: "Bàn tay của cả 4 vị khách khi quan sát nhanh dưới ánh đèn đều không có vết bỏng hóa chất hay bột lạ. Riêng mu bàn tay phải của Linh có 1 vết xước nông mảnh đã khép miệng, Hoàng có vệt mực bi trên ngón giữa, Phát có kẽ móng dính dầu máy cũ."
-                }
-              },
-              profiler: {
-                badge: "CÁN BỘ THẨM VẤN",
-                title: "Thẩm vấn & đối chiếu ngoại phạm",
-                brief: "Bạn phụ trách nghe từng câu tự nhiên của 4 vị khách — ai cũng có lý do để nói dối một điều gì đó.",
-                secret: "Quy tắc vàng ở vụ án này: một người nói dối chưa chắc là hung thủ, nhưng người có lời nói dối gắn chặt vào đúng khoảng thời gian biến mất trước giây tử vong thì cực kỳ nguy hiểm.",
-                clues: {
-                  loc1: "Linh khai rất mạch lạc: 'Tôi mang cốc nước gừng mật ong lên lúc 21:13 vì thấy anh Quân ho khan, đặt lên bàn rồi xuống ngay lúc 21:15 — lúc đó anh ấy kêu nóng, đã tự mở hé cửa sổ và vẫn đang cầm điện thoại chưa uống ngụm nào'. Cô nói mình ngồi phòng khách suốt từ 21:16 với Trang.",
-                  loc2: "Hoàng ban đầu khẳng định chỉ đứng ngay bậc cửa đưa rượu lúc 21:05 rồi xuống lúc 21:11, nhưng khi bị gặng hỏi về vết mực và chiếc khuy bạc anh ta mới đỏ mặt thú nhận: đã lẻn tới tận bàn chụp trộm tờ hợp đồng khi ông Quân vào nhà vệ sinh, làm rớt khuy áo vì luống cuống.",
-                  loc3: "Trang thú nhận nói dối về việc không rời phòng khách từ 21:16–21:32. Cô khai mình nấp gần chân cầu thang gỗ nghe lỏm: 'Khoảng 21:17 tôi vẫn nghe tiếng lầu 2 đóng cửa rất khẽ, rồi tầm 21:18 có người bước xuống cầu thang nhưng tôi nép vào góc tối chỉ thấy dáng áo len đi nhanh về phía bếp; tới 21:20 tôi lẻn qua phòng làm việc'.",
-                  loc4: "Phát khai anh ra sân từ 21:12–21:24 chỉ để xem xe bán tải ngập nước và kiểm tra nắp máy phát điện, sau đó thừa nhận mình có lỡ tay rút cầu chì lúc 21:45 — anh bảo chỉ muốn có vài phút tối trời lẻn vào phòng làm việc tìm tờ cam kết chu cấp cho mẹ vì quá uất ức.",
-                  loc5: "Cả 4 người đều tỏ ra né tránh khi nhắc tới chuyện cũ: Hoàng sợ lộ việc chụp trộm tài liệu nợ; Phát hận chuyện mẹ chết bệnh; Trang sợ mất nguồn tin báo chí; riêng Linh khựng lại khá lâu khi nghe ai đó nhắc tới 'bản giám định bệnh viện' mà cô từng nộp cho tòa."
-                }
-              },
-              cyber: {
-                badge: "KỸ THUẬT VIÊN PHÁP CHỨNG SỐ",
-                title: "Nhật ký cảm biến & thiết bị nội bộ",
-                brief: "Bạn phụ trách đọc dữ liệu lạnh tanh từ đồng hồ, điện thoại ngoại tuyến và cảm biến nội bộ nhà gỗ.",
-                secret: "Mỗi dòng nhật ký đều không biết nói dối — nhưng tự nó không chỉ mặt ai cả; hãy đặt mốc giờ của bạn cạnh lời khai mà Cán bộ Thẩm vấn nghe được.",
-                clues: {
-                  loc1: "Đồng hồ sức khỏe trên tay ông Quân ghi: nhịp tim ổn định tới 21:18, đột ngột tăng vọt và loạn nhịp dữ dội lúc 21:19, sau đó ngừng tim hoàn toàn vào đúng 21:22. Trong điện thoại nạn nhân, bản ghi chú công việc được gõ thêm vài chữ và tự lưu lần cuối lúc 21:13.",
-                  loc2: "Thư viện ảnh trên máy Hoàng (đồng bộ qua Wi-Fi nội bộ lúc 21:11) lưu 1 ảnh chụp vội mặt bàn áp mái đóng dấu giờ 21:10: tờ hợp đồng nợ chiếm giữa khung hình, góc ảnh cho thấy ly rượu vang vẫn còn đầy, hoàn toàn chưa có cốc sứ gừng và chốt cửa sổ phía sau vẫn đóng chặt.",
-                  loc3: "Nhật ký đèn cảm biến chuyển động chân cầu thang nối vào cửa bếp ghi nhận 3 lần bật sáng đáng chú ý: 21:11 (đi xuống), 21:13 (đi lên) và 21:18 (đi xuống thẳng hướng bếp). Riêng điện thoại Linh để sạc ở bàn phòng khách không hề có thao tác mở màn hình từ 21:12 đến 21:19.",
-                  loc4: "Đèn cảm biến ở cửa phụ phòng máy phát bật lúc 21:13 và 21:22 (mưa hắt có thể kích hoạt nhẹ); đồng hồ nước ngoài sân không biến động bất thường, nhưng cầu dao phụ phòng làm việc bị ngắt tay đúng 21:45–21:51.",
-                  loc5: "Trên máy tính bảng ông Quân lưu 1 email nháp chưa gửi tới cơ quan điều tra: đính kèm biên bản xác minh chứng từ y tế/chữ ký trong vụ giành quyền nuôi con, tiêu đề nhắc rõ 'Đề nghị khởi tố hành vi làm giả giấy tờ nếu không hòa giải sáng mai' — tên người nhận bị viết tắt 'L.'."
-                }
-              }
-            }
-          };
-        }
-
-        // CASE 01 - VARIANT B (PHÁT — CHẶN ỐNG XẢ NGANG GÂY NGỘ ĐỘC KHÍ CO — M_Revenge)
-        return {
-          ...base,
-          solution: { suspect: "Phat", method: "COGas", motive: "M_Revenge" },
-          fullTruth: "<strong>Phát (Tài xế cũ)</strong> là hung thủ — chặn kín <strong>miệng thoát khói ngang nối lò sưởi</strong> từ ngoài sân lúc <strong>21:15–21:27</strong> khiến khí CO dội ngược vào phòng kín, vì <strong>trả thù chuyện ông Quân cắt sạch tiền chạy thận khiến mẹ anh chết bệnh</strong>.",
-          deductionSteps: [
-            "Bẫy kép màu da &amp; loại trừ độc uống: Da tử thi ửng đỏ hồng tươi rất dễ bị đoán nhầm thành ngộ độc rượu/xyanua — nhưng cả chai rượu vang, khay đá tủ đông lẫn cốc gừng mật ong đều sạch hoàn toàn, còn niêm mạc mũi họng bám bụi muội than cực mịn và COHb máu vọt lên 64%.",
-            "Loại trừ thuốc ngủ &amp; Trang: Vỉ thuốc ngủ trong balo Trang là loại nhẹ khớp đơn mua 2 ngày trước; không phát hiện dư lượng thuốc an thần trong máu nạn nhân.",
-            "Loại trừ Hoàng &amp; Linh: Ảnh chụp trộm lúc 21:10 và lời khai Trang nghe rõ người xuống cầu thang lúc 21:15 (Linh) cho thấy cả Hoàng lẫn Linh đều rời phòng áp mái trước khi oxy máu tụt dần lúc 21:18 và ngừng tim 21:26. Ngoài ra trong phòng làm việc, nợ của Hoàng đã có bản nháp gia hạn và Linh vừa thắng tạm quyền nuôi con — động cơ hai người dịu lại rõ rệt.",
-            "Bắt lỗi Phát (chuỗi 3 chi tiết nhỏ): (1) Phát khai suốt 21:12–21:24 chỉ đứng bên 'hiên trước' xem xe ngập lốp — nhưng nhật ký đèn cảm biến hiên trước KHÔNG hề bật trong khung 21:10–21:28; (2) Lưu lượng nước máy ở vòi sau bếp tăng vọt đúng 2 mốc 21:13 (thấm ướt vật chặn khói) và 21:48 (trong 6 phút mất điện để rửa tay/vải!); (3) Cạnh miệng thoát khói ngang bên hông máy phát có thùng gỗ lấm bùn đỏ cao 5cm cùng vòng rêu bị quẹt trượt mới tinh.",
-            "Chốt động cơ: Hồ sơ sao kê tầng 1 xác nhận suốt 14 tháng qua tài khoản viện phí của mẹ Phát bị nạn nhân khóa không gửi một đồng nào, đúng nguyên nhân dẫn đến cái chết của bà — động cơ 'Trả thù cho người thân đã khuất'."
-          ],
-          roles: {
-            detective: {
-              badge: "ĐIỀU TRA VIÊN HIỆN TRƯỜNG",
-              title: "Khám nghiệm vật chứng & dấu vết",
-              brief: "Bạn phụ trách đọc dấu vết vật lý tại hiện trường, ống khói, nhà bếp, sân sau và phòng làm việc.",
-              secret: "Hãy chú ý tới những dấu vết nhỏ bất hợp lý giữa trong nhà và ngoài sân — đôi khi hung thủ chẳng hề bước vào phòng nạn nhân vào phút gây án.",
-              clues: {
-                loc1: "Lò sưởi than củi đã nguội, nhưng sát miệng lò có một vệt tro bụi xám bị thổi tản ngược ra mặt sàn gỗ khác hẳn thường lệ. Chốt cửa sổ hé mở chừng 10cm, trên bệ gỗ trong có vệt trượt móng tay hướng ra ngoài. Dưới gầm bàn rơi 1 chiếc khuy măng-sét bạc; trên bàn còn ly rượu vang đổ cạn và cốc sứ gừng mật ong uống dở.",
-                loc2: "Trên bậc cầu thang gỗ có 2 vệt bùn đỏ mờ ở mép phải. Chai rượu vang dưới quầy mở dở còn hơn nửa chai; gần tay vịn tầng 2 có vài giọt nước trà gừng nhỏ rơi khô.",
-                loc3: "Tủ đông còn nguyên khay đá sạch (ô vuông thiếu đúng 2 viên). Trên mặt bàn bếp ẩm nước có vết lau vội bằng khăn khô; trong balo Trang có vỉ thuốc ngủ thiếu đúng 2 viên kèm hóa đơn hiệu thuốc mua 2 ngày trước.",
-                loc4: "Rất đáng lưu ý: ngay bên hông tường máy phát điện có miệng thoát ngang nối đường khói phụ của lò sưởi áp mái. Quanh viền sắt rêu phủ kín bỗng xuất hiện một vòng quẹt trượt sạch trơn còn ẩm; bên dưới là 1 thùng gỗ kê phụ tùng in 2 vệt bùn đỏ cao chừng 5cm, khác hẳn đất đen quanh bánh xe bán tải.",
-                loc5: "Trên bàn làm việc tầng 1 có 3 giấy tờ đáng chú ý: (1) Giấy vay 12 tỷ của Hoàng kẹp tờ nháp 'chấp nhận gia hạn 6 tháng'; (2) Sao kê ngân hàng cho thấy tài khoản viện phí chạy thận của mẹ Phát bị ngừng chuyển suốt 14 tháng qua; (3) Thư luật sư của Linh thông báo tòa vừa tạm chấp thuận cho cô giữ quyền nuôi con chính."
-              }
-            },
-            forensic: {
-              badge: "BÁC SĨ PHÁP Y",
-              title: "Giám định tử thi & độc chất",
-              brief: "Bạn phụ trách phân tích nguyên nhân tử vong, độc chất và khoảng thời gian tử vong tương đối.",
-              secret: "CẢNH BÁO NGHỀ NGHIỆP: Nhiều độc chất và khí ngạt cho sắc da hoàn toàn giống nhau! Hãy đọc kỹ mẫu khí quản, máu và đồ uống trước khi nói ra bất kỳ kết luận nào.",
-              clues: {
-                loc1: "Da mặt và môi nạn nhân ửng đỏ hồng tươi (rất dễ nhầm nếu chỉ nhìn bằng mắt thường), nhưng không hề có mùi hạnh nhân đắng. Soi sâu niêm mạc mũi họng thấy nhiều hạt bụi muội mịn li ti; kết quả nhanh COHb trong máu vượt ngưỡng 64%. Ước tính nạn nhân ngừng thở trong khoảng 21:24–21:28.",
-                loc2: "Lấy mẫu rượu vang trong chai, cốc đổ trên sàn và cặn cốc sứ gừng mật ong: đều hoàn toàn sạch, không có dấu hiệu độc chất tác động nhanh hay thuốc an thần liều cao.",
-                loc3: "Đá trong tủ đông là nước lọc sạch 100%. Vỉ thuốc ngủ trong balo Trang là thuốc an thần nhẹ liều 1 viên/tối, hai viên đã dùng khớp đúng hóa đơn mua cách đây 2 ngày; trong máu nạn nhân không phát hiện dư lượng thuốc này.",
-                loc4: "Quan sát quanh nền đất sân sau cạnh vòi nước ngoài trời có vài mảng nước đục màu xám đen mới thấm xuống đất sỏi chưa kịp khô hẳn, lẫn mùi khét ẩm của tro than lạnh.",
-                loc5: "Quan sát nhanh tay 4 vị khách: tay Hoàng có vết mực bi, tay phải Linh có vết xước nông mảnh đã khép miệng, tay Trang sạch; riêng ngón tay Phát có vài vệt ẩm xám đã được rửa rất kỹ bằng xà phòng."
-              }
-            },
-            profiler: {
-              badge: "CÁN BỘ THẨM VẤN",
-              title: "Thẩm vấn & đối chiếu ngoại phạm",
-              brief: "Bạn phụ trách nghe từng câu tự nhiên của 4 vị khách — ai cũng giấu một bí mật riêng để khỏi bị nghi ngờ.",
-              secret: "Hãy hỏi kỹ từng người ĐỨNG Ở ĐÂU ngoài sân hoặc trong nhà, và nhớ rằng một lời nói dối về vị trí đứng đôi khi còn nặng hơn việc mang đồ lên phòng!",
-              clues: {
-                loc1: "Linh khai mang nước gừng nóng lên lúc 21:13 vì nghe ông Quân ho, hai người chỉ trao đổi vài câu lạnh nhạt rồi cô rời phòng đúng 21:15 — lúc đó cửa sổ vẫn đóng kín và ông Quân kêu phòng hôm nay hơi bí mùi khói nhẹ nhưng vẫn tỉnh táo.",
-                loc2: "Hoàng ban đầu khẳng định chỉ đứng ngay bậc cửa đưa rượu lúc 21:05 rồi xuống lúc 21:11, sau đó mới thú nhận vì nợ nần nên lẻn tới bàn chụp trộm tờ hợp đồng lúc ông Quân vào nhà vệ sinh, làm rơi chiếc khuy bạc.",
-                loc3: "Trang thừa nhận lúc 21:16 rời phòng khách đi nghe lén và lẻn vào phòng làm việc tới 21:32. Cô xác nhận lúc vừa tới chân cầu thang khoảng 21:15 đã thấy Linh đi xuống rất vội với vẻ mặt căng thẳng, sau đó cả Hoàng và Linh đều ở khu phòng khách tới 21:30.",
-                loc4: "Phát khẳng định chắc nịch: 'Từ 21:12 đến 21:24 tôi chỉ đứng trú ở mái hiên trước trông xe bán tải vì sợ nước sạt lở ngập lốp'. Khi hỏi về 6 phút mất điện lúc 21:45, anh nói mình ngồi ngay hành lang sau tối om chờ máy phát tự khởi động lại.",
-                loc5: "Khi vô tình nghe đến tên bệnh viện chạy thận của mẹ mình, gương mặt Phát thoáng cứng đờ trong 2 giây rồi hạ giọng lạnh lẽo: 'Người lớn hay bảo chết lúc đang ngủ là nhẹ nhàng nhất... nhưng bị bỏ mặc ngạt thở dần trong phòng kín mới thật sự khổ sở'."
-              }
-            },
-            cyber: {
-              badge: "KỸ THUẬT VIÊN PHÁP CHỨNG SỐ",
-              title: "Nhật ký cảm biến & thiết bị nội bộ",
-              brief: "Bạn phụ trách đọc dữ liệu lạnh tanh từ đồng hồ, điện thoại ngoại tuyến và hệ thống cảm biến nhà gỗ.",
-              secret: "Dữ liệu thiết bị chỉ là con số — hãy kiểm tra xem đồng hồ nước hay đèn cảm biến nào đang phản bội lại lời khai bình thản nhất.",
-              clues: {
-                loc1: "Đồng hồ sức khỏe của ông Quân cho thấy nồng độ oxy máu (SpO2) bắt đầu tụt đều từ 21:18 (chậm hơn độc tố cấp nhưng dứt khoát) và ngừng tim hẳn vào đúng 21:26. Điện thoại nạn nhân còn ghi nhận 1 lần mở khóa màn hình ngắn lúc 21:17.",
-                loc2: "Ảnh chụp trộm hợp đồng trên máy Hoàng (tự đồng bộ lúc 21:11) đóng dấu giờ 21:10: phía sau tờ hợp đồng, cửa sổ phòng áp mái đóng kín và ngọn lửa lò sưởi lúc đó vẫn đang cháy sáng đều.",
-                loc3: "Cảm biến đèn chân cầu thang bật sáng lúc 21:11 (đi xuống), 21:13 (đi lên) và 21:15 (đi xuống). Từ 21:16 đến 21:29 không có bất kỳ chuyển động nào tại hành lang lầu 2.",
-                loc4: "Điểm mấu chốt: đèn cảm biến tự động ở mái hiên trước (khu vực đậu xe bán tải) KHÔNG hề bật lần nào từ 21:10 đến 21:28! Ngược lại, đồng hồ lưu lượng nước máy vòi sau bếp tăng vọt bất thường đúng 2 lần: 21:13 và 21:48 (giữa 6 phút mất điện).",
-                loc5: "Trên máy tính bảng ông Quân lưu bản sao lịch chuyển tiền: mục 'Chu cấp viện phí - bà M.' bị đánh dấu 'Tạm ngưng vô thời hạn' từ 14 tháng trước, không kèm bất kỳ thông báo nào gửi tới người nhận."
-              }
-            }
-          }
-        };
-      }
-    };
   </script>
 
   <!-- LÕI VẬN HÀNH V4.0 + FIREBASE + XÁO TRỘN ĐỒNG BỘ + ĐỒNG PHẠM NÂNG CẤP + CHỐNG NHẢY TRANG -->
@@ -793,7 +605,7 @@
     // ==================== 1. NẠP & BÁO LỖI CHI TIẾT FILE VỤ ÁN ====================
     function loadExternalCases() {
       const tasks = [];
-      for (let i = 2; i <= 20; i++) {
+      for (let i = 1; i <= 20; i++) {
         const num = String(i).padStart(2, "0");
         const key = "case" + num;
         tasks.push(new Promise((resolve) => {
@@ -821,10 +633,11 @@
       const pill = document.getElementById("caseCountPill");
 
       const parts = [`Kho hồ sơ: ${list.length} / 20 vụ (${list.length * 2} chân tướng)`];
+      if (list.length === 0) parts.push("Chưa tìm thấy file nào trong ./cases/ (cần ít nhất case01.js)");
       if (badScripts.length > 0) parts.push(`Lỗi cú pháp/sai khóa: ${badScripts.join(", ")}`);
-      if (missingFiles.length > 0) parts.push(`Thiếu file: ${missingFiles.join(", ")}`);
+      if (missingFiles.length > 0 && list.length > 0) parts.push(`Thiếu file: ${missingFiles.join(", ")}`);
 
-      if (badScripts.length > 0 || missingFiles.length > 0) {
+      if (list.length === 0 || badScripts.length > 0 || missingFiles.length > 0) {
         pill.classList.add("warn");
       } else {
         pill.classList.remove("warn");
@@ -835,6 +648,19 @@
       const demoSel = document.getElementById("demoCasePick");
       mainSel.innerHTML = "";
       demoSel.innerHTML = "";
+
+      if (list.length === 0) {
+        const emptyOpt1 = document.createElement("option");
+        emptyOpt1.value = "";
+        emptyOpt1.textContent = "Chưa có hồ sơ — Hãy đặt case01.js vào ./cases/";
+        mainSel.appendChild(emptyOpt1);
+
+        const emptyOpt2 = document.createElement("option");
+        emptyOpt2.value = "";
+        emptyOpt2.textContent = "Chưa có hồ sơ trong ./cases/";
+        demoSel.appendChild(emptyOpt2);
+        return;
+      }
 
       const optRand = document.createElement("option");
       optRand.value = "random";
@@ -940,7 +766,10 @@
       const fullKey = `${caseId}_${variant}_${code1}_${seedKey}`;
       if (cachedCaseKey === fullKey && cachedCaseObj) return cachedCaseObj;
 
-      const entry = window.CASE_BANK[caseId] || window.CASE_BANK["case01"];
+      const entry = window.CASE_BANK[caseId] || getSortedCases()[0];
+      if (!entry) {
+        throw new Error("Chưa nạp được hồ sơ vụ án nào trong thư mục ./cases/ (cần ít nhất ./cases/case01.js).");
+      }
       const raw = entry.build(variant, code1 || "4729");
       const isNoLocks = !!raw.noLocks || !!entry.noLocks;
 
@@ -1120,6 +949,10 @@
 
     // ==================== 5. PHÒNG CHỜ & KHỞI TẠO VÁN ====================
     window.createRoom = async function() {
+      if (getSortedCases().length === 0) {
+        alert("Chưa nạp được file vụ án nào! Hãy đặt ít nhất ./cases/case01.js vào đúng thư mục rồi tải lại trang.");
+        return;
+      }
       const name = document.getElementById("playerName").value.trim() || "Điều tra viên 1";
       const caseMode = document.getElementById("caseSelect").value;
       const accompliceMode = document.getElementById("accompliceSelect").value === "on";
@@ -1202,6 +1035,10 @@
       }
 
       const availableIds = getSortedCases().map(c => c.id);
+      if (availableIds.length === 0) {
+        alert("Chưa nạp được file vụ án nào! Hãy đặt ít nhất ./cases/case01.js vào đúng thư mục rồi tải lại trang.");
+        return;
+      }
       let lastPlayed = "";
       try { lastPlayed = localStorage.getItem(LAST_CASE_KEY) || ""; } catch (e) {}
 
@@ -1333,6 +1170,10 @@
           state.caseId = room.caseId;
           state.variant = room.variant;
           state.code1 = room.code1 || "4729";
+          if (getSortedCases().length === 0) {
+            alert("Chưa nạp được hồ sơ vụ án từ ./cases/. Hãy kiểm tra lại thư mục ./cases/ rồi tải lại trang.");
+            return;
+          }
           const seedKey = room.shuffleSeed || `${code}_${room.caseId}_${room.variant}`;
           const caseData = getPreparedCase(room.caseId, room.variant, state.code1, seedKey);
 
@@ -1387,6 +1228,10 @@
     // ==================== 7. ĐỌC THỬ 1 MÁY ====================
     window.startSoloTest = function(roleKey) {
       const cId = document.getElementById("demoCasePick").value;
+      if (!cId || !window.CASE_BANK[cId]) {
+        alert("Chưa nạp được file vụ án nào! Hãy đặt ít nhất ./cases/case01.js vào đúng thư mục rồi tải lại trang.");
+        return;
+      }
       const vKey = document.getElementById("demoVariantPick").value;
       const accOn = document.getElementById("demoAccomplicePick").value === "on";
       const apPick = Number(document.getElementById("demoApPick").value) || 5;
