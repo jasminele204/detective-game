@@ -3,182 +3,201 @@ window.CASE_BANK = window.CASE_BANK || {};
 window.CASE_BANK["case18"] = {
   id: "case18",
   order: 18,
-  menuTitle: "Vụ 18: Bệnh Viện Tâm Thần Bỏ Hoang (Phòng Cách Ly Số 04)",
-  build: function(variant, code1) {
-    const p12 = code1.slice(0, 2);
-    const p3 = code1.slice(2, 3);
-    const p4 = code1.slice(3, 4);
-
+  noLocks: true,
+  formatVersion: "v1",
+  menuTitle: "Vụ 18: Bệnh Viện Tâm Thần Bỏ Hoang (Format v1)",
+  build: function(variant, _legacyCode) {
     const base = {
-      tag: "HỒ SƠ #18 • BỆNH VIỆN TÂM THẦN PHÁP CỔ — PHÒNG CÁCH LY SỐ 04",
-      title: "ĐÊM CÚP ĐIỆN & BỆNH NHÂN SỐ 04 TRỞ VỀ",
-      intro: "Khu bệnh viện tâm thần thời Pháp bỏ hoang suốt 20 năm chìm giữa màn sương núi dày đặc; dọc bức tường vôi hành lang tầng 3 loang lổ hàng trăm vết móng tay cào xước đếm đi đếm lại dòng số '4 - 4 - 4 - 4'. Nhóm 5 người (nhà đầu tư và ê-kíp livestream khám phá tâm linh) tổ chức đêm thử thách quay phim trực tiếp tại Phòng Cách Ly Số 04 — căn phòng bọc đệm da mục nát nơi 'Bệnh nhân số 0' từng gào thét chết bí ẩn 20 năm trước. Đúng 01:10, quá giờ thử thách nhưng không thấy nhà đầu tư Đặng Minh Triết (39 tuổi — kẻ vừa mua lại khu đất bệnh viện) mở cửa, cả nhóm phá chốt sắt cánh cửa nặng trịch thì chết đứng: Triết nằm gục giữa vòng phấn sao năm cánh, cả 4 móng tay bàn tay phải rách toạc rỉ máu vì cào nát vách đệm, cạnh chân là chiếc lọ ete cổ vỡ nắp và máy cassette vẫn rè rè lặp lại đoạn băng rợn người: 'Đừng quay đầu... số 04 đang đứng sau lưng mày...'",
+      noLocks: true,
+      tag: "HỒ SƠ #18 • BỆNH VIỆN TÂM THẦN BỎ HOANG • FORMAT V1",
+      title: "ĐÊM CÚP ĐIỆN & PHÒNG CÁCH LY SỐ 04",
+      intro: "Khu bệnh viện tâm thần thời Pháp bỏ hoang suốt 20 năm chìm giữa màn sương núi đặc quánh; dọc bức tường vôi hành lang tầng 3 còn loang lổ nhiều vết móng tay cũ cào số '4'. Nhóm 5 người (nhà đầu tư và ê-kíp quay khám phá) tổ chức đêm ghi hình tại Phòng Cách Ly Số 04 — căn phòng bọc đệm da mục nát nơi 'Bệnh nhân số 0' từng chết bí ẩn 20 năm trước. Sương núi cắt sóng di động, nhưng thiết bị ghi hình, cảm biến môi trường và đồng hồ cá nhân vẫn lưu nhật ký ngoại tuyến. Đúng 01:10, quá giờ thử thách mà không thấy nhà đầu tư Đặng Minh Triết (39 tuổi, mắc tiểu đường lâu năm) đáp lời, cả nhóm phá chốt sắt cánh cửa nặng thì chết lặng: Triết gục chết giữa vòng phấn sao năm cánh, 4 móng tay phải rách toạc rỉ máu vì cào nát vách đệm, cạnh chân là chiếc lọ ete cổ vỡ nắp và máy cassette vẫn rè rè lặp tiếng thì thầm.",
       timeline: [
-        "23:30 — Cả nhóm 5 người (Triết, Bác sĩ Khánh, Mai, Tùng, Thư) tập kết ở hành lang tầng 3 khu bệnh viện tâm thần bỏ hoang.",
-        "23:45 — Triết (người bị tiểu đường lâu năm luôn mang theo bút tiêm cá nhân) thấy choáng nhẹ nên nhờ Bác sĩ Khánh kiểm tra hộp bút tiêm; cùng lúc Mai đưa cốc trà gừng nóng còn Thư vẽ vòng phấn trấn hồn.",
-        "00:00 — Triết tự bước vào Phòng Cách Ly Số 04 thực hiện thử thách ở một mình 30 phút (đem theo máy cassette đạo cụ, bút tiêm tiểu đường và camera ngực); cánh cửa sắt nặng khép kín từ ngoài.",
-        "00:30 — Một tiếng rít kim loại chói óc vang vọng dọc tầng 3 khi nắp ống thông gió cũ trên trần bật mở, cùng lúc máy phát điện dự phòng gầm lên quá tải làm cả dãy nhà chìm trong ánh đèn đỏ khẩn cấp chớp tắt suốt 7 phút (00:30–00:37).",
-        "01:10 — Quá giờ kết thúc nhưng gọi qua ô kính lưới không thấy động tĩnh, cả nhóm dùng xà beng cạy chốt sắt mở cửa và phát hiện thi thể Triết."
+        "23:30 — Cả 4 thành viên (Bác sĩ Khánh, Mai, Tùng, Thư) tập kết cùng Triết tại hành lang tầng 3 khu bệnh viện bỏ hoang.",
+        "23:45 — Triết thấy hơi choáng nên nhờ Bác sĩ Khánh kiểm tra hộp bút tiêm tiểu đường dự phòng; cùng lúc Mai đưa cốc trà gừng nóng còn Thư vẽ vòng phấn trước cửa Phòng 04.",
+        "00:00 — Triết bước vào Phòng Cách Ly Số 04 quay thử thách một mình (mang theo máy cassette đạo cụ, bút tiêm tiểu đường và máy đo môi trường); cánh cửa sắt khép kín từ ngoài.",
+        "00:30 — Một tiếng rít kim loại chói óc vang dọc tầng 3 khi nắp ống thông gió cũ bật nhẹ, cùng lúc máy phát tầng 2 quá tải khiến cả hành lang chớp đèn đỏ khẩn cấp suốt 7 phút (00:30–00:37).",
+        "01:10 — Gọi qua ô kính lưới không thấy động tĩnh, cả nhóm dùng xà beng cạy chốt sắt mở cửa và phát hiện thi thể."
       ],
       suspects: [
-        { id: "BacSiKhanh", name: "Bác sĩ Khánh (Con trai cố Viện trưởng cũ — 44 tuổi)", desc: "Giữ chùm chìa khóa bảo trì bệnh viện cũ và hiểu rõ đường ống thông gió nối từ Phòng 03 sang Phòng 04. Chính tay kiểm tra hộp bút tiêm tiểu đường của Triết lúc 23:45; cha ông từng tự tử cách đây 20 năm sau bê bối quanh Bệnh nhân số 0." },
-        { id: "Mai", name: "Mai (Nữ streamer kinh dị nổi tiếng — 27 tuổi)", desc: "Người thách thức Triết quay solo trong Phòng 04 và đưa cốc trà gừng nóng lúc 23:45. Đang bị Triết giữ video riêng tư ép quảng cáo dự án bất động sản lừa đảo nếu không sẽ tung lên mạng." },
-        { id: "Tung", name: "Tùng (Thợ quay phim kiêm kỹ thuật âm thanh — 32 tuổi)", desc: "Quản lý toàn bộ đạo cụ kinh dị gồm băng cassette lặp tiếng ma, lọ ete cổ và thùng băng khô CO₂ tạo khói trắng. Bị Triết quỵt 1,5 tỷ tiền công và sỉ nhục ngay trước đoàn quay." },
-        { id: "Thu", name: "Thư (Nhà ngoại cảm kiêm biên kịch ma quái — 35 tuổi)", desc: "Vẽ vòng phấn sao năm cánh rợn người trước cửa Phòng 04 và mang lọ dầu trừ tà bên mình. Ít ai biết chị gái ruột của Thư chính là 'Bệnh nhân số 0' từng chết thảm trong căn phòng này 20 năm trước!" }
+        {
+          id: "BacSiKhanh",
+          name: "Bác sĩ Khánh (Con trai cố Viện trưởng cũ)",
+          desc: "Giữ chùm chìa khóa bảo trì, rành cấu trúc ống gió nối Phòng 03 sang Phòng 04. Chính tay cầm hộp bút tiêm tiểu đường của Triết lúc 23:45; cha ông từng tự tử sau bê bối Bệnh nhân số 0 cách đây 20 năm."
+        },
+        {
+          id: "Mai",
+          name: "Mai (Nữ streamer kinh dị)",
+          desc: "Người thách Triết quay một mình trong Phòng 04 và trực tiếp đưa cốc trà gừng nóng lúc 23:45. Đang bị Triết giữ đoạn video riêng tư ép quảng cáo dự án bất động sản tai tiếng nếu không sẽ tung ra sáng mai."
+        },
+        {
+          id: "Tung",
+          name: "Tùng (Thợ quay phim kiêm kỹ thuật)",
+          desc: "Quản lý toàn bộ đạo cụ gồm băng cassette ma, lọ ete cổ và thùng 15kg băng khô CO₂ tạo khói. Bị Triết quỵt 1,5 tỷ tiền công kỹ thuật và dọa khởi kiện vi phạm hợp đồng vào sáng mai."
+        },
+        {
+          id: "Thu",
+          name: "Thư (Nhà ngoại cảm kiêm biên kịch)",
+          desc: "Vẽ vòng phấn sao năm cánh trước cửa Phòng 04 và mang đôi găng len cùng lọ dầu trừ tà trong túi vải. Ít ai biết chị gái ruột của cô chính là 'Bệnh nhân số 0' từng chết thảm tại chính căn phòng này 20 năm trước."
+        }
       ],
       methods: [
-        { id: "InsulinOverdose", label: "Tráo bút tiêm tiểu đường bằng Insulin liều cực đại (500 IU) gây hạ đường huyết ảo giác kinh hoàng rồi hôn mê ngừng thở" },
-        { id: "DryIceCO2", label: "Chèn chốt ngoài rồi đổ 15kg băng khô CO₂ xuống ống thông gió trần Phòng 04 tạo khói lạnh ngạt thở thiếu oxy cấp tính" },
-        { id: "GhostPanic", label: "Bị ám ảnh vòng phấn, tiếng băng cassette và linh hồn Bệnh nhân số 0 hù dọa phát điên cào tường vỡ tim" }
+        { id: "InsulinOverdose", label: "Đánh tráo lõi bút tiêm tiểu đường bằng Insulin tác dụng cực nhanh liều tử thần (500 IU/mL) gây hạ đường huyết ảo giác rồi hôn mê ngừng thở" },
+        { id: "DryIceCO2", label: "Chèn nêm cửa sắt rồi đổ 15kg băng khô CO₂ qua ống thông gió trần Phòng 04 tạo khí nặng đẩy sạch oxy gây ngạt cấp tính" },
+        { id: "EtherInhalation", label: "Khuếch tán hơi ete công nghiệp kết hợp thuốc an thần trong trà gừng gây ức chế hô hấp sâu trong phòng kín" }
       ],
       motives: [
-        { id: "FatherScandal", label: "Ngăn Triết công bố hồ sơ gốc phơi bày việc người cha cố Viện trưởng làm giả bệnh án giết chết Bệnh nhân số 0" },
-        { id: "PatientZeroSister", label: "Trả thù cho chị gái ruột (Bệnh nhân số 0) bị gia đình Triết bỏ mặc chết thảm và mua rẻ cả khu bệnh viện 20 năm trước" },
-        { id: "DebtBlackmail", label: "Thoát khỏi video uy hiếp sự nghiệp streamer hoặc trả thù chuyện bị quỵt 1,5 tỷ tiền công kỹ thuật" }
+        { id: "FatherScandal", label: "Ngăn Triết công bố hồ sơ gốc phơi bày việc cố Viện trưởng làm giả bệnh án giết chết Bệnh nhân số 0" },
+        { id: "PatientZeroSister", label: "Trả thù cho chị gái ruột (Bệnh nhân số 0) bị gia đình Triết bưng bít cái chết thảm để thâu tóm đất bệnh viện" },
+        { id: "DebtBlackmail", label: "Chặn video uy hiếp sự nghiệp streamer hoặc trả thù chuyện bị quỵt 1,5 tỷ tiền công kỹ thuật" }
       ],
       locations: [
-        { id: "loc1", name: "1. Phòng Cách Ly Số 04, vách đệm cào rách, rãnh thoát sàn & thi thể" },
-        { id: "loc2", name: "2. Phòng 03 liền kề, đường ống thông gió trần & thùng đạo cụ băng khô" },
+        { id: "loc1", name: "1. Phòng Cách Ly Số 04, vách đệm cào rách & quanh thi thể" },
+        { id: "loc2", name: "2. Phòng 03 liền kề, ống thông gió trần & thùng đạo cụ băng khô" },
         { id: "loc3", name: "3. Hộp bút tiêm của Triết, túi thuốc Bác sĩ Khánh & cốc trà gừng" },
-        { id: "loc4", name: "4. Phòng máy phát điện tầng 2 & hành lang đặt camera góc rộng" },
-        { id: "loc5", name: "5. Phòng lưu trữ bệnh án cũ tầng 3 & hòm sắt Bệnh nhân số 0" }
-      ],
-      lock1Title: "Hòm sắt hồ sơ mật 'Bệnh nhân số 0' tại phòng lưu trữ (Khóa 4 chữ số)",
-      lock1Prompt: "Ghép 4 chữ số mật mã nằm rải rác trong hồ sơ nhóm điều tra (tránh nhầm với Phòng 04 hay 20 năm):"
+        { id: "loc4", name: "4. Phòng máy phát tầng 2, bàn dựng & góc đặt máy quay hành lang" },
+        { id: "loc5", name: "5. Phòng lưu trữ bệnh án tầng 3 & hồ sơ các nghi phạm" }
+      ]
     };
 
+    // =========================================================================
+    // NHÁNH A: BÁC SĨ KHÁNH — INSULIN OVERDOSE — FATHER SCANDAL
+    // =========================================================================
     if (variant === "A") {
       return {
         ...base,
-        code1,
-        code2: "0022",
         solution: { suspect: "BacSiKhanh", method: "InsulinOverdose", motive: "FatherScandal" },
-        twistText: "Khi điều tra viên nhặt hộp bút tiêm tiểu đường rơi lăn sát chân bàn gãy trong Phòng 04, dưới ánh đèn pin rọi ngang lộ ra thân ống thuốc bên trong có nhãn mờ dán đè bằng băng keo y tế trắng — bóc ra là vạch đỏ đậm 'INSULIN ULTRA-RAPID CONCENTRATED (500 IU/mL)' còn trống rỗng hoàn toàn! Cả đội được cộng thêm +1 lượt khám nghiệm.",
-        lock1Unlocked: `Mở được hòm sắt Bệnh nhân số 0 (mã ${code1})! Bên trong lộ ra 2 bí mật kinh hoàng: (1) Tập giấy khai sinh chứng minh gia đình Triết năm xưa chỉ mới mua lại tòa nhà qua đấu giá năm ngoái chứ không liên quan tới cái chết của chị gái Thư (Thư hoàn toàn oán nhầm người!); (2) Ngược lại, hồ sơ gốc năm 2006 vạch trần chính cha ruột của <strong>Bác sĩ Khánh</strong> (cố Viện trưởng) đã tiêm nhầm thuốc thí nghiệm làm chết Bệnh nhân số 0 rồi làm giả giấy chứng tử để che đậy — và Triết vừa đe dọa công bố hồ sơ này sáng mai để ép Khánh bán rẻ đất cổ! Kèm theo là <strong>chiếc máy ghi âm mini trong bìa hồ sơ khóa 4 số</strong> dán giấy: <em>"Mật khẩu = Giờ:Phút (HHMM) chính xác lúc Triết ngừng thở."</em>`,
-        lock2Title: "Máy ghi âm mini trong hòm sắt bệnh án (HHMM)",
-        lock2Prompt: "Suy luận đúng mốc giờ:phút (4 số liền nhau) lúc nạn nhân tử vong từ mốc ống gió rít mở & đèn đỏ chớp (00:30) và kết quả pháp y:",
-        lock2Unlocked: "Giải mã máy ghi âm (00:22)! Lúc 00:05 vang lên tiếng Triết bấm 'tách' chiếc bút tiêm trước khi ngồi xuống ghế. Tới 00:14, hơi thở hắn bắt đầu rối loạn hoảng sợ dữ dội, giọng run lẩy bẩy giữa tiếng băng cassette rè rè: <em>'Mồ hôi lạnh vã hết rồi... mắt mờ... bóng đen cao nghêu đang bò từ trần xuống... cút ra... không!'</em> — tiếng cào cấu điên cuồng toạc cả 4 móng tay lên vách đệm da vang rát rồi đổ gục ngừng thở lúc 00:22! Tám phút sau (00:30), ngoài hành lang mới vang tiếng máy phát quá tải chớp đèn đỏ và tiếng cửa phòng lưu trữ bên cạnh khép lại kèm giọng <strong>Bác sĩ Khánh</strong> trầm lạnh: <em>'Quỷ ám hay Insulin thì khi mày chết đi cũng chẳng ai moi được bệnh án của bố tao nữa!'</em>",
-        fullTruth: "<strong>Bác sĩ Khánh (Con trai cố Viện trưởng)</strong> là hung thủ. Bị Triết dùng hồ sơ gốc bê bối năm 2006 của người cha uy hiếp danh dự gia đình, Khánh đã chuẩn bị một cú ám sát y khoa hoàn hảo lợi dụng không khí ma quái của bệnh viện tâm thần. Lúc 23:45 khi Triết nhờ kiểm tra hộp bút tiêm tiểu đường dự phòng, Khánh lén đánh tráo lõi thuốc thường bằng dung dịch <strong>Insulin tác dụng cực nhanh liều tử thần (500 IU)</strong>! Đúng 00:05 trong Phòng 04 khóa kín, Triết tự tiêm liều quen thuộc. Hạ đường huyết cực đoan (<em>dịch kính nhãn cầu tụt xuống 0,7 mmol/L!</em>) gây vã mồ hôi lạnh, rối loạn tâm thần và <strong>ảo giác thị giác kinh hoàng</strong> khiến nạn nhân thực sự nhìn thấy 'ma quỷ bò quanh phòng', điên cuồng cào rách 4 móng tay lên vách đệm trước khi hôn mê co giật tử vong lúc <strong>00:22</strong> (8 phút TRƯỚC cú nổ đèn đỏ 00:30!). Chiếc lọ ete cũ và vòng phấn trên sàn chỉ là đạo cụ dựng cảnh ma quái đánh lạc hướng!",
+        fullTruth: "<strong>Bác sĩ Khánh (Con trai cố Viện trưởng)</strong> là hung thủ — lúc <strong>23:45–23:49</strong> khi cầm riêng hộp bút tiêm của Triết ra góc hành lang, ông lén đánh tráo lõi thuốc thường bằng <strong>Insulin tác dụng cực nhanh liều tử thần (500 IU/mL)</strong> dán đè băng keo y tế che vạch đỏ, khiến Triết tự tiêm lúc 00:05 rồi rơi vào cơn hạ đường huyết ảo giác tự cào rách móng tay và tử vong lúc <strong>00:22</strong>, nhằm <strong>ngăn Triết tung hồ sơ gốc vụ cha mình làm giả bệnh án Bệnh nhân số 0 vào sáng mai</strong>.",
+        deductionSteps: [
+          "Chốt thủ pháp (Pháp y + Hiện trường): Phổi sạch hơi ete, không có bỏng lạnh CO₂, sàn Phòng 04 ấm khô và thùng 15kg băng khô ở Phòng 03 còn nguyên niêm phong. Ngược lại, xét nghiệm dịch kính nhãn cầu thấy đường huyết tụt về mức tử thần 0,7 mmol/L kèm Insulin ngoại sinh tăng vọt và nốt kim mới rỉ huyết thanh trên bụng phải; nạn nhân ngừng thở khung 00:20–00:24 (trước cú chớp đèn đỏ 00:30). Dưới ghế Phòng 04 rơi thân bút tiêm có mảnh băng keo trắng dán đè lên vạch đỏ '500 IU/mL'.",
+          "Gỡ bẫy Mai (mồi nhiễu đồ uống): Cốc trà gừng và dịch dạ dày sạch hoàn toàn không có thuốc an thần; việc Mai rời bàn dựng lúc 00:08–00:11 chỉ để xóa đoạn clip cãi nhau nháp trong thẻ máy quay dự phòng.",
+          "Gỡ bẫy Tùng (mồi nhiễu đạo cụ): Lọ ete cổ đã bay hơi khô bụi nhiều năm chỉ là đạo cụ quay phim; thùng băng khô 15kg còn nguyên vẹn; Tùng xuống kiểm tra máy phát tầng 2 từ 00:24 (sau khi nạn nhân đã gục chết).",
+          "Gỡ bẫy Thư (mồi nhiễu mất người thân): Dù chị gái cô là Bệnh nhân số 0 và cô nói dối đã lẻn vào phòng lưu trữ lúc 00:18–00:26, hồ sơ lưu trữ xác nhận gia đình Triết chỉ mới mua lại tòa nhà qua đấu giá năm ngoái (không dính líu thảm kịch 20 năm trước) và Thư chưa từng chạm vào hộp bút tiêm của Triết.",
+          "Bắt lỗi Bác sĩ Khánh bằng ghép chéo: Khánh khẳng định chỉ nhìn lướt hộp bút tiêm 30 giây ngay trước mặt mọi người — nhưng cả Mai và Tùng nhớ rõ ông cầm riêng hộp bút ra góc khuất hành lang suốt 4 phút (23:45–23:49). Trong túi thuốc da của Khánh cất giấu đúng lõi Insulin tiêu chuẩn có dán mã đơn của Triết và cuộn băng keo y tế trắng xé nham nhở trùng khớp mép băng dán đè trên thân bút trong Phòng 04.",
+          "Chốt động cơ: Phòng lưu trữ có cả 4 tài liệu hẹn giải quyết sáng mai; riêng hồ sơ gốc năm 2006 vạch trần cố Viện trưởng (cha Khánh) tiêm nhầm thuốc thí nghiệm làm chết Bệnh nhân số 0 rồi sửa bệnh án, kèm bản in email Triết đòi công bố sáng mai."
+        ],
         roles: {
           detective: {
             badge: "ĐIỀU TRA VIÊN HIỆN TRƯỜNG",
-            title: "Khám nghiệm Phòng 04, đường ống & bút tiêm",
-            brief: "Bạn phụ trách kiểm tra vách đệm, ống thông gió Phòng 03, hộp bút tiêm và hồ sơ các nghi phạm.",
-            secret: "Nhà ngoại cảm Thư có chị gái chết trong phòng này còn thùng băng khô CO₂ của Tùng nằm ngay sát bên — hãy kiểm tra trực tiếp lòng ống thông gió và hộp bút tiêm của Triết trước!",
+            title: "Khám nghiệm vật chứng & dấu vết",
+            brief: "Đọc dấu vết vật lý tại Phòng 04, ống gió Phòng 03, hộp bút tiêm, phòng máy và tủ lưu trữ.",
+            secret: "Đừng bị lọ ete vỡ nắp hay vòng phấn ma quái đánh lạc hướng — hãy đối chiếu xem món đạo cụ nào thực sự còn nguyên vẹn và vật nào đã bị tráo đổi.",
             clues: {
-              loc1: "Phát hiện lật mặt ma quái: Sàn đá dưới rãnh thoát nước Phòng 04 hoàn toàn ấm bình thường (KHÔNG có vết sương giá băng khô nào!) và trên cổ chân nạn nhân cũng không có bỏng lạnh. Thay vào đó, kẹp dưới chiếc ghế gỗ là thân bút tiêm tiểu đường vừa bị tráo ống thuốc nhãn đỏ đậm 'INSULIN 500 IU/mL'! Khắc chìm dưới mặt trong cửa sắt Phòng 04: '2 số đầu hòm sắt bệnh án là 2 số cuối năm xảy ra thảm kịch Bệnh nhân số 0: " + p12 + "' (tránh nhầm Phòng 04 hay 20 năm).",
-              loc2: "Kiểm tra thùng băng khô CO₂ đạo cụ ở Phòng 03: thùng còn nguyên niêm phong lạnh và nặng đủ 15kg (hoàn toàn chưa bị đổ đi!); lòng ống thông gió trần phủ kín mạng nhện nguyên vẹn!",
-              loc3: "Trong túi thuốc da của Bác sĩ Khánh cất giấu một ống thuốc Insulin nguyên bản chưa dùng của chính Triết (vỏ bút mới tinh vẫn còn tên Triết dán trên thân) và 1 hộp kim tiêm vừa bóc!",
-              loc4: "Chiếc lọ ete cổ vỡ nắp cạnh chân Triết đã bay hơi khô kiệt bụi bám nhiều năm — chỉ là đạo cụ Tùng nhặt ở kho đặt vào quay phim cho ghê rợn!",
-              loc5: "Dưới gầm tủ bệnh án tầng 3 có bản photo email Triết gửi đe dọa Khánh: 'Sáng mai tao tung hồ sơ giả mạo của bố mày ra báo chí nếu không nhượng toàn bộ phần đất này!'"
+              loc1: "Sàn đá và rãnh thoát nước Phòng 04 hoàn toàn ấm khô, không có sương lạnh hay dấu nêm cấn dưới mép cửa sắt. Chiếc lọ ete cổ vỡ nắp cạnh chân nạn nhân khô cong, đáy đóng lớp bụi dày nhiều năm. Kẹp sâu dưới chân ghế gỗ là thân bút tiêm tiểu đường rỗng ruột, trên thân bị dán đè một mẩu băng keo y tế trắng xé nham nhở che vạch đỏ '500 IU/mL'.",
+              loc2: "Thùng giữ nhiệt đạo cụ của Tùng ở Phòng 03 vẫn còn nguyên tem dán lạnh và nặng đủ 15kg băng khô CO₂ chưa hề bị mở. Soi đèn vào lòng ống thông gió trần nối sang Phòng 04 thấy màng mạng nhện cũ bám dày đặc không có dấu vết cọ quẹt.",
+              loc3: "Ngăn đáy túi thuốc da của Bác sĩ Khánh cất 1 lõi ống Insulin liều tiêu chuẩn còn nguyên nắp, trên thân vẫn dán mã đơn thuốc ghi tên 'Đặng Minh Triết', nằm cạnh một cuộn băng keo y tế trắng có đầu băng xé nham nhở cùng kích cỡ với mẩu băng trên bút tiêm trong Phòng 04.",
+              loc4: "Dưới phòng máy phát tầng 2, dây curoa cũ bị trượt gây quá tải lúc 00:30 hoàn toàn tự nhiên, không có dấu vết phá hoại. Ở bàn dựng tầng 3, một thẻ nhớ máy quay phụ bị rút vội nằm lẫn dưới tập kịch bản.",
+              loc5: "Trong phòng lưu trữ tầng 3 đặt 4 bìa hồ sơ Triết đánh dấu hạn '09:00 sáng mai': (1) Hồ sơ gốc năm 2006 ghi cố Viện trưởng tiêm nhầm thuốc thí nghiệm làm chết Bệnh nhân số 0 rồi làm giả giấy chứng tử (kèm bản in email đe dọa Khánh); (2) Biên bản đấu giá năm ngoái chứng minh nhà Triết mới mua khu đất gần đây; (3) Hợp đồng phạt 1,5 tỷ nhắm vào Tùng; (4) Ảnh cắt từ video riêng tư của Mai."
             }
           },
           forensic: {
             badge: "BÁC SĨ PHÁP Y",
-            title: "Giám định tử thi & độc chất học",
-            brief: "Bạn phụ trách xét nghiệm dịch kính nhãn cầu, phân biệt sốc Insulin với ngạt khí CO₂ hay ngộ độc ete và tính giờ chết.",
-            secret: "CẢNH BÁO PHÁP Y: Xét nghiệm ĐƯỜNG HUYẾT TRONG DỊCH KÍNH MẮT (Vitreous Humor) là chìa khóa vàng duy nhất để bắt tại trận thủ phạm dùng Insulin giấu xác trong màn kịch ma ám!",
+            title: "Giám định tử thi & độc chất",
+            brief: "Phân tích dịch kính nhãn cầu, nguyên nhân ảo giác cào tường và xác định chính xác khung giờ tử vong.",
+            secret: "Ba giả thuyết (sốc Insulin, ngạt CO₂, hít ete) để lại dấu ấn sinh học hoàn toàn khác nhau — đặc biệt hãy nhìn kỹ kết quả đường huyết dịch kính mắt và giờ chết.",
             clues: {
-              loc1: "Kết luận chấn động: Quanh mũi miệng và phổi nạn nhân sạch sẽ, KHÔNG có dư lượng hơi ete hay dấu hiệu ngạt thiếu oxy CO₂, trên cổ chân không có vết bỏng lạnh! Thay vào đó, cơ thể Triết đẫm mồ hôi lạnh đặc quánh; chọc hút xét nghiệm nhanh DỊCH KÍNH NHÃN CẦU (Vitreous Humor) phát hiện nồng độ đường huyết rơi thẳng về mức tử thần 0,7 mmol/L (trong khi bình thường phải 4–6 mmol/L!), kèm mức Insulin ngoại sinh trong máu cao gấp 40 lần bình thường! Hạ đường huyết cấp gây ảo giác thị giác khủng khiếp khiến ông TỰ CÀO RÁCH 4 MÓNG TAY! Dựa vào thân nhiệt, nạn nhân đã ngừng thở TRƯỚC cú sập đèn đỏ (00:30) đúng 8 phút!",
-              loc2: "Xét nghiệm nhanh cốc trà gừng nóng Mai đưa lúc 23:45 và dịch dạ dày nạn nhân: 100% là trà gừng đường sạch, hoàn toàn không có chất độc hay thuốc an thần!",
-              loc3: "Trên vùng da bụng phải phát hiện một nốt kim tiêm siêu nhỏ mới tinh còn rỉ giọt huyết thanh (vị trí Triết tự bấm bút tiêm lúc 00:05!). Dán dưới nắp hộp đựng găng y tế tại quầy hành lang ghi: 'Chữ số thứ 3 hòm sắt bệnh án là " + p3 + "'.",
-              loc4: "Các mảnh móng tay nạn nhân rách toạc dính toàn vải đệm da mục của tường Phòng 04 chứ không dính da người — khẳng định không hề có giằng co tay đôi trong phòng!",
-              loc5: "Khám bàn tay của cả 4 nghi phạm không ai có vết cào hay bỏng lạnh băng khô."
+              loc1: "Đường thở và phổi nạn nhân sạch, không có mùi ete hay chấm xuất huyết ngạt thiếu oxy; cổ chân và lưng hoàn toàn không có vết bỏng lạnh. Trái lại, cơ thể Triết đẫm mồ hôi lạnh đặc quánh; chọc hút dịch kính nhãn cầu (Vitreous Humor) cho thấy đường huyết tụt xuống mức tử thần 0,7 mmol/L (bình thường 4–6 mmol/L) kèm nồng độ Insulin ngoại sinh tăng vọt. Nạn nhân ngừng thở trong khung 00:20–00:24.",
+              loc2: "Các mảnh móng tay nạn nhân rách toạc chỉ kẹt vụn da đệm mục của tường Phòng 04, không có tế bào da người lạ. Hạ đường huyết kịch phát gây rối loạn tâm thần và ảo giác thị giác dữ dội khiến nạn nhân tự cào tường trong cơn hoảng loạn rồi hôn mê.",
+              loc3: "Thử nhanh cốc trà gừng còn thừa của Mai và dịch dạ dày nạn nhân: hoàn toàn là trà gừng đường thông thường, âm tính với thuốc an thần, ete hay độc chất đường uống. Riêng vùng da bụng phải nạn nhân có một nốt kim tiêm siêu nhỏ mới tinh còn rỉ giọt huyết thanh.",
+              loc4: "Chiếc lọ dầu trừ tà trong túi vải Thư chỉ là tinh dầu tràm pha vỏ quế, hoàn toàn vô hại. Kiểm tra áo khoác và balo Tùng chỉ thấy pin dự phòng, cuộn băng cassette và dây nối micro.",
+              loc5: "Quan sát hai bàn tay của 4 nghi phạm dưới ánh đèn pin: không ai có vết cào giằng co hay vết đỏ rộp bỏng lạnh; riêng đầu ngón trỏ phải của Bác sĩ Khánh còn dính một vệt keo dính mảnh kiểu băng keo y tế mới xé."
             }
           },
           profiler: {
             badge: "CÁN BỘ THẨM VẤN",
-            title: "Thẩm vấn lời khai & đối chiếu ngoại phạm",
-            brief: "Bạn phụ trách đối chiếu lời khai quanh mốc 23:45 và 00:20, đồng thời bóc tách vết nhơ 20 năm của cố Viện trưởng.",
-            secret: "Nhà ngoại cảm Thư nhìn đầy ma mị và đầy thù hận — hãy kiểm tra xem AI có ngoại phạm sắt đá từ 00:02 đến 00:45 qua camera góc rộng của Tùng!",
+            title: "Thẩm vấn & đối chiếu ngoại phạm",
+            brief: "Khai thác lời khai từng mốc phút — cả 4 người đều có việc giấu kín trong đêm quay phim.",
+            secret: "Cả Thư, Mai lẫn Tùng đều có hành tung đáng ngờ ở những khung giờ khác nhau — hãy kiểm tra xem ai nói dối về khoảng thời gian cầm hộp bút tiêm lúc 23:45.",
             clues: {
-              loc1: "Mai, Tùng và nhà ngoại cảm Thư có chứng cứ ngoại phạm vững chắc: từ 00:02 đến 00:45 cả ba ngồi ngay trước ống kính máy quay góc rộng đặt ở bàn dựng đạo cụ cuối hành lang tầng 3 tranh luận kịch bản và kiểm tra micro (không một ai bước lại gần Phòng 04 hay Phòng 03!).",
-              loc2: "Bác sĩ Khánh là người duy nhất không ngồi trước máy quay từ 23:45 đến 00:35: ông ta khai mình xuống phòng lưu trữ đối diện sửa chốt tủ thuốc — và cũng chính ông là người cầm riêng hộp bút tiêm của Triết suốt 5 phút trước khi Triết bước vào Phòng 04 lúc 00:00!",
-              loc3: "Nữ streamer Mai khóc lóc thú nhận đúng là bị Triết ép quảng cáo dự án, nhưng khẳng định cốc trà gừng sạch hoàn toàn; còn Thư lạnh lùng giải thích cô vẽ vòng phấn chỉ để tự trấn an và dọa Triết chứ không hề biết Triết bị tráo thuốc!",
-              loc4: "Bác bảo vệ già canh cổng khu bỏ hoang nhớ rõ: 'Chữ số cuối mật mã hòm sắt bệnh án là số chiếc giường sắt còn nguyên vẹn ở Phòng 04 cũ trước khi tháo — đúng " + p4 + " chiếc'. Ngoài ra Tùng nhớ rõ lúc 23:42 thấy Bác sĩ Khánh rút từ túi áo ra một lọ thủy tinh nhỏ nhãn đỏ khi Triết quay lưng nghe điện thoại!",
-              loc5: "Khi bị đặt ống Insulin nguyên bản thật của Triết trước mặt, ánh mắt điềm tĩnh của Bác sĩ Khánh tối sầm lại: 'Bố tôi cống hiến cả đời cho bệnh viện này rồi chết trong nhục nhã... tôi không để thằng đầu cơ đó đào mồ cha tôi lên lần thứ hai!'"
+              loc1: "Bác sĩ Khánh khẳng định điềm tĩnh: 'Lúc 23:45 Triết đưa hộp bút tiêm nhờ kiểm tra, tôi chỉ mở nắp nhìn lướt khoảng 30 giây ngay trước mặt mọi người rồi trả lại nguyên vẹn. Từ lúc Triết vào phòng lúc 00:00 tôi đứng gần cửa phòng lưu trữ chứ không đi đâu xa.'",
+              loc2: "Mai thú nhận mình đã nói dối lúc đầu khi bảo không rời bàn dựng: từ 00:08 đến 00:11 cô lẻn ra sau tủ đạo cụ rút thẻ nhớ máy quay phụ xóa đoạn clip cãi nhau với Triết. Cô nhớ rất rõ lúc 23:45, khi Triết quay lưng nghe điện thoại, Bác sĩ Khánh đã cầm riêng hộp bút tiêm đi hẳn ra góc khuất hành lang chừng 4 phút mới quay lại.",
+              loc3: "Tùng thừa nhận chính anh đặt chiếc lọ ete khô cũ vào Phòng 04 để lên hình cho rợn người và đi xuống tầng 2 xem máy phát đang kêu gằn từ 00:24 đến 00:36. Anh cũng xác nhận lời Mai: lúc 23:47 anh thấy Bác sĩ Khánh lúi húi xé băng keo trong góc hành lang cạnh túi thuốc da.",
+              loc4: "Thư ban đầu khai ngồi yên trước vòng phấn suốt đêm, nhưng khi bị gặn hỏi mới thừa nhận từ 00:18 đến 00:26 cô lẻn vào phòng lưu trữ tầng 3 tìm hồ sơ cũ của chị gái mình — nhưng cô thề chưa từng chạm tay vào hộp bút tiêm hay đồ uống của Triết.",
+              loc5: "Nhắc đến lịch hẹn 09:00 sáng mai, cả 4 người đều biến sắc: Mai mếu máo sợ mất sạch sự nghiệp streamer; Tùng gằn giọng tức món nợ 1,5 tỷ; Thư siết chặt bàn tay khi nhắc chị gái nhưng lại khựng người ngỡ ngàng khi nghe nói nhà Triết mới đấu giá mua đất năm ngoái; riêng Bác sĩ Khánh siết chặt quai túi da, trầm giọng bảo không ai được phép đào bới danh dự người cha đã khuất của ông."
             }
           },
           cyber: {
             badge: "KỸ THUẬT VIÊN PHÁP CHỨNG SỐ",
-            title: "Camera ngực nạn nhân, livestream góc rộng & tin nhắn",
-            brief: "Bạn phụ trách đọc đồng hồ thông minh nạn nhân, đoạn thẻ nhớ camera hành lang và lịch sử mua thuốc.",
-            secret: "Đoạn thẻ nhớ máy quay góc rộng hành lang sẽ xác minh ngoại phạm hoàn hảo của cả ê-kíp trẻ và chỉ ra duy nhất ai vắng mặt!",
+            title: "Nhật ký đồng hồ, cảm biến & thiết bị ghi hình",
+            brief: "Đọc dữ liệu lạnh lùng từ đồng hồ sức khỏe, máy đo không khí, thẻ nhớ hành lang và điện thoại ngoại tuyến.",
+            secret: "Thiết bị đo môi trường và đồng hồ sức khỏe sẽ khóa chặt mốc phút tử vong — hãy ghép nó với lời khai về khoảng thời gian trước 00:00.",
             clues: {
-              loc1: "Đồng hồ thông minh trên tay Triết ghi nhận nhịp tim tăng đột ngột kèm vã mồ hôi run rẩy dữ dội lúc 00:15 (cơn hạ đường huyết ảo giác!), sau đó hôn mê tụt thẳng về 0 vào đúng 00:22 (TRƯỚC mốc ống gió rít mở & đèn đỏ chớp 00:30 đúng 8 phút!).",
-              loc2: "Camera góc rộng gắn trên chân máy của Tùng ghi hình liên tục Mai, Tùng và Thư ngồi trước màn hình đạo cụ từ 00:02 đến 00:45 — cả ba hoàn toàn ngoại phạm! Chỉ riêng Bác sĩ Khánh đứng khuất sau góc tường phòng lưu trữ!",
-              loc3: "Cảm biến oxy và CO₂ tích hợp trong máy đo môi trường đặt ở Phòng 04 (phục vụ livestream) vẫn hiển thị O₂ bình thường ở mức 20,8% suốt cả đêm — bác bỏ hoàn toàn giả thuyết ngạt khí CO₂!",
-              loc4: "Hóa đơn ví điện tử trên điện thoại Bác sĩ Khánh 3 ngày trước: mua chui 1 ống Insulin đậm đặc tốc độ nhanh 500 IU/mL từ hiệu thuốc tư nhân ngoại thành!",
-              loc5: "Ghi chú trong điện thoại Triết nêu quy tắc mở hòm sắt Bệnh nhân số 0: '2 số cuối năm xảy ra thảm kịch Bệnh nhân số 0 + số dán hộp găng y tế hành lang + số chiếc giường sắt cũ từng đặt ở Phòng 04'."
+              loc1: "Đồng hồ sức khỏe trên tay Triết ghi nhận nhịp tim bình thường tới 00:13, đột ngột tăng vọt kèm rung lắc mạnh lúc 00:15, rồi tụt sâu về trạng thái hôn mê và ngừng tim hẳn vào đúng 00:22 — sớm hơn cú chớp đèn đỏ 00:30 đúng 8 phút.",
+              loc2: "Nhật ký máy đo môi trường đặt trong Phòng 04 ghi nhận nhiệt độ duy trì ổn định 21°C, nồng độ O₂ suốt đêm giữ mức 20,8% và khí CO₂ dưới 0,06% — hoàn toàn không có sự tụt oxy hay sương lạnh nào vào khung 00:00–01:10.",
+              loc3: "Đoạn âm thanh thu được từ micro gắn ngực của Triết trước khi bị tiếng băng cassette lấn át có tiếng 'tách' quen thuộc của bút tiêm tiểu đường vào đúng 00:05, kèm tiếng lẩm bẩm 'tiêm sớm một mũi cho đỡ chóng mặt'.",
+              loc4: "Máy quay góc rộng gắn chân máy tại bàn dựng hành lang ghi rõ Tùng, Mai và Thư thay nhau đi lại quanh bàn dựng (Mai rời khung 00:08–00:11, Thư rời khung 00:18–00:26, Tùng xuống cầu thang lúc 00:24), trong khi góc đứng của Bác sĩ Khánh lúc 23:45–23:49 khuất sau cột tường cạnh túi thuốc da.",
+              loc5: "Trên điện thoại Triết lưu sẵn 3 bản nháp gửi lúc 09:00 sáng mai khi có sóng: (1) Tập ảnh scan hồ sơ gốc 2006 về cố Viện trưởng kèm dòng nhắn gửi Khánh; (2) Đơn khởi kiện tranh chấp hợp đồng gửi Tùng; (3) Đoạn video nháp dùng ép Mai ký hợp đồng quảng cáo."
             }
           }
         }
       };
     }
 
-    // NHÁNH B: THƯ (NHÀ NGOẠI CẢM — EM GÁI BỆNH NHÂN SỐ 0) — 15KG BĂNG KHÔ CO2 ĐỔ ỐNG GIÓ LÚC 00:30 TẠO KHÓI MA NGẠT THỞ
+    // =========================================================================
+    // NHÁNH B: THƯ — DRY ICE CO2 — PATIENT ZERO SISTER
+    // =========================================================================
     return {
       ...base,
-      code1,
-      code2: "0034",
       solution: { suspect: "Thu", method: "DryIceCO2", motive: "PatientZeroSister" },
-      twistText: "Khi điều tra viên cúi sát đèn xuống rãnh thoát sàn ẩm ướt bên trong Phòng Cách Ly Số 04, một luồng khí lạnh buốt vẫn còn bốc là là sát mặt gạch — và bám dày quanh lưới ống thông gió trần nhà là những TINH THỂ BĂNG TRẮNG ĐỤC VỪA TAN HẾT của Băng Khô (CO₂ rắn)! Cánh cửa sắt nặng bên ngoài còn mắc một chiếc nêm thép bị gõ chặt giữ kín hoàn toàn khe gió! Cả đội được cộng thêm +1 lượt khám nghiệm.",
-      lock1Unlocked: `Mở được hòm sắt Bệnh nhân số 0 (mã ${code1})! Bên trong phơi bày 2 sự thật rợn tóc gáy: (1) Giấy chứng tử cũ xác nhận cố Viện trưởng (bố Bác sĩ Khánh) thực ra đã cố cứu chữa Bệnh nhân số 0 nhưng bị gia đình nhà đầu tư cũ ép ỉm vụ việc (Bác sĩ Khánh đã minh oan cho cha từ lâu!); (2) Ngược lại, hồ sơ hành chính phanh phui chính công ty địa ốc của cha con <strong>Triết</strong> đã chi tiền bưng bít vụ tai nạn sập ống thông gió khiến cô gái trẻ <strong>Bệnh nhân số 0 — chị gái ruột của nhà ngoại cảm Thư</strong> — chết ngạt thảm thương trong Phòng 04 cách đây 20 năm rồi thâu tóm cả khu đất bệnh viện với giá rẻ mạt! Kèm theo là <strong>chiếc máy ghi âm mini trong bìa hồ sơ khóa 4 số</strong>: <em>"Mật khẩu = Giờ:Phút (HHMM) chính xác lúc Triết ngừng thở."</em>`,
-      lock2Title: "Máy ghi âm mini trong hòm sắt bệnh án (HHMM)",
-      lock2Prompt: "Suy luận đúng mốc giờ:phút (4 số liền nhau) lúc nạn nhân tử vong từ mốc ống gió rít mở & đèn đỏ chớp (00:30) và kết quả pháp y:",
-      lock2Unlocked: "Giải mã máy ghi âm (00:34)! Đúng 00:30 khi nắp ống thông gió rỉ sét trên trần bật mở với tiếng rít kim loại rợn người, vang lên tiếng đá rơi lộp bộp vào xô nước và làn khói lạnh trắng xóa xì ồ ạt xuống sàn phòng! Chỉ 1 phút sau (00:31) tiếng Triết gào thét cào toạc cả 4 móng tay lên cửa bọc đệm trong cơn đói khí kinh hoàng: <em>'Lạnh buốt quá... không thở được... ngực nổ tung rồi... ai chèn cửa sắt...'</em> — rồi tiếng lịm dần tắt thở lúc 00:34! Từ khe cửa sắt bên ngoài vọng vào giọng <strong>Thư</strong> thì thầm lạnh gáy giữa tiếng băng rè: <em>'Hai mươi năm trước chị tao cũng cào cửa căn phòng này gọi cứu mạng trong vô vọng y như mày đêm nay!'</em>",
-      fullTruth: "<strong>Thư (Nhà ngoại cảm — em gái ruột Bệnh nhân số 0)</strong> là hung thủ. Phát hiện chính gia đình Triết đã bưng bít cái chết thảm của chị gái mình 20 năm trước trong Phòng 04 để thâu tóm mảnh đất bệnh viện giá rẻ, Thư đã tự xin viết kịch bản livestream để dụ Triết tự khóa mình vào đúng căn phòng cũ. Chờ lúc Tùng, Mai và Bác sĩ Khánh cùng xuống tầng 2 kiểm tra máy phát điện quá tải lúc 00:25, Thư lén lấy nguyên <strong>15kg băng khô (CO₂ rắn)</strong> từ thùng đạo cụ tạo khói ma quái của đoàn! Đúng 00:29, cô đóng chặt nêm thép chặn cửa sắt Phòng 04, rồi chui vào Phòng 03 trèo lên ống bảo trì dội thẳng cả 15kg băng khô xuống thùng nước đọng trên cửa gió trần Phòng 04 (làm bung nắp ống rỉ sét phát tiếng rít rợn người lúc <strong>00:30</strong>!). Khí <strong>CO₂ đặc nặng hơn không khí</strong> hóa hơi trắng xóa dày đặc đẩy toàn bộ Oxy dưới 6%, gây cảm giác <em>'đói khí ngạt thở kinh hoàng'</em> khiến Triết cào rách 4 móng tay lên cửa sắt trước khi gục chết vì ngạt cấp tính lúc <strong>00:34</strong>!",
+      fullTruth: "<strong>Thư (Nhà ngoại cảm — em gái ruột Bệnh nhân số 0)</strong> là hung thủ — nhân lúc Khánh, Mai và Tùng cùng xuống tầng 2 sửa máy phát điện từ <strong>00:23–00:40</strong>, cô đóng nêm thép chèn cửa Phòng 04 rồi đổ sạch <strong>15kg băng khô CO₂</strong> từ thùng đạo cụ qua ống thông gió trần Phòng 03 lúc <strong>00:30</strong>, đẩy sạch oxy khiến Triết ngạt thở tử vong lúc <strong>00:34</strong> để <strong>trả thù cho chị gái từng bị gia đình Triết bưng bít cái chết thảm 20 năm trước</strong>.",
+      deductionSteps: [
+        "Chốt thủ pháp (Pháp y + Hiện trường): Đường huyết dịch kính mắt bình thường (6,1 mmol/L — loại Insulin), bút tiêm nguyên bản, trà gừng sạch, lọ ete khô bụi. Ngược lại, cổ chân và lưng áp sàn đá của tử thi có mảng bỏng lạnh (frostbite) đỏ phồng kèm chấm xuất huyết ngạt thiếu oxy; nạn nhân ngừng thở khung 00:32–00:36 (ngay SAU tiếng rít nắp ống gió & chớp đèn đỏ 00:30). Sàn Phòng 04 còn mảnh băng khô chưa tan hết, mép cửa sắt có vết cấn nêm thép và thùng 15kg băng khô ở Phòng 03 đã bị đổ trống sạch.",
+        "Gỡ bẫy Bác sĩ Khánh (mồi nhiễu y khoa & mất cha): Bút tiêm đúng liều gốc không bị tráo; hồ sơ lưu trữ xác nhận cố Viện trưởng đã cố cứu Bệnh nhân số 0 và được minh oan từ lâu; Khánh chỉ lén vào phòng lưu trữ lúc 23:55 cất sổ cũ khỏi ống kính livestream, còn từ 00:23–00:40 ông ở tầng 2 sửa máy phát cùng Mai và Tùng.",
+        "Gỡ bẫy Tùng & Mai (mồi nhiễu chủ đạo cụ & trà gừng): Cả Tùng (chủ thùng băng khô, giày cỡ 42) và Mai (đưa trà sạch, giày thể thao đế dày cỡ 37) đều có mặt tại phòng máy phát tầng 2 từ 00:23–00:40 cùng Khánh — có lời khai chéo và clip quay đèn flash điện thoại xác nhận; đôi giày của họ không khớp dấu bốt đế mỏng cỡ 36 trong Phòng 03.",
+        "Bắt lỗi Thư bằng ghép chéo: Thư khai suốt 00:22–00:40 chỉ ngồi yên trước vòng phấn tụng chú ngoài hành lang — nhưng (1) Dấu bốt đế mỏng cỡ 36 cạnh thùng băng khô Phòng 03 khớp đúng đôi bốt cô đang đi; (2) Túi vải của Thư giấu đôi găng len ẩm lạnh bất thường và chiếc nêm thép dự phòng khớp vết cấn cửa sắt; (3) Đầu ngón trỏ và ngón cái tay phải Thư bị đỏ rộp bỏng lạnh mới tinh do bốc khối băng khô -78°C; (4) Trước giờ quay (23:50), cô từng hỏi kỹ Tùng tốc độ tràn khói của 15kg băng khô trong phòng kín.",
+        "Chốt động cơ: Phòng lưu trữ tầng 3 có ảnh Bệnh nhân số 0 giống hệt Thư kèm biên bản công ty địa ốc nhà Triết 20 năm trước từng bưng bít vụ sập ống gió làm chị gái cô chết ngạt trong Phòng 04 để thâu tóm khu đất giá rẻ."
+      ],
       roles: {
         detective: {
           badge: "ĐIỀU TRA VIÊN HIỆN TRƯỜNG",
-          title: "Khám nghiệm Phòng 04, Phòng 03 & chốt cửa sắt",
-          brief: "Bạn phụ trách kiểm tra vách đệm, ống thông gió trần, thùng đạo cụ băng khô và rãnh thoát sàn.",
-          secret: "Hộp bút tiêm tiểu đường của Triết và đôi tay của Bác sĩ Khánh nhìn cực kỳ đáng ngờ — hãy trèo lên soi trực tiếp nắp ống thông gió Phòng 03 và thùng băng khô đạo cụ!",
+          title: "Khám nghiệm vật chứng & dấu vết",
+          brief: "Đọc dấu vết vật lý tại Phòng 04, ống gió Phòng 03, chốt cửa sắt, túi đồ khách và tủ lưu trữ.",
+          secret: "Bút tiêm của Triết và thùng băng khô của Tùng dễ kéo sự chú ý sang hai người đàn ông — hãy soi thật kỹ kích cỡ dấu giày quanh thùng băng khô và dấu vết dưới mép cửa sắt.",
           clues: {
-            loc1: "Phát hiện chí mạng: Quanh miệng lưới ống thông gió trần Phòng 04 và sàn đá đọng sương trắng lạnh buốt khác thường, dưới rãnh thoát nước còn sót những mảnh băng khô trắng đục nhỏ bằng đầu ngón tay chưa tan hết! Bên ngoài mép dưới cánh cửa sắt có vết kẹt của một chiếc NÊM THÉP cố tình chèn chặt bít kín cửa! Khắc chìm dưới mặt trong cửa sắt Phòng 04: '2 số đầu hòm sắt bệnh án là 2 số cuối năm xảy ra thảm kịch Bệnh nhân số 0: " + p12 + "' (tránh nhầm Phòng 04 hay 20 năm).",
-            loc2: "Mở thùng đạo cụ tạo khói của Tùng đặt ở Phòng 03: thùng ĐÃ BỊ ĐỔ TRỐNG SẠCH toàn bộ 15kg băng khô CO₂! Nối từ miệng thùng tới cửa gió thông sang Phòng 04 là một vệt đá lạnh rơi rải rác kèm in rõ dấu giày bốt đế mỏng cỡ 36!",
-            loc3: "Hộp bút tiêm tiểu đường trong túi áo Triết hoàn toàn nguyên bản đúng đơn bác sĩ kê (không hề bị tráo nhãn hay thuốc!). Cốc trà gừng của Mai sạch bình thường!",
-            loc4: "Chiếc túi vải ma mị của nhà ngoại cảm Thư giấu đôi găng tay len dày sũng nước ẩm đông lạnh và mảnh nêm thép thứ hai trùng khớp vết cấn ngoài cửa Phòng 04!",
-            loc5: "Chiếc lọ ete cổ vỡ nắp cạnh chân Triết đã khô khốc bụi đóng nhiều năm — chỉ là đạo cụ quay phim."
+            loc1: "Sàn đá và rãnh thoát nước Phòng 04 lạnh buốt khác thường, đọng lớp sương ẩm cùng vài hạt tinh thể băng khô trắng đục nhỏ bằng đầu ngón tay chưa kịp tan hết. Mép dưới bên ngoài cánh cửa sắt hằn vết cấn kim loại mới toanh như vừa bị đóng chặt một chiếc nêm thép. Lọ ete cổ cạnh chân xác khô kiệt bụi bám lâu năm.",
+            loc2: "Thùng giữ nhiệt đạo cụ của Tùng ở Phòng 03 đã bị đổ trống sạch toàn bộ 15kg băng khô CO₂. Từ miệng thùng dẫn tới bệ kê dưới cửa gió trần thông sang Phòng 04 vương vãi tinh thể băng trắng và in rõ dấu giày bốt đế mỏng cỡ nhỏ (~36) dẫm lên lớp bụi vôi cũ.",
+            loc3: "Hộp bút tiêm tiểu đường của Triết còn nguyên tem niêm phong của nhà thuốc, đúng chủng loại liều tiêu chuẩn (không có băng keo dán đè). Cốc trà gừng của Mai nguội sạch. Riêng trong túi vải tối màu của Thư giấu một đôi găng tay len dày ẩm lạnh khác thường và một chiếc nêm thép dẹt có vết trầy khớp mép cửa Phòng 04.",
+            loc4: "Tại phòng máy phát điện tầng 2, bình xăng phụ bị nghẹt cặn dầu và vết cờ-lê vặn ốc còn mới tinh — chứng tỏ nhóm sửa máy đã phải mở nắp máy khá lâu. Bàn dựng tầng 3 không bị xáo trộn.",
+            loc5: "Trong phòng lưu trữ tầng 3 có 4 tập hồ sơ: (1) Hồ sơ hành chính 20 năm trước ghi công ty địa ốc nhà Triết chi tiền bưng bít vụ sập ống gió khiến 'Bệnh nhân số 0' (kèm ảnh chân dung giống hệt Thư) chết ngạt trong Phòng 04 để mua rẻ khu đất; (2) Biên bản cũ đã minh oan cho cố Viện trưởng (cha Khánh); (3) Hợp đồng phạt 1,5 tỷ với Tùng; (4) Ảnh cắt từ video uy hiếp Mai."
           }
         },
         forensic: {
           badge: "BÁC SĨ PHÁP Y",
-          title: "Giám định tử thi & độc chất học",
-          brief: "Bạn phụ trách kiểm tra đường huyết dịch kính mắt, vết bỏng lạnh trên da và dấu hiệu ngạt khí CO₂.",
-          secret: "CẢNH BÁO PHÁP Y: Đừng vội quy kết cho bút tiêm tiểu đường hay hơi ete — hãy kiểm tra nồng độ đường huyết mắt VÀ tìm ngay vết bỏng lạnh trên da nạn nhân!",
+          title: "Giám định tử thi & độc chất",
+          brief: "Phân tích đường huyết dịch kính mắt, dấu hiệu ngạt khí CO₂, vết bỏng lạnh và khung giờ chết.",
+          secret: "Đừng vội kết luận sốc Insulin chỉ vì nạn nhân bị tiểu đường — hãy đối chiếu đường huyết dịch kính mắt với vết thương trên da vùng tiếp xúc sàn đá.",
           clues: {
-            loc1: "Kết luận đanh thép: Xét nghiệm nhanh dịch kính nhãn cầu cho kết quả ĐƯỜNG HUYẾT BÌNH THƯỜNG (6,1 mmol/L — bác bỏ 100% giả thuyết sốc Insulin!), phổi sạch hơi ete! Trái lại, hai mắt và môi nạn nhân tím sẫm dữ dội, xuất hiện nhiều chấm xuất huyết dưới màng phổi và trên da cổ chân lẫn lưng áp sát sàn đá lạnh có những MẢNG BỎNG LẠNH (FROSTBITE) ĐỎ PHỒNG — bằng chứng tuyệt đối của NGẠT KHÍ CO₂ ĐẬM ĐẶC TỪ BĂNG KHÔ! Dựa vào thân nhiệt, nạn nhân ngừng thở SAU tiếng ống gió rít mở & đèn đỏ chớp (00:30) đúng 4 phút!",
-            loc2: "Lượng khí CO₂ nặng chìm dưới sàn gây cơn 'đói khí ngạt thở' khủng khiếp khiến nạn nhân điên cuồng cào rách cả 4 móng tay lên vách đệm tìm đường thoát!",
-            loc3: "Vết kim cũ ở bụng Triết hoàn toàn bình thường khớp liều buổi sáng chứ không có vết tiêm mới lúc 00:05. Dán dưới nắp hộp đựng găng y tế tại quầy hành lang ghi: 'Chữ số thứ 3 hòm sắt bệnh án là " + p3 + "'.",
-            loc4: "Khám hai bàn tay của 4 nghi phạm: riêng đầu ngón trỏ và ngón cái của nhà ngoại cảm Thư có vết đỏ rộp bỏng lạnh (do bốc vội khối băng khô -78°C qua găng len mỏng!)!",
-            loc5: "Nạn nhân không hề có vết thương do giằng co tay đôi."
+            loc1: "Xét nghiệm dịch kính nhãn cầu cho mức đường huyết hoàn toàn bình thường (6,1 mmol/L), bác bỏ giả thuyết sốc Insulin; phổi sạch hơi ete. Trái lại, môi và móng tay tím sẫm dữ dội, màng phổi có nhiều chấm xuất huyết ngạt cấp tính, đặc biệt da cổ chân và lưng áp sát sàn đá xuất hiện các mảng bỏng lạnh (frostbite) đỏ phồng. Nạn nhân ngừng thở khung 00:32–00:36.",
+            loc2: "Khí CO₂ đặc nặng hơn không khí chìm sát sàn nhà, vừa gây bỏng lạnh vùng da tiếp xúc vừa kích hoạt cơn 'đói khí ngạt thở' cực độ — giải thích vì sao nạn nhân điên cuồng cào toạc cả 4 móng tay lên vách đệm tìm lối thoát trong vài phút cuối.",
+            loc3: "Cốc trà gừng và dịch dạ dày nạn nhân hoàn toàn sạch, âm tính với thuốc an thần. Vùng da bụng Triết chỉ có vết kim cũ đã khép miệng từ liều buổi sáng, không có nốt tiêm mới lúc 00:05.",
+            loc4: "Chiếc găng tay len ẩm trong túi vải Thư có lớp sợi phía trong mặt ngón bị đông cứng nhẹ do vừa tiếp xúc nguồn nhiệt âm sâu (khoảng -78°C của băng khô CO₂) trong vài phút liên tục.",
+            loc5: "Quan sát nhanh 4 vị khách: Khánh đi giày da cỡ 41, Tùng đi giày cỡ 42, Mai đi giày thể thao đế dày cỡ 37 và tay cả ba sạch vết thương; riêng Thư đi đôi bốt đế mỏng cỡ 36, đầu ngón trỏ và ngón cái bàn tay phải có vết đỏ rộp bỏng lạnh mới tinh."
           }
         },
         profiler: {
           badge: "CÁN BỘ THẨM VẤN",
-          title: "Thẩm vấn lời khai & đối chiếu ngoại phạm",
-          brief: "Bạn phụ trách đối chiếu lời khai quanh mốc 00:22–00:40 và vạch trần động cơ trả thù 20 năm của người sống sót cuối cùng.",
-          secret: "Bác sĩ Khánh có quyền kiểm tra bút tiêm còn Tùng là chủ thùng băng khô — hãy kiểm tra xem AI đã ở một mình trên tầng 3 suốt lúc 3 người kia đi sửa máy phát!",
+          title: "Thẩm vấn & đối chiếu ngoại phạm",
+          brief: "Đối chiếu từng mốc phút quanh sự cố máy phát tầng 2 (00:23–00:40) và phát hiện người ở lại tầng 3 một mình.",
+          secret: "Cả Bác sĩ Khánh, Tùng lẫn Mai đều có việc giấu kín trước 00:20 — hãy tách bạch xem ai mới thực sự ở một mình trên tầng 3 vào đúng lúc nắp ống gió bật mở lúc 00:30.",
           clues: {
-            loc1: "Bác sĩ Khánh, nữ streamer Mai và anh thợ quay Tùng có chứng cứ ngoại phạm vững chắc: đúng lúc đèn hành lang chập chờn từ 00:22, cả ba rủ nhau đi xuống phòng máy phát điện tầng 2 sửa lại bình xăng và cầu dao quá tải liên tục tới tận 00:40 (cả ba xác nhận đứng cạnh nhau trong phòng máy tối om!).",
-            loc2: "Kẻ duy nhất hoàn toàn một mình trên tầng 3 suốt từ 00:22 đến 00:40 chính là nhà ngoại cảm Thư! Cô khai ngồi trước vòng phấn tụng chú cầu an một mình — nhưng cô lại quên mất dưới gấu áo choàng vẫn còn vương mảnh sương băng trắng tan chảy và hai đầu ngón tay đỏ rộp bỏng lạnh!",
-            loc3: "Thợ quay Tùng sững sờ xác nhận lúc 23:50 chính Thư là người hỏi kỹ anh ta: 'Mười lăm ký băng khô CO₂ này đổ vào phòng kín thì mất bao lâu để đầy khói tới thắt lưng?' — lúc đó anh cứ tưởng cô hỏi để canh góc quay ma quái!",
-            loc4: "Bác bảo vệ già canh cổng khu bỏ hoang nhớ rõ: 'Chữ số cuối mật mã hòm sắt bệnh án là số chiếc giường sắt còn nguyên vẹn ở Phòng 04 cũ trước khi tháo — đúng " + p4 + " chiếc'. Ngoài ra chính Bác sĩ Khánh bất ngờ nhận ra khuôn mặt Thư giống hệt bức ảnh cũ của cô gái Bệnh nhân số 0 bị kẹp trong tủ lưu trữ 20 năm trước!",
-            loc5: "Khi bị đối chất với hai ngón tay bỏng lạnh và bức ảnh chị gái, nụ cười bí hiểm của Thư tắt hẳn, giọng cô vang vọng như từ cõi âm: 'Hai mươi năm trước nhà hắn khóa chị tôi chết ngạt ở đây rồi xây biệt thự trên xương máu nó. Đêm nay khói lạnh CO₂ trả lại cho hắn đúng cái cảm giác đó!'"
+            loc1: "Bác sĩ Khánh ban đầu ngại thừa nhận việc mình lẻn vào phòng lưu trữ lúc 23:55 để cất quyển sổ cũ khỏi lọt vào ống kính livestream, nhưng ông khẳng định từ 00:23 đến 00:40 ông cùng Tùng và Mai xuống tận phòng máy phát tầng 2 sửa bình xăng nghẹt và cầu dao quá tải.",
+            loc2: "Mai và Tùng xác nhận chéo hoàn toàn lời Khánh: khi đèn hành lang bắt đầu chập chờn lúc 00:22, cả ba rủ nhau đi xuống phòng máy tầng 2 và đứng sát nhau trong ánh đèn pin tới tận 00:40 mới lên lại tầng 3. Tùng còn sững sờ nhớ lại lúc 23:50 chính Thư hỏi rất kỹ anh: '15kg băng khô đổ vào phòng kín thì mất mấy phút đầy khói tới thắt lưng?'",
+            loc3: "Thư bình thản khai rằng từ 00:22 đến 00:40 cô ở lại tầng 3 một mình, chỉ ngồi yên trước vòng phấn ngoài cửa Phòng 04 tụng chú trấn hồn chứ chưa hề bước chân vào Phòng 03 hay chạm vào thùng đạo cụ của Tùng.",
+            loc4: "Khi bị hỏi về vết đỏ rộp ở đầu ngón tay phải và chiếc gấu áo choàng còn ẩm nước lạnh, Thư lập tức giấu tay vào tay áo, đổi giọng bảo mình bị bỏng do cầm cốc trà gừng quá nóng lúc 23:45 — nhưng Mai khẳng định Thư chưa từng chạm tay vào cốc trà đó.",
+            loc5: "Khi đối chất động cơ: Khánh cho biết cha ông đã được minh oan từ nhiều năm trước nên ông không còn hận nhà Triết; Mai và Tùng vẫn gay gắt chuyện bị chèn ép; riêng Thư thoáng lạnh người, ánh mắt tối sầm khi nghe nhắc đến bức ảnh 'Bệnh nhân số 0' kẹt trong phòng lưu trữ tầng 3."
           }
         },
         cyber: {
           badge: "KỸ THUẬT VIÊN PHÁP CHỨNG SỐ",
-          title: "Cảm biến O₂/CO₂ phòng kín, đồng hồ sức khỏe & clip tầng 2",
-          brief: "Bạn phụ trách đọc dữ liệu máy đo không khí, đồng hồ thông minh nạn nhân và video phòng máy tầng 2.",
-          secret: "Biểu đồ cảm biến O₂ và nhiệt độ trong Phòng 04 tụt thẳng đứng đúng lúc 00:30 sẽ lật tẩy trọn vẹn cú đổ băng khô CO₂!",
+          title: "Nhật ký cảm biến O₂/CO₂, đồng hồ & clip tầng 2",
+          brief: "Đọc dữ liệu cảm biến không khí Phòng 04, đồng hồ sức khỏe nạn nhân và đoạn clip điện thoại dưới phòng máy.",
+          secret: "Sự sụt giảm đột ngột của nhiệt độ và O₂ lúc 00:30 là mốc thời gian không thể cãi — hãy đối chiếu ngay với đoạn video ghi lại ai đang ở tầng 2.",
           clues: {
-            loc1: "Đồng hồ thông minh trên tay Triết ghi nhận nhịp tim bình thường suốt tới 00:29, sau đó đột ngột tăng vọt 185 nhịp/phút do cơn ngạt đói khí lúc 00:31 và ngừng đập vĩnh viễn vào đúng 00:34 (SAU mốc ống gió rít mở & đèn đỏ chớp 00:30 đúng 4 phút!).",
-            loc2: "Nhật ký máy đo môi trường không khí đặt trong Phòng 04 (lưu vào thẻ nhớ phục vụ livestream) cho thấy một cú rơi lạnh kinh hoàng vào đúng 00:30:15: nhiệt độ sàn lao xuống 4°C, nồng độ O₂ tụt thẳng từ 20,8% xuống còn 5,3% trong khi khí CO₂ vọt vượt ngưỡng đo (trên 18%!)!",
-            loc3: "Đoạn clip quay đèn flash điện thoại của Mai dưới tầng 2 ghi rõ mặt Bác sĩ Khánh, Tùng và Mai đang loay hoay cạnh máy phát điện từ 00:23 đến 00:40 — cả ba hoàn toàn ngoại phạm!",
-            loc4: "Lịch sử tìm kiếm bị xóa trên điện thoại Thư 1 tuần trước: 'băng khô CO₂ trong phòng kín 12m2 gây ngạt thở sau bao nhiêu phút' và 'dấu hiệu da tiếp xúc lạnh trực tiếp với băng khô'.",
-            loc5: "Ghi chú trong điện thoại Triết nêu quy tắc mở hòm sắt Bệnh nhân số 0: '2 số cuối năm xảy ra thảm kịch Bệnh nhân số 0 + số dán hộp găng y tế hành lang + số chiếc giường sắt cũ từng đặt ở Phòng 04'."
+            loc1: "Đồng hồ sức khỏe trên tay Triết ghi nhận nhịp tim hoàn toàn ổn định tới 00:29, đột ngột tăng vọt lên 185 nhịp/phút kèm cử động vùng vẫy dữ dội lúc 00:31 và ngừng đập vĩnh viễn vào đúng 00:34 — ngay sau tiếng rít ống gió 00:30 đúng 4 phút.",
+            loc2: "Nhật ký máy đo môi trường đặt trong Phòng 04 ghi lại cú rơi lạnh đột ngột vào lúc 00:30:15: nhiệt độ sát sàn lao thẳng từ 21°C xuống 4°C, nồng độ O₂ tụt từ 20,8% xuống còn 5,3% trong khi khí CO₂ vượt ngưỡng đo trên 18%.",
+            loc3: "Đoạn video ngắn quay bằng đèn flash điện thoại của Mai (dùng làm tư liệu hậu trường) ghi rõ mặt Bác sĩ Khánh, Tùng và Mai đang loay hoay mở nắp bình xăng máy phát điện tầng 2 xuyên suốt từ 00:23 đến 00:40.",
+            loc4: "Cảm biến chuyển động gắn cửa Phòng 03 (phục vụ kích đèn quay) bật sáng lúc 00:27 (có người đi vào mang vật nặng) và tắt lúc 00:32; cùng lúc đèn hành lang trước cửa Phòng 04 ghi nhận chuyển động lúc 00:26 (chặn cửa) và 00:35.",
+            loc5: "Trên điện thoại Triết lưu bản ghi nhớ cũ về thương vụ mua khu bệnh viện, đính kèm thư điện tử của công ty cha anh cách đây 20 năm bàn chuyện chi tiền khép lại hồ sơ tai nạn sập ống gió Phòng 04 của 'Bệnh nhân số 0'."
           }
         }
       }
