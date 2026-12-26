@@ -374,6 +374,8 @@
           <select id="demoVariantPick">
             <option value="A">Bản kiểm thử 1</option>
             <option value="B">Bản kiểm thử 2</option>
+            <option value="C">Bản kiểm thử 3</option>
+            <option value="D">Bản kiểm thử 4</option>
           </select>
         </div>
         <div class="row-2">
@@ -572,7 +574,7 @@
   </div>
 
   <!-- =========================================================================
-       KHO HỒ SƠ TÁCH RỜI: TỰ ĐỘNG NẠP TỪ THƯ MỤC ./cases/case01.js → case20.js
+       KHO HỒ SƠ TÁCH RỜI: NẠP DANH SÁCH CASE TỪ ./cases/manifest.json
        ========================================================================= -->
   <script>
     window.CASE_BANK = window.CASE_BANK || {};
@@ -608,22 +610,28 @@
     };
 
     // ==================== 1. NẠP & BÁO LỖI CHI TIẾT FILE VỤ ÁN ====================
-    function loadExternalCases() {
-      const tasks = [];
-      for (let i = 1; i <= 20; i++) {
-        const num = String(i).padStart(2, "0");
-        const key = "case" + num;
-        tasks.push(new Promise((resolve) => {
-          const s = document.createElement("script");
-          s.src = `./cases/${key}.js?v=${Math.floor(Date.now() / 60000)}`;
-          s.onload = () => {
-            const ok = !!(window.CASE_BANK && window.CASE_BANK[key]);
-            resolve({ num, status: ok ? "ok" : "bad_script" });
-          };
-          s.onerror = () => resolve({ num, status: "missing" });
-          document.head.appendChild(s);
-        }));
+    // GitHub Pages khong cho trinh duyet liet ke thu muc.
+    // Danh sach ho so nam trong ./cases/manifest.json; khong gioi han so thu tu.
+    async function loadExternalCases() {
+      let ids;
+      try {
+        const response = await fetch(`./cases/manifest.json?v=${Date.now()}`, {cache: "no-store"});
+        if (!response.ok) throw new Error("manifest HTTP " + response.status);
+        const manifest = await response.json();
+        if (!Array.isArray(manifest)) throw new Error("manifest phai la mang ten case");
+        ids = [...new Set(manifest.filter(id => typeof id === "string" && /^case[0-9]{2,}$/.test(id)))];
+        if (!ids.length) throw new Error("manifest trong hoac sai dinh dang");
+      } catch (err) {
+        console.warn("Khong doc duoc cases/manifest.json; chi nap cac case mac dinh:", err);
+        ids = ["case01", "case21"];
       }
+      const tasks = ids.map(key => new Promise(resolve => {
+        const s = document.createElement("script");
+        s.src = `./cases/${key}.js?v=${Math.floor(Date.now() / 60000)}`;
+        s.onload = () => resolve({num:key, status: window.CASE_BANK && window.CASE_BANK[key] ? "ok" : "bad_script"});
+        s.onerror = () => resolve({num:key, status:"missing"});
+        document.head.appendChild(s);
+      }));
       return Promise.all(tasks);
     }
 
@@ -685,6 +693,14 @@
       });
     }
 
+    function updateDemoVariants() {
+      const entry = window.CASE_BANK[document.getElementById("demoCasePick").value];
+      const allowed = entry && Array.isArray(entry.variants) ? entry.variants : ["A", "B"];
+      const sel = document.getElementById("demoVariantPick");
+      for (const option of sel.options) option.hidden = !allowed.includes(option.value);
+      if (!allowed.includes(sel.value)) sel.value = allowed[0];
+    }
+    document.getElementById("demoCasePick").addEventListener("change", updateDemoVariants);
     // ==================== 2. XÁO TRỘN NGẪU NHIÊN ĐỒNG BỘ (DETERMINISTIC) ====================
     function hashString(str) {
       let h = 2166136261 >>> 0;
@@ -1045,10 +1061,13 @@
       }
       // Mỗi lần bắt đầu là một lựa chọn độc lập; không ép đảo theo ván trước.
       let chosenCase = room.caseMode;
-      let chosenVariant = randomInt(2) === 0 ? "A" : "B";
       if (!availableIds.includes(chosenCase)) {
         chosenCase = availableIds[randomInt(availableIds.length)];
       }
+      const chosenEntry = window.CASE_BANK[chosenCase];
+      const variants = chosenEntry && Array.isArray(chosenEntry.variants) && chosenEntry.variants.length
+        ? chosenEntry.variants : ["A", "B"];
+      let chosenVariant = variants[randomInt(variants.length)];
 
       const baseRoles = pKeys.length >= 4
         ? ["detective", "forensic", "profiler", "cyber"]
@@ -1287,7 +1306,10 @@
         alert("Chưa nạp được file vụ án nào! Hãy đặt ít nhất ./cases/case01.js vào đúng thư mục rồi tải lại trang.");
         return;
       }
-      const vKey = document.getElementById("demoVariantPick").value;
+      const selectedEntry = window.CASE_BANK[cId];
+      const allowedVariants = selectedEntry && Array.isArray(selectedEntry.variants) ? selectedEntry.variants : ["A", "B"];
+      const selectedVariant = document.getElementById("demoVariantPick").value;
+      const vKey = allowedVariants.includes(selectedVariant) ? selectedVariant : allowedVariants[0];
       const accOn = document.getElementById("demoAccomplicePick").value === "on";
       const apPick = Number(document.getElementById("demoApPick").value) || 5;
 
@@ -1988,6 +2010,7 @@
     loadExternalCases().then((results) => {
       populateCaseSelectors(results);
       caseBankLoaded = true;
+      updateDemoVariants();
       checkSavedSession();
       autoResumeSavedSession();
     });
