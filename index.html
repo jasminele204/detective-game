@@ -309,7 +309,7 @@
       <span class="badge badge-red mono">TRINH THÁM 3–5 NGƯỜI • BẢN 4.0 CONAN</span>
       <h1 style="margin-top:8px;">HỒ SƠ ÁN MẠNG ĐÊM KHUYA</h1>
       <p class="muted">
-        Đã <strong>gỡ bỏ toàn bộ khóa số &amp; spoil giữa trận</strong>, tự động <strong>xáo trộn thứ tự nghi phạm/hung khí/động cơ</strong> đồng bộ cho cả phòng, cân bằng lượt khám nghiệm để mọi mảnh ghép phải được <strong>ghép từ chi tiết nhỏ</strong> — và tiếp thêm đất diễn thật sự cho <strong>Kẻ Đồng Phạm</strong>!
+        Mỗi người giữ một phần hồ sơ. Hãy nghe đồng đội, kiểm tra lời khai và cẩn thận với người đang nói dối.
       </p>
       <div id="caseCountPill" class="status-pill mono">Đang tải kho hồ sơ...</div>
     </div>
@@ -372,8 +372,8 @@
         <div class="row-2">
           <select id="demoCasePick"></select>
           <select id="demoVariantPick">
-            <option value="A">Nhánh hung thủ A</option>
-            <option value="B">Nhánh hung thủ B</option>
+            <option value="A">Bản kiểm thử 1</option>
+            <option value="B">Bản kiểm thử 2</option>
           </select>
         </div>
         <div class="row-2">
@@ -483,6 +483,11 @@
       <span id="roleBadge" class="badge badge-red">CHUYÊN MÔN</span>
       <h2 id="roleTitle" style="margin-top:6px;">---</h2>
       <p id="roleBrief" class="muted">---</p>
+      <div id="secondaryRoleBox" class="hidden" style="margin-top:10px;">
+        <label for="activeRoleSelect">Chọn chuyên môn trước khi khám nghiệm (dùng chung lượt):</label>
+        <select id="activeRoleSelect" aria-label="Chọn chuyên môn khám nghiệm"></select>
+        <p class="muted">Mỗi khu vực chỉ được mở một lần. Hãy chọn chuyên môn cần thiết trước khi sử dụng lượt.</p>
+      </div>
       <div class="secret-box">
         <strong>GHI CHÚ CÁ NHÂN (CHỈ MÌNH BẠN THẤY):</strong>
         <div id="roleSecret" style="margin-top:4px;">---</div>
@@ -576,7 +581,7 @@
   <!-- LÕI VẬN HÀNH V4.0 + FIREBASE + XÁO TRỘN ĐỒNG BỘ + ĐỒNG PHẠM NÂNG CẤP + CHỐNG NHẢY TRANG -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getDatabase, ref, set, get, update, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+    import { getDatabase, ref, get, update, onValue, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyBDTZ5FNKP0nWNHOIYmuRZpn61cWeQ7Trs",
@@ -632,7 +637,7 @@
       const missingFiles = loadResults.filter(r => r.status === "missing").map(r => r.num);
       const pill = document.getElementById("caseCountPill");
 
-      const parts = [`Kho hồ sơ: ${list.length} / 20 vụ (${list.length * 2} chân tướng)`];
+      const parts = [`Kho hồ sơ: ${list.length} vụ án`];
       if (list.length === 0) parts.push("Chưa tìm thấy file nào trong ./cases/ (cần ít nhất case01.js)");
       if (badScripts.length > 0) parts.push(`Lỗi cú pháp/sai khóa: ${badScripts.join(", ")}`);
       if (missingFiles.length > 0 && list.length > 0) parts.push(`Thiếu file: ${missingFiles.join(", ")}`);
@@ -664,13 +669,13 @@
 
       const optRand = document.createElement("option");
       optRand.value = "random";
-      optRand.textContent = `Ngẫu nhiên toàn bộ (${list.length} vụ × 2 nhánh — tự tránh lặp)`;
+      optRand.textContent = `Chọn hồ sơ bất ngờ`;
       mainSel.appendChild(optRand);
 
       list.forEach(c => {
         const o1 = document.createElement("option");
         o1.value = c.id;
-        o1.textContent = c.menuTitle + " (Đảo A/B)";
+        o1.textContent = c.menuTitle;
         mainSel.appendChild(o1);
 
         const o2 = document.createElement("option");
@@ -710,10 +715,19 @@
       return a;
     }
 
+    function randomInt(max) {
+      if (!Number.isSafeInteger(max) || max <= 0) throw new Error("Invalid random range");
+      const range = 4294967296;
+      const limit = Math.floor(range / max) * max;
+      const buf = new Uint32Array(1);
+      let n;
+      do { crypto.getRandomValues(buf); n = buf[0]; } while (n >= limit);
+      return n % max;
+    }
     function shuffle(arr) {
       const a = [...arr];
       for (let i = a.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
+        const j = randomInt(i + 1);
         [a[i], a[j]] = [a[j], a[i]];
       }
       return a;
@@ -850,6 +864,9 @@
       roomCode: "",
       playerSlot: "",
       role: "",
+      secondaryRole: "",
+      activeRole: "",
+      currentRenderSeed: "",
       caseId: "",
       variant: "",
       code1: "4729",
@@ -886,7 +903,7 @@
     }
 
     function generateCode1() {
-      return `${Math.floor(1 + Math.random() * 8)}${Math.floor(1 + Math.random() * 9)}${Math.floor(1 + Math.random() * 9)}${Math.floor(1 + Math.random() * 9)}`;
+      return `${1 + randomInt(8)}${1 + randomInt(9)}${1 + randomInt(9)}${1 + randomInt(9)}`;
     }
 
     function saveSession(roomCode, playerSlot) {
@@ -949,82 +966,69 @@
 
     // ==================== 5. PHÒNG CHỜ & KHỞI TẠO VÁN ====================
     window.createRoom = async function() {
-      if (getSortedCases().length === 0) {
-        alert("Chưa nạp được file vụ án nào! Hãy đặt ít nhất ./cases/case01.js vào đúng thư mục rồi tải lại trang.");
-        return;
-      }
+      if (!getSortedCases().length) { alert("Chưa có hồ sơ vụ án."); return; }
+      const btn = document.querySelector('button[onclick="createRoom()"]');
+      if (btn.disabled) return;
       const name = document.getElementById("playerName").value.trim() || "Điều tra viên 1";
-      const caseMode = document.getElementById("caseSelect").value;
-      const accompliceMode = document.getElementById("accompliceSelect").value === "on";
-      const apMode = document.getElementById("apSelect").value || "auto";
-      const durationMin = Number(document.getElementById("durationSelect").value) || 50;
-      const code = String(Math.floor(1000 + Math.random() * 9000));
-
-      state.isSoloMode = false;
-      state.roomCode = code;
-      state.playerSlot = "p1";
-
-      await set(ref(db, "rooms/" + code), {
-        status: "waiting",
-        caseMode,
-        accompliceMode,
-        accompliceSlot: "",
-        apMode,
-        maxAp: 2,
-        durationMin,
-        caseId: "",
-        variant: "",
-        code1: "4729",
-        shuffleSeed: "",
-        timerEnd: 0,
-        logs: null,
-        players: {
-          p1: { name, role: "detective", ap: 2, voteSuspect: "", voteMethod: "", voteMotive: "", voteAccomplice: "" }
+      const room = { status: "waiting", caseMode: document.getElementById("caseSelect").value,
+        accompliceMode: document.getElementById("accompliceSelect").value === "on",
+        accompliceSlot: "", apMode: document.getElementById("apSelect").value || "auto",
+        maxAp: 2, durationMin: Number(document.getElementById("durationSelect").value) || 50,
+        caseId: "", variant: "", code1: "4729", shuffleSeed: "", timerEnd: 0,
+        logs: null, players: { p1: { name, role: "detective", ap: 2,
+          voteSuspect: "", voteMethod: "", voteMotive: "", voteAccomplice: "" } } };
+      btn.disabled = true;
+      try {
+        let code = "";
+        for (let i = 0; i < 30; i++) {
+          const candidate = String(1000 + randomInt(9000));
+          const tx = await runTransaction(ref(db, "rooms/" + candidate),
+            current => current === null ? room : undefined, { applyLocally: false });
+          if (tx.committed) { code = candidate; break; }
         }
-      });
-      saveSession(code, "p1");
-      listenToRoom(code);
+        if (!code) { alert("Không tìm được mã phòng trống. Hãy thử lại."); return; }
+        state.isSoloMode = false; state.roomCode = code; state.playerSlot = "p1";
+        saveSession(code, "p1"); listenToRoom(code);
+      } catch (e) { console.error(e); alert("Không tạo được phòng. Kiểm tra mạng và quyền Firebase."); }
+      finally { btn.disabled = false; }
     };
 
     window.joinRoom = async function() {
       const name = document.getElementById("playerName").value.trim() || "Điều tra viên";
       const code = document.getElementById("joinCodeInput").value.trim();
-      if (!/^\d{4}$/.test(code)) {
-        alert("Vui lòng nhập đúng mã phòng 4 chữ số!");
-        return;
-      }
-      const snap = await get(ref(db, "rooms/" + code));
-      if (!snap.exists()) {
-        alert("Không tìm thấy mã phòng này!");
-        return;
-      }
-      const room = snap.val();
-      if (room.status !== "waiting") {
-        alert("Phòng này đã bắt đầu phá án rồi!");
-        return;
-      }
-      const players = room.players || {};
-      let slot = "";
-      if (!players.p1) slot = "p1";
-      else if (!players.p2) slot = "p2";
-      else if (!players.p3) slot = "p3";
-      else if (!players.p4) slot = "p4";
-      else if (!players.p5) slot = "p5";
-      else {
-        alert("Phòng đã đủ tối đa 5 người chơi!");
-        return;
-      }
-      state.isSoloMode = false;
-      state.roomCode = code;
-      state.playerSlot = slot;
-      await update(ref(db, `rooms/${code}/players/${slot}`), {
-        name, role: "detective", ap: 2, voteSuspect: "", voteMethod: "", voteMotive: "", voteAccomplice: ""
-      });
-      saveSession(code, slot);
-      listenToRoom(code);
+      if (!/^\d{4}$/.test(code)) { alert("Vui lòng nhập mã phòng 4 chữ số!"); return; }
+      const btn = document.querySelector('button[onclick="joinRoom()"]');
+      if (btn.disabled) return;
+      btn.disabled = true;
+      try {
+        let slot = "";
+        const roomRef = ref(db, "rooms/" + code);
+        const tx = await runTransaction(roomRef, room => {
+          if (!room || room.status !== "waiting") return;
+          const players = room.players || {};
+          const free = ["p2", "p3", "p4", "p5"].find(k => !players[k]);
+          if (!free) return;
+          slot = free;
+          room.players = { ...players, [free]: { name, role: "detective", ap: 2,
+            voteSuspect: "", voteMethod: "", voteMotive: "", voteAccomplice: "" } };
+          return room;
+        }, { applyLocally: false });
+        if (!tx.committed) {
+          const snap = await get(roomRef), room = snap.val();
+          alert(!room ? "Không tìm thấy phòng!" : room.status !== "waiting"
+            ? "Phòng đã bắt đầu!" : "Phòng đã đủ 5 người!"); return;
+        }
+        state.isSoloMode = false; state.roomCode = code; state.playerSlot = slot;
+        saveSession(code, slot); listenToRoom(code);
+      } catch (e) { console.error(e); alert("Không vào được phòng. Kiểm tra mạng và quyền Firebase."); }
+      finally { btn.disabled = false; }
     };
 
+    let startingGame = false;
     window.startGame = async function() {
+      if (startingGame || !firebaseConnected || state.playerSlot !== "p1") return;
+      startingGame = true;
+      try {
       const snap = await get(ref(db, "rooms/" + state.roomCode));
       const room = snap.val();
       if (!room || !room.players) return;
@@ -1039,25 +1043,12 @@
         alert("Chưa nạp được file vụ án nào! Hãy đặt ít nhất ./cases/case01.js vào đúng thư mục rồi tải lại trang.");
         return;
       }
-      let lastPlayed = "";
-      try { lastPlayed = localStorage.getItem(LAST_CASE_KEY) || ""; } catch (e) {}
-
+      // Mỗi lần bắt đầu là một lựa chọn độc lập; không ép đảo theo ván trước.
       let chosenCase = room.caseMode;
-      let chosenVariant = Math.random() < 0.5 ? "A" : "B";
-
+      let chosenVariant = randomInt(2) === 0 ? "A" : "B";
       if (!availableIds.includes(chosenCase)) {
-        const combos = [];
-        availableIds.forEach(id => { combos.push(`${id}_A`, `${id}_B`); });
-        const filtered = combos.length > 1 ? combos.filter(x => x !== lastPlayed) : combos;
-        const pick = filtered[Math.floor(Math.random() * filtered.length)];
-        const idx = pick.lastIndexOf("_");
-        chosenCase = pick.slice(0, idx);
-        chosenVariant = pick.slice(idx + 1);
-      } else if (`${chosenCase}_${chosenVariant}` === lastPlayed) {
-        chosenVariant = chosenVariant === "A" ? "B" : "A";
+        chosenCase = availableIds[randomInt(availableIds.length)];
       }
-
-      try { localStorage.setItem(LAST_CASE_KEY, `${chosenCase}_${chosenVariant}`); } catch (e) {}
 
       const baseRoles = pKeys.length >= 4
         ? ["detective", "forensic", "profiler", "cyber"]
@@ -1068,6 +1059,15 @@
         expandedRoles.push(rolePool[i % rolePool.length]);
       }
       const assigned = shuffle(expandedRoles);
+      const secondaryByIndex = {};
+      if (pKeys.length === 3) {
+        secondaryByIndex[randomInt(3)] = "cyber";
+      } else if (pKeys.length === 5) {
+        // Người thứ năm có 2 chuyên môn, không tăng lượt khám nghiệm.
+        const extraIndex = assigned.findIndex((role, i) => assigned.indexOf(role) !== i);
+        const idx = extraIndex >= 0 ? extraIndex : 4;
+        secondaryByIndex[idx] = shuffle(["detective", "forensic", "profiler", "cyber"].filter(r => r !== assigned[idx]))[0];
+      }
       const durationMs = (room.durationMin || 50) * 60 * 1000;
 
       // Tự cân bằng tổng số manh mối cả đội luôn ở mức 8–10 mảnh dù 2, 3, 4 hay 5 người
@@ -1082,10 +1082,10 @@
 
       const activeAccomplice = !!room.accompliceMode && pKeys.length >= 3;
       const accompliceSlot = activeAccomplice
-        ? pKeys[Math.floor(Math.random() * pKeys.length)]
+        ? pKeys[randomInt(pKeys.length)]
         : "";
 
-      const shuffleSeed = `${state.roomCode}_${Date.now()}_${Math.floor(Math.random() * 9999)}`;
+      const shuffleSeed = `${state.roomCode}_${Date.now()}_${randomInt(9999)}`;
 
       const updates = {
         status: "playing",
@@ -1102,6 +1102,7 @@
 
       pKeys.forEach((k, idx) => {
         updates[`players/${k}/role`] = assigned[idx];
+        updates[`players/${k}/secondaryRole`] = secondaryByIndex[idx] || null;
         updates[`players/${k}/ap`] = maxAp;
         updates[`players/${k}/unlockedLocs`] = null;
         updates[`players/${k}/accomplicePeek`] = null;
@@ -1111,10 +1112,49 @@
         updates[`players/${k}/voteAccomplice`] = "";
       });
 
-      await update(ref(db, "rooms/" + state.roomCode), updates);
+      const roomRef = ref(db, "rooms/" + state.roomCode);
+      const expectedPlayers = pKeys.slice().sort().join("|");
+      const tx = await runTransaction(roomRef, latest => {
+        if (!latest || latest.status !== "waiting" ||
+          Object.keys(latest.players || {}).sort().join("|") !== expectedPlayers) return;
+        Object.entries(updates).forEach(([path, value]) => {
+          const parts = path.split("/");
+          let node = latest;
+          for (let i = 0; i < parts.length - 1; i++) node = node[parts[i]];
+          if (value === null) delete node[parts[parts.length - 1]];
+          else node[parts[parts.length - 1]] = value;
+        });
+        return latest;
+      }, { applyLocally: false });
+      if (!tx.committed) alert("Danh sách người chơi vừa thay đổi hoặc ván đã bắt đầu. Hãy kiểm tra phòng và bấm lại.");
+      } catch (e) { console.error(e); alert("Chưa bắt đầu được ván. Kiểm tra mạng và thử lại."); }
+      finally { startingGame = false; }
     };
 
     // ==================== 6. ĐỒNG BỘ REALTIME KHÔNG GIẬT TRANG ====================
+    // Bất kỳ máy nào còn kết nối đều có thể chốt phòng. Transaction bảo đảm chỉ chốt một lần.
+    let finishPending = false;
+    async function finishRoomIfReady(code) {
+      if (finishPending || state.isSoloMode || !firebaseConnected || !code) return;
+      finishPending = true;
+      try {
+        await runTransaction(ref(db, "rooms/" + code), room => {
+          if (!room || room.status !== "playing") return;
+          const list = Object.values(room.players || {});
+          const allVoted = list.length > 0 && list.every(p =>
+            p.voteSuspect && p.voteMethod && p.voteMotive &&
+            (!room.accompliceMode || p.voteAccomplice));
+          const expired = room.timerEnd && Date.now() >= room.timerEnd;
+          if (!allVoted && !expired) return;
+          room.status = "finished";
+          room.finishedReason = allVoted ? "all_voted" : "timeout";
+          room.finishedAt = Date.now();
+          return room;
+        }, { applyLocally: false });
+      } catch (err) { console.error("Chưa chốt được phòng:", err); }
+      finally { finishPending = false; }
+    }
+
     function listenToRoom(code) {
       if (state.unsubscribe) state.unsubscribe();
       state.unsubscribe = onValue(ref(db, "rooms/" + code), (snapshot) => {
@@ -1125,6 +1165,8 @@
         if (!me) return;
 
         state.role = me.role;
+        state.secondaryRole = me.secondaryRole || "";
+        if (![state.role, state.secondaryRole].includes(state.activeRole)) state.activeRole = state.role;
         state.maxAp = typeof room.maxAp === "number" ? room.maxAp : 2;
         state.ap = typeof me.ap === "number" ? me.ap : state.maxAp;
         state.unlockedLocs = me.unlockedLocs || {};
@@ -1166,6 +1208,20 @@
           return;
         }
 
+        if (room.status === "finished") {
+          state.caseId = room.caseId;
+          state.variant = room.variant;
+          state.code1 = room.code1 || "4729";
+          const seedKey = room.shuffleSeed || `${code}_${room.caseId}_${room.variant}`;
+          const caseData = getPreparedCase(room.caseId, room.variant, state.code1, seedKey);
+          evaluateEnding(players, caseData, !!room.accompliceMode, room.accompliceSlot);
+          if (room.finishedReason === "timeout") {
+            const desc = document.getElementById("endingDesc");
+            desc.textContent = "HẾT GIỜ. " + desc.textContent + " Người chưa nộp phiếu được tính là bỏ phiếu trắng.";
+          }
+          return;
+        }
+
         if (room.status === "playing") {
           state.caseId = room.caseId;
           state.variant = room.variant;
@@ -1183,9 +1239,8 @@
             (!room.accompliceMode || players[k].voteAccomplice)
           );
 
-          if (allVoted) {
-            evaluateEnding(players, caseData, !!room.accompliceMode, room.accompliceSlot);
-            return;
+          if (allVoted || (room.timerEnd && Date.now() >= room.timerEnd)) {
+            finishRoomIfReady(code);
           }
 
           if (currentScreenId !== "screenVote" && currentScreenId !== "screenEnding") {
@@ -1244,6 +1299,8 @@
       state.variant = vKey;
       state.code1 = generateCode1();
       state.role = roleKey;
+      state.secondaryRole = "";
+      state.activeRole = roleKey;
       state.accompliceMode = accOn;
       state.accompliceSlot = accOn ? "p1" : "";
       state.accomplicePeek = null;
@@ -1316,7 +1373,7 @@
             teamUnlocked.push({
               targetSlot: k,
               targetName: p.name,
-              targetRole: p.role,
+              targetRole: typeof p.unlockedLocs[locId] === "string" ? p.unlockedLocs[locId] : p.role,
               locId
             });
           }
@@ -1423,13 +1480,22 @@
         renderAccompliceBanner(caseData, {});
         return;
       }
-      await update(ref(db, `rooms/${state.roomCode}/players/${state.playerSlot}`), {
-        accomplicePeek: payload
-      });
+      try {
+        await runTransaction(ref(db, `rooms/${state.roomCode}/players/${state.playerSlot}/accomplicePeek`),
+          current => current === null ? payload : undefined, { applyLocally: false });
+      } catch (e) { console.error(e); alert("Không lưu được manh mối đọc trộm."); }
     }
 
     // ==================== 9. VẼ HỒ SƠ & CẬP NHẬT KHU VỰC TẠI CHỖ (IN-PLACE) ====================
+    document.getElementById("activeRoleSelect").addEventListener("change", event => {
+      const next = event.target.value;
+      if (![state.role, state.secondaryRole].includes(next)) return;
+      state.activeRole = next;
+      if (cachedCaseObj) renderCaseAndRole(cachedCaseObj, state.currentRenderSeed || state.soloSeed);
+    });
+
     function renderCaseAndRole(caseData, seedKey) {
+      state.currentRenderSeed = seedKey;
       const metaKey = `${state.caseId}_${state.variant}_${seedKey}`;
       if (state.lastMetaCaseKey !== metaKey) {
         state.lastMetaCaseKey = metaKey;
@@ -1464,8 +1530,25 @@
         });
       }
 
-      const r = caseData.roles[state.role];
+      const chosenRole = [state.role, state.secondaryRole].includes(state.activeRole) ? state.activeRole : state.role;
+      const r = caseData.roles[chosenRole];
       if (!r) return;
+      const switchBox = document.getElementById("secondaryRoleBox");
+      const switchSelect = document.getElementById("activeRoleSelect");
+      switchBox.classList.toggle("hidden", !state.secondaryRole);
+      if (state.secondaryRole) {
+        const keys = [state.role, state.secondaryRole];
+        if (switchSelect.options.length !== 2 || keys.some((key, i) => switchSelect.options[i].value !== key)) {
+          switchSelect.replaceChildren();
+          keys.forEach(key => {
+            const opt = document.createElement("option");
+            opt.value = key;
+            opt.textContent = ROLE_SHORT_LABELS[key] || key;
+            switchSelect.appendChild(opt);
+          });
+        }
+        switchSelect.value = chosenRole;
+      }
 
       const roleBadgeEl = document.getElementById("roleBadge");
       if (roleBadgeEl.textContent !== r.badge) roleBadgeEl.textContent = r.badge;
@@ -1542,7 +1625,7 @@
       const items = logsObj
         ? Object.values(logsObj).sort((a, b) => (a.ts || 0) - (b.ts || 0))
         : [];
-      const key = items.map(x => `${x.ts}_${x.actor}_${x.locId}`).join("|");
+      const key = items.map(x => `${x.ts}_${x.actor}_${x.role}_${x.locId}`).join("|");
       if (state.lastLogRenderKey === key) return;
       state.lastLogRenderKey = key;
 
@@ -1608,41 +1691,40 @@
       }
     }
 
+    let investigationPending = false;
     async function investigate(locId) {
-      if (state.ap <= 0 || state.unlockedLocs[locId]) return;
-      playSound("click");
-      if (navigator.vibrate) navigator.vibrate(40);
-
-      const seedKey = state.isSoloMode ? state.soloSeed : "";
-      const caseData = cachedCaseObj || getPreparedCase(state.caseId, state.variant, state.code1, seedKey);
-      const locObj = caseData.locations.find(l => l.id === locId);
-      const locName = locObj ? locObj.name : locId;
-
-      if (state.isSoloMode) {
-        state.ap -= 1;
-        state.unlockedLocs[locId] = true;
-        renderCaseAndRole(caseData, state.soloSeed);
-        renderTeamLogs({
-          [Date.now()]: { ts: Date.now(), actor: "Bạn", role: state.role, locId, locName }
-        });
-        return;
-      }
-
-      const snap = await get(ref(db, `rooms/${state.roomCode}/players/${state.playerSlot}/name`));
-      const myName = snap.val() || state.playerSlot.toUpperCase();
-      const logKey = `${Date.now()}_${state.playerSlot}_${locId}`;
-
-      const updates = {};
-      updates[`players/${state.playerSlot}/ap`] = Math.max(0, state.ap - 1);
-      updates[`players/${state.playerSlot}/unlockedLocs/${locId}`] = true;
-      updates[`logs/${logKey}`] = {
-        ts: Date.now(),
-        actor: myName,
-        role: state.role,
-        locId,
-        locName
-      };
-      await update(ref(db, "rooms/" + state.roomCode), updates);
+      if (investigationPending || (!state.isSoloMode && !firebaseConnected) || state.ap <= 0 || state.unlockedLocs[locId]) return;
+      const caseData = cachedCaseObj || getPreparedCase(state.caseId, state.variant, state.code1, state.soloSeed);
+      const loc = caseData.locations.find(x => x.id === locId);
+      const investigationRole = [state.role, state.secondaryRole].includes(state.activeRole)
+        ? state.activeRole : state.role;
+      if (!loc || !caseData.roles[investigationRole]) return;
+      investigationPending = true;
+      try {
+        if (state.isSoloMode) {
+          state.ap--; state.unlockedLocs[locId] = investigationRole;
+          renderCaseAndRole(caseData, state.soloSeed);
+          renderTeamLogs({ [Date.now()]: { ts: Date.now(), actor: "Bạn", role: investigationRole, locId, locName: loc.name } });
+        } else {
+          const slot = state.playerSlot, ts = Date.now();
+          const key = `${ts}_${slot}_${locId}`;
+          const tx = await runTransaction(ref(db, "rooms/" + state.roomCode), room => {
+            if (!room || room.status !== "playing" || !room.players || !room.players[slot]) return;
+            const p = room.players[slot];
+            if (!(p.ap > 0) || (p.unlockedLocs && p.unlockedLocs[locId])) return;
+            p.ap--;
+            if (![p.role, p.secondaryRole].includes(investigationRole)) return;
+            p.unlockedLocs = { ...(p.unlockedLocs || {}), [locId]: investigationRole };
+            room.logs = { ...(room.logs || {}), [key]: { ts, actor: p.name || slot,
+              role: investigationRole, locId, locName: loc.name } };
+            return room;
+          }, { applyLocally: false });
+          if (!tx.committed) return;
+        }
+        playSound("click");
+        if (navigator.vibrate) navigator.vibrate(40);
+      } catch (e) { console.error(e); alert("Chưa lưu được lượt khám nghiệm. Kiểm tra mạng và thử lại."); }
+      finally { investigationPending = false; }
     }
 
     // ==================== 10. ĐẾM NGƯỢC & BỎ PHIẾU ====================
@@ -1656,6 +1738,7 @@
           timerEl.textContent = "HẾT GIỜ";
           timerEl.classList.add("expired");
           clearInterval(state.timerInterval);
+          if (!state.isSoloMode) finishRoomIfReady(state.roomCode);
           return;
         }
         timerEl.classList.remove("expired");
@@ -1671,6 +1754,7 @@
     window.backToGame = function() { showScreen("screenGame"); };
 
     window.submitVote = async function() {
+      if (!state.isSoloMode && !firebaseConnected) { alert("Mất kết nối. Hãy đợi Firebase kết nối lại."); return; }
       const suspect = document.getElementById("voteSuspect").value;
       const method = document.getElementById("voteMethod").value;
       const motive = document.getElementById("voteMotive").value;
@@ -1688,14 +1772,42 @@
         evaluateEnding(fakePlayers, caseData, state.accompliceMode, state.accompliceSlot);
         return;
       }
-      document.getElementById("btnSubmitVote").disabled = true;
-      document.getElementById("voteStatusText").textContent = "Đã ký gửi kết luận! Đang chờ các thành viên còn lại...";
-      await update(ref(db, `rooms/${state.roomCode}/players/${state.playerSlot}`), {
-        voteSuspect: suspect,
-        voteMethod: method,
-        voteMotive: motive,
-        voteAccomplice: accVote
-      });
+      const voteBtn = document.getElementById("btnSubmitVote");
+      voteBtn.disabled = true;
+      try {
+        const slot = state.playerSlot;
+        const tx = await runTransaction(ref(db, "rooms/" + state.roomCode), room => {
+          if (!room || room.status !== "playing" || !room.players || !room.players[slot]) return;
+          if (room.timerEnd && Date.now() >= room.timerEnd) return;
+          const player = room.players[slot];
+          if (player.voteSuspect || player.voteMethod || player.voteMotive) return;
+          player.voteSuspect = suspect;
+          player.voteMethod = method;
+          player.voteMotive = motive;
+          player.voteAccomplice = accVote;
+          const allVoted = Object.values(room.players).every(p =>
+            p.voteSuspect && p.voteMethod && p.voteMotive &&
+            (!room.accompliceMode || p.voteAccomplice));
+          if (allVoted) {
+            room.status = "finished";
+            room.finishedReason = "all_voted";
+            room.finishedAt = Date.now();
+          }
+          return room;
+        }, { applyLocally: false });
+        if (!tx.committed) {
+          alert("Không thể gửi phiếu: ván đã kết thúc hoặc phiếu đã được ghi trước đó.");
+          return;
+        }
+        document.getElementById("voteStatusText").textContent = "Đã gửi phiếu. Đang chờ đồng đội hoặc hết giờ...";
+      } catch (err) {
+        console.error("Lỗi bỏ phiếu:", err);
+        alert("Không lưu được phiếu. Hãy kiểm tra kết nối và thử lại.");
+      } finally {
+        // onValue sẽ khóa lại nút nếu phiếu đã được lưu.
+        const snap = await get(ref(db, `rooms/${state.roomCode}/players/${state.playerSlot}/voteSuspect`)).catch(() => null);
+        if (!snap || !snap.val()) voteBtn.disabled = false;
+      }
     };
 
     function getMajority(list, field) {
@@ -1729,7 +1841,9 @@
       summaryEl.innerHTML = "";
       list.forEach(p => {
         const li = document.createElement("li");
-        let text = `${p.name}: ${findLabel(caseData.suspects, p.voteSuspect, "name")} | ${findLabel(caseData.methods, p.voteMethod, "label")} | ${findLabel(caseData.motives, p.voteMotive, "label")}`;
+        let text = !p.voteSuspect || !p.voteMethod || !p.voteMotive
+          ? `${p.name}: CHƯA NỘP PHIẾU`
+          : `${p.name}: ${findLabel(caseData.suspects, p.voteSuspect, "name")} | ${findLabel(caseData.methods, p.voteMethod, "label")} | ${findLabel(caseData.motives, p.voteMotive, "label")}`;
         if (accMode) {
           const accTarget = p.voteAccomplice === "unsure"
             ? "Không chắc"
@@ -1829,10 +1943,53 @@
       clearSessionAndReload();
     };
 
+    // ==================== 12. KẾT NỐI & KHÔI PHỤC ====================
+    const connectionBanner = document.getElementById("connectionBanner");
+    let firebaseConnected = false;
+    let caseBankLoaded = false;
+    function renderConnectionStatus() {
+      const offline = !navigator.onLine || !firebaseConnected;
+      connectionBanner.classList.toggle("hidden", !offline);
+      connectionBanner.textContent = offline
+        ? "MẤT KẾT NỐI — Dữ liệu đã lưu vẫn được giữ. Đợi kết nối trở lại trước khi thao tác."
+        : "";
+      // Không sửa trạng thái disabled gốc của nút; thao tác ghi kiểm tra kết nối ngay khi bấm.
+
+    }
+    onValue(ref(db, ".info/connected"), snap => {
+      firebaseConnected = snap.val() === true;
+      renderConnectionStatus();
+      if (firebaseConnected && caseBankLoaded && !state.roomCode && !state.isSoloMode) autoResumeSavedSession();
+    }, err => { console.error("Firebase connection monitor:", err); firebaseConnected = false; renderConnectionStatus(); });
+    window.addEventListener("online", renderConnectionStatus);
+    window.addEventListener("offline", renderConnectionStatus);
+    // Khôi phục tự động từ localStorage trên cùng trình duyệt, không tạo người chơi mới.
+    async function autoResumeSavedSession() {
+      let saved;
+      try { saved = JSON.parse(localStorage.getItem(SESSION_KEY) || "null"); } catch (e) { return; }
+      if (!saved || !/^\d{4}$/.test(saved.roomCode || "") || !/^p[1-5]$/.test(saved.playerSlot || "")) return;
+      try {
+        const snap = await get(ref(db, "rooms/" + saved.roomCode));
+        if (!snap.exists() || !snap.val().players || !snap.val().players[saved.playerSlot]) {
+          if (firebaseConnected) localStorage.removeItem(SESSION_KEY);
+          return;
+        }
+        if (state.roomCode || state.isSoloMode) return;
+        state.roomCode = saved.roomCode; state.playerSlot = saved.playerSlot;
+        state.isSoloMode = false;
+        listenToRoom(saved.roomCode);
+      } catch (e) {
+        // Không xóa phiên khi mất mạng; cho phép khôi phục thủ công sau đó.
+        console.warn("Chưa thể tự khôi phục phiên:", e);
+        checkSavedSession();
+      }
+    }
     // ==================== 12. KHỞI ĐỘNG ====================
     loadExternalCases().then((results) => {
       populateCaseSelectors(results);
+      caseBankLoaded = true;
       checkSavedSession();
+      autoResumeSavedSession();
     });
   </script>
 </body>
