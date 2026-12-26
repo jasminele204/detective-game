@@ -3,9 +3,9 @@ FORMAT V1 - QUY CHUAN NOI DUNG CASE (danh cho nguoi viet case, khong hien trong 
 - Giu nguyen id/order/noLocks/formatVersion/menuTitle/build(variant, legacyCode).
 - Moi nhanh co solution, fullTruth, deductionSteps, roles (detective/forensic/profiler/cyber).
 - Moi role co badge/title/brief/secret va dung 5 clues: loc1..loc5.
-- Base chung: intro, timeline, suspects, methods, motives, locations; 2 nhanh co logic rieng.
+- Base chung: intro, timeline, suspects, methods, motives, locations; 4 nhanh co logic rieng.
 - Moi nghi pham: dong co, co hoi, dau vet bat loi va loi giai thich thay the.
-- Manh moi khong tu ket toi; phai ghep it nhat 2 chuyen mon va 2 khu vuc.
+- Manh moi khong tu ket toi; moi ket luan can doi chieu dau vet, thoi gian va mot giai thich thay the.
 - Timeline, vat chung, loi khai, ket luan phai khop; khong them su kien sieu nhien thanh chung cu.
 - Giong van ngan, doi thuong, khong ghi dap an hay quy tac random tren giao dien.
 */
@@ -16,6 +16,7 @@ window.CASE_BANK["case01"] = {
   order: 1,
   noLocks: true,
   formatVersion: "v1",
+  variants: ["A", "B", "C", "D"],
   menuTitle: "Vụ 01: Đêm Mưa Ở Nhà Gỗ",
   build: function(variant, _legacyCode) {
     const base = {
@@ -35,22 +36,22 @@ window.CASE_BANK["case01"] = {
         {
           id: "Hoang",
           name: "Hoàng (Đối tác cũ)",
-          desc: "Nợ ông Quân 12 tỷ, có nguy cơ mất khu đất đang thế chấp. Tối đó mang rượu lên áp mái. Một khuy áo bạc trên tay phải bị mất."
+          desc: "Nợ ông Quân 12 tỷ, có nguy cơ mất khu đất đang thế chấp. Tối đó mang rượu lên áp mái. Áo khoác sờn ở cổ tay; anh nói đã mặc nó nhiều năm."
         },
         {
           id: "Linh",
           name: "Linh (Vợ cũ nạn nhân)",
-          desc: "Vợ cũ, đang tranh quyền nuôi con. Mang nước gừng lên áp mái. Tay có vết xước; cô nói do vướng tay vịn cầu thang."
+          desc: "Vợ cũ, đang tranh quyền nuôi con. Mang nước gừng lên áp mái. Có vết xước trên tay, không rõ xuất hiện trước hay sau bữa tối."
         },
         {
           id: "Phat",
           name: "Phát (Tài xế cũ)",
-          desc: "Tài xế cũ, từng chịu trách nhiệm thay ông Quân. Biết hệ thống điện và lò sưởi. Đã ra sân trong lúc mưa, giày dính bùn."
+          desc: "Tài xế cũ, từng chịu trách nhiệm thay ông Quân. Biết hệ thống điện và lò sưởi. Có ra ngoài kiểm tra xe trong mưa; anh nói không nhớ đã gặp ai."
         },
         {
           id: "Trang",
           name: "Trang (Nhà báo điều tra)",
-          desc: "Nhà báo từng bị ông Quân đẩy khỏi tòa soạn. Mang thuốc ngủ theo người. Có một quãng thời gian không ai xác nhận cô ở đâu."
+          desc: "Nhà báo từng bị ông Quân đẩy khỏi tòa soạn. Có túi thuốc cá nhân. Không ai xác nhận trọn vẹn cô ở đâu sau khi rời phòng khách."
         }
       ],
       methods: [
@@ -95,10 +96,10 @@ window.CASE_BANK["case01"] = {
             brief: "Đọc dấu vết vật lý tại hiện trường, lò sưởi, nhà vệ sinh, sân sau và phòng làm việc.",
             secret: "Vật chứng chỉ có nghĩa khi biết nó ở đó từ lúc nào. Đừng bỏ qua dấu vết có thể đã xuất hiện trước án mạng.",
             clues: {
-              loc1: "Trên sàn có vết cào hướng về cửa sổ. Ly vang đổ cạnh cốc gừng; thành ly còn cặn trắng mịn, cả hai đều có vết tay nhòe. Một khuy áo bạc nằm dưới bàn, nhưng không rõ rơi từ lúc nào. Miệng lò sạch, tro không tạt ngược.",
+              loc1: "Trên sàn có vết cào hướng về cửa sổ. Ly vang đổ cạnh cốc gừng; thành ly còn cặn trắng mịn, cả hai đều có vết tay nhòe. Một khuy áo bạc nằm dưới bàn, nhưng không rõ rơi từ lúc nào. Tro ở miệng lò bị xáo nhẹ; không rõ do gió, người nhóm lò hay lúc phá cửa.",
               loc2: "Trên tay vịn cầu thang có vết xước và vệt nước gừng khô. Thảm gần cửa chính dính bùn đỏ lẫn đất đen. Chai vang dưới quầy còn nửa; nút chai có dấu mở lại.",
-              loc3: "Balo Trang có vỉ thuốc ngủ thiếu hai viên. Trong thùng rác nhà vệ sinh có mảnh vỉ thuốc khác, chữ trên nhãn bị xé. Tủ bếp còn một lọ thảo mộc không nhãn. Bên cạnh là giấy lau tay còn ẩm. Không thấy tên người dùng.",
-              loc4: "Ống thoát khói còn mạng nhện cũ, không có dấu bị che. Găng tay dính dầu nằm cạnh máy phát. Hộp cầu dao có vết cạy mới; ngoài sân có dấu giày của ít nhất hai người.",
+              loc3: "Trong balo Trang có vỉ thuốc ngủ đã bóc. Cô nói mang theo từ trước; chưa biết ai dùng số thuốc thiếu. Trong thùng rác nhà vệ sinh có mảnh vỉ thuốc khác, chữ trên nhãn bị xé. Tủ bếp còn một lọ thảo mộc không nhãn. Bên cạnh là giấy lau tay còn ẩm. Không thấy tên người dùng.",
+              loc4: "Miệng ống có mạng nhện cũ ở mép ngoài; phần sâu bên trong không quan sát được khi trời mưa. Găng tay dính dầu nằm cạnh máy phát. Hộp cầu dao có vết cạy mới; ngoài sân có dấu giày của ít nhất hai người.",
               loc5: "Bốn hồ sơ chờ ông Quân ký duyệt lúc 08:00: đòi nợ Hoàng, giấy giám hộ Linh, khoản bồi thường Phát và bản ghi âm của Trang. Một ngăn kéo bị lục, giấy tờ để lệch."
             }
           },
@@ -108,8 +109,8 @@ window.CASE_BANK["case01"] = {
             brief: "Phân tích nguyên nhân tử vong, độc chất, khung giờ chết và dấu vết trên cơ thể.",
             secret: "Phải tách nguyên nhân tử vong khỏi người gây ra nó. Một kết quả xét nghiệm không tự chỉ mặt hung thủ.",
             clues: {
-              loc1: "Môi nạn nhân tím, không có vết đánh nhau. Mẫu máu có cồn và dấu chất gây buồn ngủ. Chỉ số khí CO không tăng. Chưa rõ thuốc được uống trước hay sau bữa tối. Giờ chết chỉ khoanh được khoảng 21:30–21:45.",
-              loc2: "Trong chai vang chung không thấy chất gây buồn ngủ. Cốc gừng còn vết lạ nhưng mẫu quá ít để kết luận. Phần rượu ở ly áp mái có dấu chất gây buồn ngủ, cùng cặn trắng mịn. Thành ly bị lau, chỉ còn dấu tay không rõ nét.",
+              loc1: "Môi nạn nhân tím, không có vết đánh nhau. Mẫu máu có cồn và dấu chất gây buồn ngủ. Mẫu khí lấy sau khi mở cửa phòng không đủ để xác định nồng độ trước lúc nạn nhân ngã. Chưa rõ thuốc được uống trước hay sau bữa tối. Giờ chết chỉ khoanh được khoảng 21:30–21:45.",
+              loc2: "Mẫu chai vang chung không thấy dấu bất thường rõ ràng. Không thể từ đó kết luận về từng ly đã rót. Cốc gừng còn vết lạ nhưng mẫu quá ít để kết luận. Phần rượu còn sót có dấu chất gây buồn ngủ, nhưng mẫu ít và lẫn nước từ ly đổ; cần đối chiếu với mẫu máu. Thành ly bị lau, chỉ còn dấu tay không rõ nét.",
               loc3: "Thuốc trong balo Trang là loại hỗ trợ ngủ nhẹ; vỏ hộp không chứng minh bên trong còn đúng loại thuốc đó. Mảnh vỉ ở thùng rác có phần nhãn giống thuốc gây buồn ngủ, nhưng mất tên và số lô. Chưa thể biết đó là thuốc thật hay vỏ cũ.",
               loc4: "Găng tay ở máy phát chỉ dính dầu. Trên áo nạn nhân có ít tro lò cũ, nhưng đường thở không có dấu hít nhiều khói. Vết xước tay Linh không dính máu nạn nhân.",
               loc5: "Tay Phát dính dầu, tay Linh có vết xước, tay Trang còn mùi xà phòng rửa chén. Tay áo phải Hoàng sứt khuy; cả Hoàng lẫn Trang đều vừa rửa tay. Trên tay áo Hoàng có bột mịn; tay áo Linh có vệt trắng từ cốc gừng. Chưa có kết quả đối chiếu hai mẫu."
@@ -137,7 +138,7 @@ window.CASE_BANK["case01"] = {
               loc1: "Đồng hồ nạn nhân ghi nhịp thở chậm dần từ sau 21:15; tim dừng khoảng 21:38. Dữ liệu có một đoạn mất tín hiệu ngắn nên không xác định chính xác lúc uống.",
               loc2: "Máy nạn nhân mở tài liệu lúc 21:09, khóa màn hình 21:12. Camera quầy rượu chỉ ghi được chai vang rời kệ, không thấy người rót ly trên áp mái.",
               loc3: "Cảm biến cầu thang ghi chuyển động 21:05, 21:11, 21:13, 21:16. Không phân biệt người đi lên hay xuống và không nhận diện người. Sau 21:16 không có lượt lên áp mái.",
-              loc4: "Cảm biến hiên ghi chuyển động 21:12 và 21:23. Cầu dao bị ngắt tay lúc 21:45, bật lại 21:51. Không có dữ liệu cho thấy ống khói bị chặn.",
+              loc4: "Cảm biến hiên ghi chuyển động 21:12 và 21:23. Cầu dao bị ngắt tay lúc 21:45, bật lại 21:51. Thiết bị không theo dõi đường thoát khói; nhật ký điện chỉ cho biết thời điểm mất điện.",
               loc5: "Bốn bản nháp chờ chữ ký điện tử của ông Quân lúc 08:00 vẫn nằm trong máy tính bảng. Nhật ký cho thấy một tệp nợ được mở lại lúc 20:58, nhưng không ghi ai cầm máy."
             }
           }
@@ -146,6 +147,144 @@ window.CASE_BANK["case01"] = {
     }
 
     // =========================================================================
+    if (variant === "C") {
+      return {
+        ...base,
+        solution: {"suspect": "Linh", "method": "PoisonDrink", "motive": "M_Silence"},
+        fullTruth: "<strong>Linh</strong> đã lợi dụng lúc chuẩn bị nước gừng để đưa một chất từ cây cỏ vào cốc riêng của ông Quân. Cô lên áp mái lúc 21:13, khi ông vẫn còn tỉnh. Chất trong cốc khiến tim ông rối loạn rồi ngừng. Linh muốn ngăn ông ký gửi hồ sơ giám hộ giả vào sáng mai. Hoàng, Phát và Trang đều có chuyện riêng phải giấu, nhưng các dấu vết về cốc và lời khai ở bếp liên kết chặt nhất với Linh.",
+        deductionSteps: [
+        "Nguyên nhân: nhịp tim thay đổi trước khi ngừng; khí từ lò và thuốc ngủ không giải thích tốt. Cốc gừng có dấu chất lạ, nhưng phải đối chiếu thêm lọ mật ong và mẫu máu.",
+        "Cơ hội: Linh có mặt ở bếp trước khi mang cốc lên 21:13. Cảm biến chỉ xác nhận chuyển động; lời Trang về người đứng bếp giúp thu hẹp quãng thời gian.",
+        "Vật chứng: lọ mật ong mất nhãn, cặn cốc và dấu trên tay áo Linh tạo thành chuỗi. Mỗi dấu riêng đều có cách giải thích khác, nên không thể kết tội chỉ từ một mẫu.",
+        "Gỡ nghi vấn: Hoàng giấu việc chụp giấy nợ; Phát ngắt điện muộn; Trang tìm USB và mang thuốc ngủ. Các việc này không giải thích tốt dấu lạ trong cốc gừng.",
+        "Động cơ: hồ sơ giám hộ giả chờ ông Quân ký duyệt 08:00. Linh có động cơ trực tiếp và là người có cơ hội tác động cốc trước khi nạn nhân uống."
+],
+        roles: {
+        "detective": {
+                "badge": "ĐIỀU TRA VIÊN HIỆN TRƯỜNG",
+                "title": "Khám nghiệm dấu vết",
+                "brief": "Quan sát đồ vật, cửa, sàn và những chỗ có người từng đi qua.",
+                "secret": "Đồ vật ở gần thi thể chưa chắc được để lại vào lúc gây án.",
+                "clues": {
+                        "loc1": "Ly vang đổ bên bàn, cốc gừng còn một ít. Mép cốc gừng có lớp cặn vàng nhạt, giống mật ong để lâu. Khuy áo bạc dưới gầm bàn; tro lò vẫn nằm gọn trong khay.",
+                        "loc2": "Ở quầy rượu có khăn lau dính màu đỏ vang. Tay vịn cầu thang trầy mới, trên bậc thứ ba có giọt nước ngọt đã khô. Cửa sau bếp không có bùn mới.",
+                        "loc3": "Trong bếp có hai lọ mật ong giống nhau. Một lọ không còn nhãn, nắp bị thay. Balo Trang có thuốc ngủ. Dưới thùng rác nhà vệ sinh có vỏ vỉ thuốc cũ và giấy lau ẩm.",
+                        "loc4": "Miệng ống còn mạng nhện ở một phía. Không thể nhìn hết đoạn ống khuất sau tường. Găng tay dầu của Phát nằm gần máy phát. Cầu dao có vết cạy mới, nhưng dấu này ở ngoài phòng áp mái.",
+                        "loc5": "Trong phòng làm việc, bốn hồ sơ đều chờ chữ ký lúc 08:00. Giấy giám hộ của Linh kẹp thêm bản sao có nét sửa bằng bút xanh. Ngăn kéo chứa sơ đồ nhà bị mở."
+                }
+        },
+        "forensic": {
+                "badge": "BÁC SĨ PHÁP Y",
+                "title": "Giám định tử thi",
+                "brief": "So kết quả xét nghiệm với những gì tìm thấy tại hiện trường.",
+                "secret": "Một dấu hiệu trên cơ thể chưa đủ xác định thủ pháp hay hung thủ.",
+                "clues": {
+                        "loc1": "Không thấy dấu đánh nhau. Mẫu máu cho thấy rối loạn nhịp tim trước khi ngừng hẳn, nhưng không đủ để xác định chất gây ra. Giờ chết ước tính 21:30–21:45.",
+                        "loc2": "Mẫu chai vang chung không có dấu lạ rõ ràng. Cốc gừng có cặn thực vật nhưng không đủ để xác định nguồn; ly vang đã đổ nên phần còn lại quá ít để so sánh chắc chắn.",
+                        "loc3": "Lọ mật ong không nhãn có mùi khác lọ còn lại. Chưa rõ do bảo quản hay bị trộn thứ gì. Thuốc ngủ của Trang là loại nhẹ, không thấy dấu tương ứng trong mẫu máu.",
+                        "loc4": "Mẫu máu không cho thấy dấu tiếp xúc nhiều với khí lò. Găng tay ngoài sân có dầu cũ; chưa rõ người dùng cuối. Vết xước tay Linh không có máu nạn nhân, nhưng không cho biết cô đã chạm vào những gì.",
+                        "loc5": "Tay áo Linh dính mật ong, Hoàng dính bột trắng, Phát có dầu máy, Trang có tro ở gấu áo. Những dấu này đều có thể xuất hiện từ việc họ làm trong bữa tối."
+                }
+        },
+        "profiler": {
+                "badge": "CÁN BỘ THẨM VẤN",
+                "title": "Đối chiếu lời khai",
+                "brief": "Hỏi lại từng quãng thời gian và tìm lý do người ta nói dối.",
+                "secret": "Người nói dối có thể chỉ đang che một chuyện riêng.",
+                "clues": {
+                        "loc1": "Linh nói đưa cốc gừng lúc 21:13. Cô thấy ông Quân vẫn nói chuyện, nhưng ông than đau ngực và bảo cô đi xuống. Cô nói cốc đã được pha từ bếp trước đó.",
+                        "loc2": "Hoàng nhận mang rượu lên lúc 21:05. Anh nói chỉ đứng ở cửa, sau đó vào phòng làm việc chụp giấy nợ. Anh không nhớ có chạm vào cốc gừng hay không.",
+                        "loc3": "Trang nói đã tìm USB trong phòng làm việc từ sau 21:16. Cô thấy Linh đứng ở bếp một mình trước lúc mang cốc lên, nhưng không thấy Linh pha gì.",
+                        "loc4": "Phát nói nhóm lò lúc 20:45, sau đó ra hiên xem xe. Anh thú nhận ngắt điện 21:45 để lục giấy bồi thường, nhưng nói chưa từng chạm hai lọ mật ong.",
+                        "loc5": "Linh sợ mất quyền nuôi con; Hoàng sợ mất đất; Phát đòi tiền; Trang sợ bản ghi âm. Linh nói bản sao giấy giám hộ bị sửa là do luật sư, nhưng không nêu tên."
+                }
+        },
+        "cyber": {
+                "badge": "KỸ THUẬT VIÊN PHÁP CHỨNG SỐ",
+                "title": "Nhật ký thiết bị",
+                "brief": "Đọc mốc thời gian từ thiết bị trong nhà và kiểm tra điểm mù.",
+                "secret": "Cảm biến ghi chuyển động, không ghi tên người.",
+                "clues": {
+                        "loc1": "Đồng hồ nạn nhân ghi nhịp tim bất thường sau 21:20 và ngừng khoảng 21:38. Dữ liệu bị mất vài phút; không thể xác định lúc uống đồ.",
+                        "loc2": "Camera ghi một người lấy chai ở quầy lúc 21:02; góc mặt bị che. Cửa bếp khuất khỏi khung hình, không có hình ảnh lúc cốc gừng được pha.",
+                        "loc3": "Cảm biến cầu thang ghi chuyển động 21:05, 21:11, 21:13 và 21:16. Không nhận diện người hoặc hướng đi. Sau đó không ghi thêm lượt lên áp mái.",
+                        "loc4": "Hiên trước ghi chuyển động 21:12 và 21:23. Cầu dao bị ngắt 21:45, bật lại 21:51. Cửa sau không ghi mở trong khoảng 21:00–21:40.",
+                        "loc5": "Máy tính bảng có bốn hồ sơ chờ ký lúc 08:00. Tệp giám hộ được mở lúc 20:56 trên máy dùng chung. Không có dữ liệu ai cầm máy."
+                }
+        }
+}
+      };
+    }
+
+    if (variant === "D") {
+      return {
+        ...base,
+        solution: {"suspect": "Phat", "method": "COGas", "motive": "M_Revenge"},
+        fullTruth: "<strong>Phát</strong> đã can thiệp tấm chắn ở đường thoát khói bên ngoài khi ra hiên kiểm tra xe. Khí từ lò dội vào áp mái, khiến ông Quân yếu dần trong phòng khóa từ bên trong. Anh trở vào rồi sau đó cố tình ngắt điện để tìm giấy bồi thường. Phát căm giận vì ông Quân cắt tiền chữa bệnh của mẹ anh. Những dấu vết ở ống khói, găng tay và lời khai về việc sửa tấm chắn nối lại thành một chuỗi.",
+        deductionSteps: [
+        "Nguyên nhân: dấu khói trong đường thở và dữ liệu oxy phù hợp với khí từ lò. Đồ uống không giải thích được tình trạng này.",
+        "Cơ hội: Phát ở ngoài hiên đúng quãng nạn nhân bắt đầu yếu đi. Cảm biến cửa sau cũng ghi chuyển động, nên chưa thể loại Trang chỉ bằng giờ giấc.",
+        "Vật chứng: tấm chắn lệch, dầu máy, sợi găng và vết xước tay Phát khớp lời anh từng sửa ống khói. Dấu giày nhỏ của người khác là nhiễu, không tự chứng minh ai chạm tấm chắn.",
+        "Gỡ nghi vấn: Hoàng giấu chuyện giấy nợ; Linh giấu hồ sơ con; Trang tìm USB và có giày dính bùn. Nhưng chuỗi dấu ở tấm chắn liên quan trực tiếp hơn đến Phát.",
+        "Động cơ: giấy ngừng bồi thường cho mẹ Phát chờ ký sáng mai. Việc ngắt điện lúc 21:45 xảy ra sau quãng gây án, là một hành động che giấu chuyện khác."
+],
+        roles: {
+        "detective": {
+                "badge": "ĐIỀU TRA VIÊN HIỆN TRƯỜNG",
+                "title": "Khám nghiệm dấu vết",
+                "brief": "Quan sát đồ vật, cửa, sàn và những chỗ có người từng đi qua.",
+                "secret": "Đồ vật ở gần thi thể chưa chắc được để lại vào lúc gây án.",
+                "clues": {
+                        "loc1": "Ly vang đổ, cốc gừng còn trên bàn. Tro lò vương trên sàn cạnh cửa. Dưới bàn có khuy áo bạc; cạnh bệ cửa sổ có vết tay nhòe.",
+                        "loc2": "Thảm cửa trước dính bùn đen và đỏ. Tay vịn cầu thang xước, có vệt gừng khô. Một khăn lau ở phòng khách còn ẩm, nhưng không có tro.",
+                        "loc3": "Góc bếp có đôi giày thể thao nhỏ dính đất đỏ và lọ mật ong không nhãn. Balo Trang có thuốc ngủ. Thùng rác nhà vệ sinh có mảnh vỉ thuốc cũ.",
+                        "loc4": "Miệng thoát khói có vết cọ mới. Một tấm chắn kim loại của ống khói nằm lệch khỏi vị trí thường dùng. Trên cạnh tấm chắn có dầu máy và sợi vải từ găng lao động; phía dưới là dấu giày lớn lẫn dấu nhỏ.",
+                        "loc5": "Bốn hồ sơ đều chờ chữ ký 08:00. Hồ sơ Phát có giấy ngừng bồi thường cho mẹ anh. Ngăn kéo bị mở, giấy tờ để lộn xộn."
+                }
+        },
+        "forensic": {
+                "badge": "BÁC SĨ PHÁP Y",
+                "title": "Giám định tử thi",
+                "brief": "So kết quả xét nghiệm với những gì tìm thấy tại hiện trường.",
+                "secret": "Một dấu hiệu trên cơ thể chưa đủ xác định thủ pháp hay hung thủ.",
+                "clues": {
+                        "loc1": "Đường thở có bụi khói, máu có dấu tiếp xúc nhiều với khí từ lò. Giờ chết ước tính 21:30–21:45. Không có vết chống cự.",
+                        "loc2": "Mẫu rượu và cốc gừng không thấy chất gây buồn ngủ liều cao. Mẫu máu không có dấu chất độc tác động tim. Thành ly có dấu tay nhòe.",
+                        "loc3": "Thuốc ngủ Trang mang là loại nhẹ. Lọ mật ong không nhãn có mùi khác thường, nhưng không thấy chất liên quan đến cái chết. Khăn bếp chỉ có nước rửa chén.",
+                        "loc4": "Tấm chắn kim loại có tro mới và dầu máy cũ. Sợi vải dính ở cạnh sắc tương tự găng lao động ngoài sân, nhưng loại găng này được dùng chung khi sửa nhà.",
+                        "loc5": "Tay Phát có vết xước nhỏ dính tro, Hoàng thiếu khuy áo, Linh xước tay, Trang có bùn đỏ ở đế giày. Không có dấu nào một mình chứng minh người gây án."
+                }
+        },
+        "profiler": {
+                "badge": "CÁN BỘ THẨM VẤN",
+                "title": "Đối chiếu lời khai",
+                "brief": "Hỏi lại từng quãng thời gian và tìm lý do người ta nói dối.",
+                "secret": "Người nói dối có thể chỉ đang che một chuyện riêng.",
+                "clues": {
+                        "loc1": "Linh kể khi lên 21:13, ông Quân nói phòng hơi ngột ngạt nhưng vẫn tỉnh. Cô rời lúc 21:16. Cô nhớ tiếng kim loại va nhau ngoài tường, nhưng nghĩ là mưa.",
+                        "loc2": "Hoàng nhận chụp giấy nợ lúc 21:10, làm rơi khuy áo. Anh nói ngồi phòng khách sau 21:16, nhưng không nhớ Phát trở vào lúc nào.",
+                        "loc3": "Trang nói từ 21:16 đến 21:32 tìm USB trong phòng làm việc. Cô thừa nhận từng ra cửa sau lấy khăn trước bữa tối; giày dính đất đỏ từ lúc đó.",
+                        "loc4": "Phát nói ra hiên xem xe từ 21:12 đến 21:24. Anh biết ống thoát khói từng bị kẹt và nói đã sửa nó hồi chiều. Anh nhận ngắt điện 21:45 để tìm giấy bồi thường.",
+                        "loc5": "Phát muốn đòi tiền chữa bệnh cho mẹ; Hoàng lo đất; Linh lo mất con; Trang sợ ghi âm. Khi nhắc đến tấm chắn kim loại, Phát nói không nhớ đã để nó ở đâu."
+                }
+        },
+        "cyber": {
+                "badge": "KỸ THUẬT VIÊN PHÁP CHỨNG SỐ",
+                "title": "Nhật ký thiết bị",
+                "brief": "Đọc mốc thời gian từ thiết bị trong nhà và kiểm tra điểm mù.",
+                "secret": "Cảm biến ghi chuyển động, không ghi tên người.",
+                "clues": {
+                        "loc1": "Đồng hồ ghi oxy máu giảm sau 21:20, tim dừng khoảng 21:38. Từ 21:27 có vài phút mất tín hiệu; không có hình ảnh trong phòng.",
+                        "loc2": "Ảnh trên máy Hoàng chụp 21:10 cho thấy lò sưởi đang cháy và cửa sổ đóng. Camera phòng khách không nhìn thấy hiên và cửa sau.",
+                        "loc3": "Cảm biến cầu thang ghi 21:05, 21:11, 21:13, 21:16. Không ghi người hoặc hướng đi. Sau đó không ai lên áp mái theo cảm biến.",
+                        "loc4": "Cảm biến hiên trước ghi 21:12, 21:17, 21:23. Cửa sau đổi trạng thái 21:16 và 21:31. Đồng hồ nước ngoài sân ghi có người dùng vòi gần 21:30; không có camera tại ống khói.",
+                        "loc5": "Bốn hồ sơ chờ ký lúc 08:00. Tệp bồi thường cho Phát được mở lúc 20:54 trên máy tính bảng dùng chung. Không ghi tên người mở."
+                }
+        }
+}
+      };
+    }
+
     // DU LIEU KICH BAN THU HAI
     // Manh moi duoc phan bo qua 4 chuyen mon.
     // =========================================================================
@@ -208,7 +347,7 @@ window.CASE_BANK["case01"] = {
           clues: {
             loc1: "Đồng hồ ghi oxy máu giảm dần sau 21:20, tim dừng khoảng 21:38. Từ 21:28 có vài phút mất tín hiệu. Không có dữ liệu nhận diện người ở ngoài phòng.",
             loc2: "Ảnh hợp đồng trong máy Hoàng chụp lúc 21:10. Trong ảnh, lò sưởi vẫn cháy bình thường. Camera phòng khách mất góc nhìn cửa sau.",
-            loc3: "Cảm biến cầu thang ghi người xuống 21:10, lên 21:13, xuống 21:15. Không có lượt lên áp mái sau 21:16. Thiết bị không ghi tên người.",
+            loc3: "Cảm biến cầu thang ghi chuyển động lúc 21:10, 21:13 và 21:15. Không có lượt lên áp mái sau 21:16. Thiết bị không ghi tên người.",
             loc4: "Cảm biến hiên trước ghi chuyển động 21:12, 21:17, 21:23. Cửa sau bếp ghi hai lần thay đổi trạng thái 21:16 và 21:31; cảm biến không phân biệt mở hay đóng. Vòi nước sau bếp được dùng gần 21:30. Không có camera tại ống khói.",
             loc5: "Bốn bản nháp chờ ông Quân ký điện tử lúc 08:00 chưa được gửi. Bản ghi âm liên quan Trang được mở lúc 20:57; sơ đồ nhà gỗ được mở sau đó vài phút trên máy tính bảng dùng chung."
           }
